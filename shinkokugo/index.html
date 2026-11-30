@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>確定申告のあとに変わるものと順番｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5; --mus: #c99a2e; --mid-soft: #fbf1d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622; --mus: #e3c578; --mid-soft: #3a3322;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input, select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; min-width: 0; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .g2 label { font-size: .78rem; color: var(--sub); display: block; line-height: 1.3; margin-bottom: 2px; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; white-space: pre-wrap; }
+  .big.no { background: var(--warn-soft); }
+  .big.mid { background: var(--mid-soft); }
+  ol.tl, ul.tl { margin: 0; padding-left: 1.3em; } .tl li { margin-bottom: 6px; }
+  .tl li b { display: block; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .lead, .mihon .hint, .mihon #c4 { display: none; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #order, .mihon #todo, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>確定申告のあとに変わるものと順番</h1>
+  <p class="lead">申告する年の分・出す日・いまの働き方と健康保険・申告で増える控除と所得を入れると、所得税・住民税・国民健康保険がいつ・どの向きに変わるか、届く順番、住民税の増減の目安、国保の軽減に当たりそうか、次にやることを出します。税額そのものの計算はしません。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 申告の中身</h2>
+    <label class="f" for="yr">何年分の確定申告か<span class="hint">1月〜12月の収入の年。2026年の分なら、2027年の2〜3月に出します</span></label>
+    <select id="yr">
+      <option value="2025">2025年分（2026年に出す）</option>
+      <option value="2026" selected>2026年分（2027年に出す）</option>
+      <option value="2027">2027年分（2028年に出す）</option>
+    </select>
+    <label class="f" for="muki">申告の向き<span class="hint">年の途中で辞めた・医療費控除などで税金が戻るなら「戻る」。副業などで足りない税金を払うなら「払う」</span></label>
+    <select id="muki">
+      <option value="kanpu">税金が戻る（還付申告）</option>
+      <option value="nofu">税金を払う（納付）</option>
+      <option value="un">まだわからない</option>
+    </select>
+    <label class="f" for="dt">出す日（出した日）</label>
+    <input type="date" id="dt">
+    <label class="f" for="how">出し方</label>
+    <select id="how">
+      <option value="etax">e-Tax（自宅のパソコン・スマホから）</option>
+      <option value="paper">紙（郵送・税務署の窓口・会場）</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 申告で増えるもの</h2>
+    <label class="f" for="ded">申告で新しく入れる所得控除の合計<span class="hint">医療費控除・寄附金控除（ふるさと納税）・辞めたあと自分で払った国保や国民年金（社会保険料控除）・生命保険料控除など、年末調整に入っていなかった分。なければ0</span></label>
+    <input inputmode="numeric" id="ded" value="0">
+    <label class="f" for="inc">申告で新しく加わる所得<span class="hint">副業・フリーの仕事・ネット販売などの「収入−経費」。年末調整をした給料は入れない。なければ0</span></label>
+    <input inputmode="numeric" id="inc" value="0">
+  </div>
+
+  <div class="card">
+    <h2>3. 申告した次の年の働き方と健康保険</h2>
+    <label class="f" for="work">住民税の払い方になりそうな形<span class="hint">申告した年の6月ごろに勤めているかで変わります</span></label>
+    <select id="work">
+      <option value="toku">会社に勤めていて、住民税は給料から引かれる</option>
+      <option value="futsu">会社に勤めていない（無職・自営業・フリーなど）</option>
+      <option value="nenkin">年金を受け取っている</option>
+    </select>
+    <label class="f" for="ins">健康保険</label>
+    <select id="ins">
+      <option value="kokuho">国民健康保険</option>
+      <option value="shaho">会社の健康保険（協会けんぽ・健康保険組合）</option>
+      <option value="ninkei">任意継続</option>
+      <option value="fuyo">家族の扶養</option>
+      <option value="koki">後期高齢者医療（75歳以上など）</option>
+    </select>
+  </div>
+
+  <div class="card" id="c4">
+    <h2>4. 国保の軽減の見込み（国保の人だけ・空欄でも可）</h2>
+    <label class="f" for="hh">世帯の所得の合計（申告したあと）<span class="hint">世帯主と国保に入る人全員の「所得」（給料なら源泉徴収票の給与所得控除後の金額）の合計。世帯主が国保でなくても入れます</span></label>
+    <input inputmode="numeric" id="hh" placeholder="例：800000">
+    <div class="g2" style="margin-top:12px">
+      <div><label for="np">国保に入る人数</label><input inputmode="numeric" id="np" value="1"></div>
+      <div><label for="nk">給料・年金をもらう人の数<span class="hint">給料の収入が55万円をこえる人と、公的年金をもらう人</span></label><input inputmode="numeric" id="nk" value="0"></div>
+    </div>
+  </div>
+  <button id="make" type="button">変わるものと順番を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>できあがり</h2>
+    <div id="sum"></div>
+    <h3>届く順番</h3>
+    <ol class="tl" id="order"></ol>
+    <h3>次にやること</h3>
+    <ol class="tl" id="todo"></ol>
+    <h3>市区町村に確かめるときの文</h3>
+    <div class="memo" id="memo"></div>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※国税庁（確定申告・還付申告・還付金の処理の目安）、地方税法（住民税の申告・確定申告書を出せば住民税の申告をしたとみなす・特別徴収と普通徴収）、総務省「個人住民税」（前年の所得にかかる・所得割10%・所得控除の種類は基本的に所得税と同様）、厚生労働省と市区町村の国保の案内（前年の所得で保険料を決める・所得割は総所得金額等から基礎控除43万円を引いた額で各種の所得控除は使わない・7割5割2割の軽減は所得の申告が必要）をもとにした目安です。軽減の基準は2026年度の市区町村の例（43万円＋10万円×（給料・年金の人数−1）、5割は＋31万円×国保の人数、2割は＋57万円×国保の人数）で、年度と市区町村で変わります。住民税の増減は「金額×10%」のおおまかな目安で、調整控除・均等割・非課税の基準・控除ごとの額の差は入れていません。<br>
+  最終更新：2026年11月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function num(v) { var n = Number(String(v).replace(/[^0-9.]/g, "")); return isFinite(n) && n > 0 ? n : 0; }
+  function yen(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "円"; }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  function fmt(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + WD[d.getDay()] + "）"; }
+  function md(d) { return (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function addMonths(d, n) { var x = new Date(d.getFullYear(), d.getMonth() + n, d.getDate()); return x; }
+  // 期限：3月15日。土日なら次の月曜（祝日はこの範囲にない）
+  function deadline(y) {
+    var d = new Date(y, 2, 15);
+    while (d.getDay() === 0 || d.getDay() === 6) d = addDays(d, 1);
+    return d;
+  }
+  function li(ul, t, head) {
+    var x = document.createElement("li");
+    if (head) { var b = document.createElement("b"); b.textContent = head; x.appendChild(b); x.appendChild(document.createTextNode(t)); }
+    else x.textContent = t;
+    ul.appendChild(x);
+  }
+  function box(cls, k, v, s) {
+    var el = document.createElement("div"); el.className = "big" + (cls ? " " + cls : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s || "";
+    $("sum").appendChild(el);
+  }
+  function make() {
+    var Y = Number($("yr").value), F = Y + 1, muki = $("muki").value, how = $("how").value;
+    var ded = num($("ded").value), inc = num($("inc").value), work = $("work").value, ins = $("ins").value;
+    var hhRaw = $("hh").value.trim(), hh = num(hhRaw), np = Math.max(1, Math.floor(num($("np").value)) || 1), nk = Math.floor(num($("nk").value));
+    var order = $("order"), todo = $("todo");
+    $("sum").innerHTML = ""; order.innerHTML = ""; todo.innerHTML = "";
+    $("result").hidden = false;
+    var dv = $("dt").value;
+    if (!dv) {
+      box("no", "出す日", "出す日（出した日）を入れてください", "まだ決めていなければ、出すつもりの日を入れます。届く順番は、出す日から数えます。");
+      $("memo").textContent = ""; $("ng").textContent = ""; return;
+    }
+    var p = dv.split("-"), D = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var start = new Date(F, 0, 1), kStart = new Date(F, 1, 16), dl = deadline(F), last5 = new Date(Y + 5, 11, 31);
+    if (D < start) {
+      box("no", "出す日", fmt(D) + " にはまだ出せません", Y + "年分の確定申告は、" + F + "年1月1日（税金が戻る申告）か、" + F + "年2月16日（払う申告）から出せます。日付を入れ直してください。");
+      $("memo").textContent = ""; $("ng").textContent = ""; return;
+    }
+    var late = D > dl;
+    var inPeriod = D >= kStart && D <= dl;
+    // 1. 所得税
+    if (muki === "kanpu") {
+      if (D > last5) box("no", "所得税（税金が戻る申告）", "出せる期間を過ぎています", "還付申告は、その年の翌年1月1日から5年間（" + fmt(last5) + "まで）です。");
+      else box("", "所得税（税金が戻る申告）", inPeriod ? (how === "etax" ? "振り込みは " + md(addDays(D, 21)) + " ごろ（3週間程度）" : "振り込みは " + md(addMonths(D, 1)) + "〜" + md(addDays(addMonths(D, 1), 15)) + " ごろ（1か月〜1か月半程度）") : "振り込みの日数の目安は、国税庁の案内に書かれていません",
+        (inPeriod ? "国税庁の案内では、2〜3月の確定申告の期間中は、紙なら1か月〜1か月半程度、自宅などからのe-Taxなら3週間程度で処理するとされています（書類の不備・別送の書類・同じ人の複数回の申告は、この目安から外れます）。" : "期間中（2月16日〜3月15日）の目安は、紙で1か月〜1か月半程度、e-Taxで3週間程度です。期間の外に出したときは、これを参考にします。") +
+          "\n出せる期間：" + F + "年1月1日〜" + fmt(last5) + "（5年間）");
+    } else if (muki === "nofu") {
+      box(late ? "no" : "", "所得税（税金を払う申告）", late ? "期限（" + fmt(dl) + "）を過ぎています" : "申告と納付の期限は " + fmt(dl),
+        late ? "期限を過ぎた申告（期限後申告）は、できるだけ早く出します。延滞税などがかかることがあるので、くわしくは税務署で確かめます。" : "期限の日までに、申告書を出して納付も済ませます。口座振替は、振替の依頼書を期限までに出す必要があります（税務署で確かめます）。");
+    } else {
+      box("mid", "所得税", "戻るか払うかは、申告書を作るとわかります", "戻る申告なら" + F + "年1月1日から5年間、払う申告なら" + fmt(dl) + "までが期限です。まず国税庁の作成コーナーで申告書を作ってみると、どちらかがわかります。");
+    }
+    // 2. 住民税
+    var juDown = Math.round(ded * 0.1), juUp = Math.round(inc * 0.1);
+    var juV, juS;
+    if (!ded && !inc) { juV = "増減は小さい見込み"; juS = "申告で新しく入る控除も所得もないので、住民税の所得割は大きくは変わらない見込みです。年の途中で辞めて年末調整がなかった人も、辞めた会社の給料の額は、多くの場合その会社から市区町村に届いているので、申告で大きく変わるのは控除を入れたときです。"; }
+    else {
+      juV = (ded ? "控除で およそ " + yen(juDown) + " 下がる" : "") + (ded && inc ? "／" : "") + (inc ? "所得で およそ " + yen(juUp) + " 上がる" : "");
+      juS = "住民税の所得割の税率は10%なので、控除や所得の金額×10%が、増減のおおまかな目安です（住民税の所得割がかからない人は、下がる分もありません）。所得控除の種類は、基本的に所得税と同じです。\n変わるのは " + F + "年度（" + F + "年6月〜" + (F + 1) + "年5月）の住民税です。";
+    }
+    box(juV.indexOf("上がる") >= 0 && !ded ? "mid" : "", "住民税（" + F + "年度）", juV, juS);
+    // 3. 国保
+    var koV, koS, koCls = "";
+    if (ins === "kokuho") {
+      if (inc) { koV = "所得割が上がる見込み"; koCls = "mid"; koS = "国保の所得割は、前の年の所得から基礎控除43万円を引いた額で決まります。申告で加わった所得 " + yen(inc) + " に、市区町村の所得割の率（医療・支援金・介護の合計。市区町村と年齢で変わる）を掛けた分が増える目安です。率が合計で1割の市区町村なら、およそ " + yen(inc * 0.1) + " です。"; }
+      else if (ded) { koV = "控除では変わらない"; koS = "国保の所得割の計算では、医療費控除・社会保険料控除・扶養控除などの所得控除は使われず、基礎控除43万円だけが引かれます。住民税は下がっても、国保の保険料は控除の分では下がりません。"; }
+      else { koV = "大きくは変わらない見込み"; koS = "申告で所得が増えなければ、所得割は変わらない見込みです。ただ、所得がわかることで軽減（7割・5割・2割）の判定ができるようになります。"; }
+      koS += "\n変わるのは " + F + "年度（" + F + "年4月〜" + (F + 1) + "年3月）の保険料で、通知は6〜7月ごろ（市区町村で違う）です。";
+    } else if (ins === "fuyo") {
+      koV = "扶養の条件を確かめる"; koCls = inc ? "mid" : "";
+      koS = "自分で払う保険料はありません。ただ、申告で所得が増えると、健康保険の扶養の条件（収入の見込み）に当たるかを、家族の勤め先の健康保険で確かめることになります。";
+    } else if (ins === "koki") {
+      koV = "後期高齢者医療の保険料が変わることがある"; koCls = inc ? "mid" : "";
+      koS = "後期高齢者医療の保険料も、前の年の所得をもとに決まります。くわしい計算は、都道府県の後期高齢者医療広域連合か市区町村の窓口で確かめます。";
+    } else {
+      koV = "申告では変わらない"; koS = (ins === "ninkei" ? "任意継続の保険料は、辞めたときの給料などで決まり、確定申告では変わりません。" : "会社の健康保険の保険料は、毎月の給料で決まり、確定申告では変わりません。") + "国保に入っていない年度は、国保の保険料の話はありません。";
+    }
+    box(koCls, "健康保険", koV, koS);
+    // 4. 国保の軽減
+    if (ins === "kokuho" && hhRaw !== "") {
+      var b7 = 430000 + 100000 * Math.max(0, nk - 1), b5 = b7 + 310000 * np, b2 = b7 + 570000 * np;
+      var kv = hh <= b7 ? "7割軽減に当たりそう" : (hh <= b5 ? "5割軽減に当たりそう" : (hh <= b2 ? "2割軽減に当たりそう" : "軽減には当たらない見込み"));
+      box(hh <= b2 ? "" : "mid", "国保の軽減（均等割・平等割）の見込み", kv,
+        "2026年度の市区町村の例の基準：7割は " + yen(b7) + " 以下、5割は " + yen(b5) + " 以下、2割は " + yen(b2) + " 以下（世帯の所得の合計）。\n軽減は申請しなくても市区町村が判定しますが、世帯の中に所得を申告していない人がいると当たりません。65歳以上の年金の扱いなど判定の細かい所は市区町村で違うので、窓口で確かめます。");
+    }
+    // 届く順番
+    li(order, fmt(D) + "：確定申告を出す（" + (how === "etax" ? "e-Tax" : "紙") + "）。申告書の中身は、住民税の申告としても扱われ、市区町村に回ります", "① 申告");
+    if (muki === "kanpu" && D <= last5) li(order, (inPeriod ? (how === "etax" ? md(addDays(D, 21)) + " ごろ" : md(addMonths(D, 1)) + "〜" + md(addDays(addMonths(D, 1), 15)) + " ごろ") : "日数は国税庁の案内に書かれていない") + "：所得税の還付金が口座に振り込まれる。処理の状況はe-Taxのマイページで見られる", "② 所得税の還付");
+    else if (muki === "nofu") li(order, fmt(dl) + "まで：所得税を納める", "② 所得税の納付");
+    else li(order, "戻る申告なら振り込み、払う申告なら " + fmt(dl) + " までに納付", "② 所得税");
+    if (work === "toku") li(order, F + "年5〜6月ごろ：会社を通じて住民税の決定通知書を受け取る。" + F + "年6月の給料から、新しい額の天引きが始まる（翌年5月までの12回）", "③ 住民税");
+    else li(order, F + "年6月ごろ：市区町村から住民税の納税通知書が届く。納める月は6月・8月・10月・1月の中で市区町村が決める" + (work === "nenkin" ? "（年金から引かれる人もいる）" : ""), "③ 住民税");
+    var n4 = "④";
+    if (ins === "kokuho") { li(order, F + "年6〜7月ごろ（市区町村で違う）：" + F + "年度の国保の保険料の通知。" + Y + "年の所得で決まる", "④ 国保の保険料"); n4 = "⑤"; }
+    if (late) li(order, "期限のあとに出したときや、住民税・国保がもう決まったあとに出したときは、決まった額が直されることがある。いつ・どう直るかは市区町村に確かめる", n4 + " あとから出したとき");
+    // 次にやること
+    if (muki !== "kanpu" || D <= last5) {
+      li(todo, "申告書の控え（e-Taxなら受付の記録）を保存する。住民税・国保の通知と見比べるときに使う");
+      if (muki === "kanpu") li(todo, "還付金の振込先の口座を、本人名義の口座にしておく");
+    }
+    if (ded) li(todo, "控除を入れた分が住民税に入っているかを、" + F + "年6月ごろの住民税の通知書の「所得控除」の欄で確かめる");
+    if (inc) li(todo, "副業などの所得が加わった分、" + F + "年度の住民税" + (ins === "kokuho" ? "と国保の保険料" : "") + "が上がる見込みなので、" + F + "年6月からの支払いの分を取っておく");
+    if (ins === "kokuho") li(todo, "国保の世帯の全員（収入がない人も）が所得を申告しているか確かめる。申告していない人がいると、軽減に当たらない");
+    if (ins === "kokuho" && ded && !inc) li(todo, "国保の保険料が下がらなくても、まちがいではない（所得控除は国保の計算に使わない）と覚えておく");
+    if (work === "futsu") li(todo, "6月ごろに届く住民税の納税通知書を、捨てずに納める月ごとに分けておく");
+    li(todo, "通知の額がおかしいと思ったら、住民税は市区町村の税の窓口、国保は国保の窓口に聞く");
+    // 文
+    $("memo").textContent = Y + "年分の確定申告を\n" + md(D) + "に出しました。\n\n" +
+      (ins === "kokuho" ? "・" + F + "年度の国保の\n　保険料の通知は\n　いつごろ届きますか\n・世帯の全員の所得は\n　申告されていますか\n" : "") +
+      "・申告の内容は\n　" + F + "年度の住民税に\n　入っていますか\n" + (late ? "・もう決まった住民税" + (ins === "kokuho" ? "・\n　国保" : "") + "は\n　直りますか\n" : "") +
+      "\n確かめたいので\n教えてください。";
+    $("ng").textContent = "・住民税と国保は、申告した年ではなく、その次の年度に変わる（" + Y + "年分の申告→" + F + "年度）\n" +
+      "・国保の所得割は所得控除を使わないので、医療費控除などで住民税が下がっても国保は下がらない\n" +
+      "・副業などの所得は、住民税にも国保にも入る。所得税の申告が要らない20万円以下でも、住民税の申告は要る\n" +
+      "・確定申告を出せば、住民税の申告は別に出さなくてよい\n" +
+      "・ふるさと納税の住民税の分は、" + F + "年6月からの住民税が減る形で入る\n" +
+      "・額はこのページでは出していない（目安だけ）。正確な額は住民税の通知書と国保の通知で確かめる";
+  }
+  $("make").addEventListener("click", function () { make(); if (!DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("yr").value = "2026"; $("muki").value = "kanpu"; $("dt").value = "2027-02-20"; $("how").value = "etax";
+    $("ded").value = "180000"; $("inc").value = "0"; $("work").value = "futsu"; $("ins").value = "kokuho";
+    $("hh").value = "800000"; $("np").value = "1"; $("nk").value = "1";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
