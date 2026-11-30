@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>産休・育休の保険料の免除の判定｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5; --mus: #c99a2e; --mid-soft: #fbf1d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622; --mus: #e3c578; --mid-soft: #3a3322;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input, select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; min-width: 0; }
+  .chk { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0; font-size: .92rem; }
+  .chk input { width: auto; margin-top: 6px; flex: none; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  .big.mid { background: var(--mid-soft); }
+  ol.tl, ul.tl { margin: 0; padding-left: 1.3em; } .tl li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .lead, .mihon .hint, .mihon .chk, .mihon #bonusBox { display: none; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #tl, .mihon #todo, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>産休・育休の保険料の免除の判定</h1>
+  <p class="lead">働き方と、出産予定日・産休や育休の日付を入れると、健康保険・厚生年金、または国民年金・国民健康保険の保険料が免除になる月、ボーナス（賞与）の保険料の扱い、だれがいつまでに何を出すかを出します。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 働き方と立場</h2>
+    <label class="f" for="who">いまの働き方</label>
+    <select id="who">
+      <option value="k">会社で健康保険・厚生年金に入っている（会社員・パートなど）</option>
+      <option value="y">会社の役員・社長として厚生年金に入っている</option>
+      <option value="f">自営業・フリーランス・無職など（国民年金に自分で入っている）</option>
+      <option value="h">家族の扶養に入っている（国民年金の第3号・健康保険の扶養）</option>
+    </select>
+    <label class="f" for="role">あなたの立場</label>
+    <select id="role">
+      <option value="m">出産する本人</option>
+      <option value="d">出産しない親（父・養親など）</option>
+    </select>
+    <label class="chk" id="kokuhoRow"><input type="checkbox" id="kokuho" checked>国民健康保険（国保）に入っている</label>
+  </div>
+
+  <div class="card">
+    <h2>2. 出産の日</h2>
+    <label class="f" for="due">出産予定日</label>
+    <input type="date" id="due">
+    <label class="f" for="born">もう生まれていれば、出産した日<span class="hint">まだなら空のままで大丈夫です</span></label>
+    <input type="date" id="born">
+    <label class="chk"><input type="checkbox" id="multi">双子など（多胎妊娠）</label>
+  </div>
+
+  <div class="card" id="kaishaBox">
+    <h2>3. 産休・育休の日付</h2>
+    <div id="sankyuBox">
+      <label class="f" for="ss">産休（産前休業）を取り始める日<span class="hint">空なら、出産予定日の42日前（双子などは98日前）から取ったとして出します</span></label>
+      <input type="date" id="ss">
+    </div>
+    <label class="f" for="iku">育休</label>
+    <select id="iku">
+      <option value="1">取る（取った）</option>
+      <option value="0">取らない</option>
+    </select>
+    <div id="ikuBox">
+      <label class="f" for="is">育休を始める日<span class="hint">空なら、出産する本人は産休の次の日、出産しない親は出産の日から取ったとして出します</span></label>
+      <input type="date" id="is">
+      <label class="f" for="ie">育休を終える日（復帰する日の前の日）</label>
+      <input type="date" id="ie">
+    </div>
+    <div id="bonusBox">
+      <label class="f" for="b1">休んでいる間にボーナス（賞与）が出る日<span class="hint">わからなければ空のままで大丈夫です。2回まで</span></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <input type="date" id="b1"><input type="date" id="b2">
+      </div>
+    </div>
+  </div>
+  <button id="make" type="button">免除になる月を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>できあがり</h2>
+    <div id="sum"></div>
+    <h3>月ごとの一覧</h3>
+    <ul class="tl" id="tl"></ul>
+    <h3>次にやること</h3>
+    <ol class="tl" id="todo"></ol>
+    <h3>会社・窓口に伝える文</h3>
+    <div class="memo" id="memo"></div>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※日本年金機構の案内にある一般的な決まりで出した目安です（会社員などの産休：出産の日〈予定日より遅れたときは予定日〉以前42日〈多胎は98日〉から出産の日後56日までに休んだ期間について、産休を始めた月から、終えた日の次の日がある月の前の月まで〈終えた日が月末ならその月まで〉。育休：始めた日の月から、終えた日の次の日がある月の前の月まで。始めた月と終えた日の次の日の月が同じでも、その月に14日以上休めば免除。ボーナスの保険料は、ボーナスが出た月の末日を含んで、続けて1か月を超える育休を取ったときに免除。国民年金の産前産後：出産予定日〈または出産日〉の月の前の月から4か月〈多胎は3か月前から6か月〉。国民年金の育児免除：2026年10月から。国保：出産予定月の前の月から4か月〈多胎は6か月〉の均等割と所得割）。最終的な扱いは、会社・年金事務所・市区町村が決めます。<br>
+  最終更新：2026年11月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function pd(s) { if (!s) return null; var a = s.split("-"); return new Date(+a[0], +a[1] - 1, +a[2]); }
+  function add(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function mi(d) { return d.getFullYear() * 12 + d.getMonth(); }
+  function ml(i) { return Math.floor(i / 12) + "年" + (i % 12 + 1) + "月"; }
+  function fd(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  function lastDay(i) { return new Date(Math.floor(i / 12), i % 12 + 1, 0); }
+  function addMonth(d, n) {
+    var y = d.getFullYear(), m = d.getMonth() + n, dd = d.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(dd, last));
+  }
+  function days(a, b) { return Math.round((b - a) / 86400000) + 1; }
+  function range(a, b) { if (a > b) return ""; return a === b ? ml(a) + "（1か月）" : ml(a) + "〜" + ml(b) + "（" + (b - a + 1) + "か月）"; }
+  function li(ul, t) { var e = document.createElement("li"); e.textContent = t; ul.appendChild(e); }
+  function big(k, v, s, cls) { return '<div class="big ' + (cls || "") + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>'; }
+
+  function sync() {
+    var who = $("who").value, role = $("role").value;
+    $("kokuhoRow").hidden = who !== "f";
+    $("kaishaBox").hidden = !(who === "k" || who === "y");
+    $("sankyuBox").hidden = role !== "m";
+    $("ikuBox").hidden = $("iku").value !== "1";
+  }
+  ["who", "role", "iku"].forEach(function (id) { $(id).addEventListener("change", sync); });
+
+  if (DEMO) {
+    $("due").value = "2027-03-15";
+    $("ie").value = "2028-03-14";
+    $("b1").value = "2027-07-10";
+    $("b2").value = "2027-12-10";
+  }
+  sync();
+
+  $("make").addEventListener("click", function () {
+    var who = $("who").value, role = $("role").value, multi = $("multi").checked;
+    var due = pd($("due").value), born = pd($("born").value);
+    var sum = "", tl = $("tl"), todo = $("todo"), memo = [], ng = [];
+    tl.innerHTML = ""; todo.innerHTML = ""; $("result").hidden = true;
+    if (!due && !born) { alert("出産予定日を入れてください"); return; }
+    var base = born || due;
+    var months = {}; // month index -> list of labels
+    function mark(a, b, label) { for (var i = a; i <= b; i++) { (months[i] = months[i] || []).push(label); } }
+
+    if (who === "h") {
+      sum += big("保険料の免除", "免除の手続きはありません", "扶養に入っている間は、国民年金（第3号）も健康保険も、自分で払う保険料がもともとないためです。", "mid");
+      li(todo, "扶養に入れてくれている家族の会社に、出産の予定を伝えます（出産育児一時金や、子どもを扶養に入れる手続きのため）");
+      li(todo, "扶養から外れる収入になったときや、自分で国民年金・国保に入ることになったときは、その時点で国民年金・国保の免除をもう一度調べます");
+      memo.push("（家族の会社へ）\n出産予定日は" + fd(base) + "です。\n生まれたら子どもを扶養に入れたいので、\n必要な書類を教えてください。");
+      ng.push("・扶養から外れて第1号になると、国民年金の産前産後の免除が使えるようになります。");
+    } else if (who === "k" || who === "y") {
+      var sMon = null, sEndMon = null, sankyuEnd = null, ikuA = null, ikuB = null, ikuMonA = null, ikuMonB = null;
+      // 産休
+      if (role === "m") {
+        var preStart = add(due || born, multi ? -97 : -41);
+        var ss = pd($("ss").value) || preStart;
+        if (ss < preStart) { ng.push("・産休の免除の対象は、出産予定日の" + (multi ? 98 : 42) + "日前からです。それより前に休んだ日は、産休の免除には入りません（" + fd(preStart) + "から）。"); ss = preStart; }
+        sankyuEnd = add(base, 56);
+        sMon = mi(ss); sEndMon = mi(add(sankyuEnd, 1)) - 1;
+        mark(sMon, sEndMon, "産休");
+        var sLimit = addMonth(sankyuEnd, 1); sLimit = add(sLimit, -1);
+        sum += big("産休の間の健康保険・厚生年金", range(sMon, sEndMon), "産休 " + fd(ss) + "〜" + fd(sankyuEnd) + (born ? "" : "（予定）") + "。本人の分も会社の分も免除。年金は納めた期間として数えられます。");
+        li(todo, "会社に産休を取ることと出産予定日を伝え、「産前産後休業取得者申出書」を出してもらいます。会社が出す期限は、産休の間か、産休を終えた日から1か月以内（目安：" + fd(sLimit) + "まで）");
+        if (!born) li(todo, "生まれたら、出産した日を会社に伝えます。予定日とずれると産休の期間が変わるので、会社が「変更（終了）届」を出します");
+        memo.push("（会社へ・産休）\n出産予定日は" + fd(due || born) + "です。\n" + fd(ss) + "から産休を取ります。\n産前産後休業取得者申出書の手続きを\nお願いします。");
+      }
+      // 育休
+      if ($("iku").value === "1") {
+        if (who === "y") {
+          sum += big("育休の間の健康保険・厚生年金", "役員は免除の対象外", "育休の保険料の免除は、法律の育児休業を取れる「労働者」が対象です。役員は対象になりません（産休の免除は受けられます）。", "no");
+          ng.push("・役員の育休は保険料の免除がありません。休む間の保険料をどう払うか、早めに顧問の社会保険労務士などに確かめてください。");
+        } else {
+          ikuA = pd($("is").value) || (role === "m" ? add(sankyuEnd, 1) : base);
+          ikuB = pd($("ie").value);
+          if (!ikuB) { alert("育休を終える日を入れてください"); return; }
+          if (ikuB < ikuA) { alert("育休を終える日が、始める日より前になっています"); return; }
+          ikuMonA = mi(ikuA); var nm = mi(add(ikuB, 1));
+          var ikuLabel;
+          if (nm > ikuMonA) {
+            ikuMonB = nm - 1;
+            mark(ikuMonA, ikuMonB, "育休");
+            ikuLabel = range(ikuMonA, ikuMonB);
+            sum += big("育休の間の健康保険・厚生年金", ikuLabel, "育休 " + fd(ikuA) + "〜" + fd(ikuB) + "。終える日の次の日がある月（" + ml(nm) + "）からは保険料がかかります。");
+          } else {
+            var d14 = days(ikuA, ikuB);
+            if (d14 >= 14) {
+              ikuMonB = ikuMonA; mark(ikuMonA, ikuMonA, "育休（14日以上）");
+              sum += big("育休の間の健康保険・厚生年金", ml(ikuMonA) + "（1か月）", "月の途中で始めて同じ月に終える育休でも、その月に14日以上（この入力では" + d14 + "日）休むので免除です。");
+            } else {
+              sum += big("育休の間の健康保険・厚生年金", "免除にならない見込み", "同じ月の中で始めて終える育休で、休む日が" + d14 + "日（14日未満）のため。終える日を月末まで延ばすか、14日以上にすると変わります。", "no");
+            }
+          }
+          if (role === "m" && sankyuEnd && ikuA > add(sankyuEnd, 1)) ng.push("・産休が終わってから育休が始まるまでに間があります。その間の月は保険料がかかることがあります。");
+          var iLimit = add(addMonth(ikuB, 1), -1);
+          li(todo, "会社に育休の期間を伝え、「育児休業等取得者申出書」を出してもらいます。育休を延ばすときや分けて取るときは、そのたびに出します（期限は育休の間か、終えた日から1か月以内。目安：" + fd(iLimit) + "まで）");
+          li(todo, "予定より早く復帰するときは、会社が「育児休業等取得者終了届」を出します。早く伝えるほど手続きがずれません");
+          memo.push("（会社へ・育休）\n" + fd(ikuA) + "から" + fd(ikuB) + "まで\n育休を取ります。\n育児休業等取得者申出書の手続きを\nお願いします。");
+          // 月末のアドバイス
+          if (ikuB.getDate() !== lastDay(mi(ikuB)).getDate()) {
+            var le = lastDay(mi(ikuB));
+            ng.push("・育休を終える日が月末ではありません。終える日の月（" + ml(mi(ikuB)) + "）は保険料がかかります。仮に終える日を" + fd(le) + "（月末）にすると、その月も免除の月に入ります。休む日をどうするかは、会社と相談して決めてください。");
+          }
+        }
+      }
+      // 賞与
+      ["b1", "b2"].forEach(function (id) {
+        var b = pd($(id).value); if (!b) return;
+        var bm = mi(b), le = lastDay(bm), txt, cls = "";
+        if (ikuA && ikuB && le >= ikuA && le <= ikuB && ikuB >= addMonth(ikuA, 1)) {
+          txt = "免除の見込み"; var s = fd(b) + "のボーナス。その月の末日（" + fd(le) + "）を含んで、続けて1か月を超える育休のため。";
+        } else if (sMon !== null && bm >= sMon && bm <= sEndMon) {
+          txt = "産休の免除の月に出るボーナス"; cls = "mid"; s = fd(b) + "のボーナス。産休の免除の月に入っています。ボーナスの保険料がどう扱われるかは、会社の担当者に確かめてください。";
+        } else if (ikuA && ikuB && le >= ikuA && le <= ikuB) {
+          txt = "免除にならない見込み"; cls = "no"; s = fd(b) + "のボーナス。月末は育休中ですが、育休が続けて1か月を超えないため、ボーナスの保険料はかかります。";
+        } else {
+          txt = "免除にならない見込み"; cls = "no"; s = fd(b) + "のボーナス。その月の末日が、免除の対象の休みの中に入っていません。";
+        }
+        sum += big("ボーナス（賞与）の保険料", txt, s, cls);
+      });
+      li(todo, "復帰したあと、短い時間で働くなどで給料が下がるときは、会社に「育児休業等終了時報酬月額変更届」（産休明けにすぐ復帰するなら「産前産後休業終了時報酬月額変更届」）と、3歳未満の子を育てるときの「養育期間標準報酬月額特例申出書」を出してもらえるか聞きます");
+      ng.push("・免除になるのは健康保険（40歳以上は介護保険の分も）と厚生年金の保険料です。住民税はこの免除に入りません。雇用保険料は給料にかかる保険料なので、給料が出ない月はかかりません。");
+      ng.push("・手続きをするのは会社です。自分で年金事務所に出すものではないので、会社が出したかを給与明細（保険料の天引きがなくなっているか）で確かめると安心です。");
+    } else if (who === "f") {
+      var bm2 = mi(base);
+      if (role === "m") {
+        var a = multi ? bm2 - 3 : bm2 - 1, b = a + (multi ? 5 : 3);
+        mark(a, b, "国民年金・産前産後");
+        sum += big("国民年金の保険料（産前産後の免除）", range(a, b), "出産予定日（または出産日）の月の" + (multi ? "3か月前から6か月" : "前の月から4か月") + "。年金は納めたものとして数えられます。");
+        var from6 = addMonth(due || born, -6);
+        li(todo, "住民票のある市区町村の国民年金の窓口に「産前産後免除」の届け出をします。出産予定日の6か月前（" + fd(from6) + "ごろ）から出せて、生まれたあとでも出せます。郵送やマイナポータルでもできます");
+        li(todo, "出産前に出すときは、母子健康手帳か、出産予定日がわかる医療機関の証明書を持っていきます");
+        memo.push("（市区町村の国民年金の窓口へ）\n出産予定日は" + fd(due || born) + "です。\n国民年金の産前産後免除の\n届け出をしたいです。");
+        // 育児免除
+        var ia = b + 1, ib = b + 9, start = 2026 * 12 + 9;
+        var ia2 = Math.max(ia, start);
+        if (ib >= start) {
+          mark(ia2, ib, "国民年金・育児");
+          sum += big("国民年金の保険料（育児の免除）", range(ia2, ib), "2026年10月から始まった免除。産前産後の免除に続く9か月（2026年10月より前の月は入りません）。");
+          if (b >= 2026 * 12 + 8) li(todo, "育児の免除は、産前産後の免除のあとも子と同じ住所で育てていることを年金機構が確かめられれば、届け出なしで「育児免除該当通知書」が届きます。届かないときは市区町村の窓口に聞きます");
+          else li(todo, "産前産後の免除が2026年9月より前に終わっているので、育児の免除は市区町村の国民年金の窓口に「育児免除該当届」を出して始めます");
+        }
+      } else {
+        var ca = bm2, cb = mi(addMonth(base, 12)) - 1;
+        if (cb - ca + 1 > 12) cb = ca + 11;
+        var st = 2026 * 12 + 9, ca2 = Math.max(ca, st);
+        if (cb >= st) {
+          mark(ca2, cb, "国民年金・育児");
+          sum += big("国民年金の保険料（育児の免除）", range(ca2, cb), "2026年10月から始まった免除。子を育てることになった月から、1歳の誕生日の前の月まで（最大12か月）。");
+          li(todo, "住民票のある市区町村の国民年金の窓口に「育児免除該当届」を出します。子と同じ住所で暮らしていることが条件です。出産しない親は、届け出がないと始まりません");
+          memo.push("（市区町村の国民年金の窓口へ）\n子どもが" + fd(base) + "に生まれ（る予定で）、\n一緒に暮らして育てています。\n国民年金の育児免除の\n届け出をしたいです。");
+        } else {
+          sum += big("国民年金の保険料（育児の免除）", "対象の月がありません", "育児の免除は2026年10月からの月だけが対象です。子が1歳になる月までに2026年10月が来ないため。", "no");
+          li(todo, "保険料を払うのが苦しいときは、所得で決まるふつうの免除・納付猶予を市区町村の国民年金の窓口で相談できます");
+        }
+      }
+      if ($("kokuho").checked) {
+        if (role === "m") {
+          var ka = multi ? bm2 - 3 : bm2 - 1, kb = ka + (multi ? 5 : 3);
+          mark(ka, kb, "国保の均等割と所得割");
+          sum += big("国民健康保険の保険料", range(ka, kb), "出産予定月の" + (multi ? "3か月前から6か月" : "前の月から4か月") + "の、均等割と所得割の分が免除。世帯にかかる分（平等割など）は残ることがあります。");
+          li(todo, "国保の免除に届け出が要るかは、市区町村によって案内がちがいます。国民年金の届け出のときに、国保の窓口にも聞きます");
+        } else {
+          ng.push("・国保の産前産後の免除は、出産する本人の保険料が対象です。出産しない親の国保の保険料は変わりません。");
+        }
+      }
+      ng.push("・国民年金の免除の期間中も、付加保険料（月400円）は納められます。");
+      ng.push("・すでに前払い（前納）や口座振替をしている人は、払い方が変わることがあります。届け出のときに窓口で確かめてください。");
+    }
+
+    // 月ごとの一覧
+    var keys = Object.keys(months).map(Number).sort(function (x, y) { return x - y; });
+    if (keys.length) {
+      var lo = keys[0] - 1, hi = keys[keys.length - 1] + 1;
+      for (var i = lo; i <= hi; i++) li(tl, ml(i) + "：" + (months[i] ? "免除（" + months[i].join("、") + "）" : "保険料がかかる"));
+    } else li(tl, "免除になる月はありません");
+
+    $("sum").innerHTML = sum;
+    $("memo").textContent = memo.join("\n\n") || "（この入力では、伝える文はありません）";
+    $("ng").textContent = ng.join("\n");
+    $("result").hidden = false;
+    if (!DEMO) $("result").scrollIntoView({ behavior: "smooth" });
+  });
+  if (DEMO) $("make").click();
+})();
+</script>
+</body>
+</html>
