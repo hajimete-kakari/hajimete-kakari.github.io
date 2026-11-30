@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>国民年金の追納 期限と額の目安｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date], input[type=month] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #chk li, .mihon #memo, .mihon #ng, .mihon #rows li { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>国民年金の追納 期限と額の目安</h1>
+  <p class="lead">国民年金の免除・納付猶予・学生納付特例を受けた月を、あとから払う（追納する）ときに、どの月がいつまで払えるか、加算がつくか、令和8年度に払うといくらになるかの目安を出します。年金事務所に出す前のメモも出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 免除などを受けた期間</h2>
+    <label class="f" for="kind">受けたもの<span class="hint">承認の通知（はがき）に書いてある種類</span></label>
+    <select id="kind">
+      <option value="0">全額免除</option>
+      <option value="0y">納付猶予</option>
+      <option value="0g">学生納付特例</option>
+      <option value="1">4分の3免除</option>
+      <option value="2">半額免除</option>
+      <option value="3">4分の1免除</option>
+    </select>
+    <label class="f" for="part" id="partL">一部免除で、自分が払う分（残りの保険料）は払った？</label>
+    <select id="part">
+      <option value="yes">払った</option>
+      <option value="no">払っていない月がある</option>
+    </select>
+    <label class="f" for="from">最初の月</label>
+    <input type="month" id="from">
+    <label class="f" for="to">最後の月</label>
+    <input type="month" id="to">
+  </div>
+
+  <div class="card">
+    <h2>2. 追納のつもり</h2>
+    <label class="f" for="ap">追納を申し込む月<span class="hint">年金事務所に申込書を出すつもりの月</span></label>
+    <input type="month" id="ap">
+    <label class="f" for="old">老齢基礎年金（65歳からの年金）を受け取れる人？<span class="hint">繰上げで受け取っている人も「はい」</span></label>
+    <select id="old">
+      <option value="no">いいえ</option>
+      <option value="yes">はい</option>
+    </select>
+    <label class="f" for="mix">ほかの種類の免除・猶予を受けた月もある？</label>
+    <select id="mix">
+      <option value="no">ない</option>
+      <option value="yes">ある</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>年度ごとの目安（古い順）</h3>
+    <ul class="mo" id="rows"></ul>
+    <h3>申し込みの前にやること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>年金事務所に出す前のメモ</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">メモをコピー</button>
+    <h3>年金事務所で確かめること</h3>
+    <ul class="mo" id="chk"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※日本年金機構「国民年金保険料の追納制度」（2026年4月1日更新）の、追納できる期間・加算の決まり・令和8年度中に追納する場合の1か月分の額をもとにした目安です。実際の額と期限は、年金事務所から届く納付書で確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  // 令和8年度中に追納する場合の1か月分（円）。列：全額・猶予・学生／4分の3／半額／4分の1
+  var R8 = {
+    2016: [16850, 12630, 8420, 4210], 2017: [17070, 12800, 8530, 4260], 2018: [16900, 12670, 8450, 4220],
+    2019: [16950, 12720, 8470, 4240], 2020: [17070, 12800, 8530, 4260], 2021: [17110, 12830, 8550, 4270],
+    2022: [16990, 12740, 8490, 4250], 2023: [16770, 12580, 8380, 4190], 2024: [16980, 12730, 8490, 4240],
+    2025: [17510, 13130, 8750, 4380]
+  };
+  var NAME = { "0": "全額免除", "0y": "納付猶予", "0g": "学生納付特例", "1": "4分の3免除", "2": "半額免除", "3": "4分の1免除" };
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function P(s) { var a = s.split("-"); return parseInt(a[0], 10) * 12 + parseInt(a[1], 10) - 1; }
+  function ym(n) { return Math.floor(n / 12) + "年" + (n % 12 + 1) + "月"; }
+  function fy(n) { var y = Math.floor(n / 12), m = n % 12 + 1; return m >= 4 ? y : y - 1; }
+  function wa(y) { return y >= 2019 ? (y === 2019 ? "令和元" : "令和" + (y - 2018)) + "年度" : "平成" + (y - 1988) + "年度"; }
+  function yen(n) { return n.toLocaleString("ja-JP") + "円"; }
+  function upd() { var k = $("kind").value; var p = (k === "1" || k === "2" || k === "3"); $("part").hidden = !p; $("partL").hidden = !p; }
+  $("kind").addEventListener("change", upd);
+
+  function make() {
+    var k = $("kind").value, part = $("part").value, f = $("from").value, t = $("to").value, a = $("ap").value,
+        old = $("old").value, mix = $("mix").value, col = k.charAt(0) === "0" ? 0 : parseInt(k, 10);
+    var ichibu = col > 0;
+    ["sum", "rows", "todo", "chk"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("memo").textContent = ""; $("ng").textContent = "";
+    $("result").hidden = false;
+    if (!f || !t || !a) { box("入力が足りません", "月を3つとも入れてください", "", true); return true; }
+    var F = P(f), T = P(t), A = P(a);
+    if (T < F) { box("月を確かめてください", "最後の月が、最初の月より前になっています", "", true); return true; }
+    if (T >= A) { box("月を確かめてください", "追納できるのは、申し込む月より前の月です", "最後の月を、申し込む月より前にしてください。", true); return true; }
+    if (old === "yes") {
+      box("あなたの場合", "追納はできない", "老齢基礎年金を受け取ることができる人は、追納できないとされています。受け取れるかどうかがはっきりしないときは、年金事務所で確かめます。", true);
+      $("ng").textContent = "・ここに出るのは目安。追納できるかを決めるのは年金事務所"; return true;
+    }
+    if (ichibu && part === "no") box("先に確かめること", "払っていない月は追納できない", "一部免除の月は、自分が払う分（残りの保険料）を納めていないと、追納できないとされています。払っていない月がどれかを、年金事務所かねんきんネットで確かめます。", true);
+
+    var AF = fy(A), limit = A - 120; // 承認された月の前10年以内
+    var ok = 0, gone = 0, kasan = 0, total = 0, unknown = 0, oldestOk = null, rows = {};
+    for (var n = F; n <= T; n++) {
+      if (n < limit) { gone++; continue; }
+      ok++; if (oldestOk === null) oldestOk = n;
+      var y = fy(n); rows[y] = rows[y] || { c: 0, a: n, b: n }; rows[y].c++; rows[y].b = n;
+      if (AF >= y + 3) kasan++;
+    }
+    var ys = Object.keys(rows).map(Number).sort();
+    ys.forEach(function (y) {
+      var r = rows[y], add = AF >= y + 3, s = wa(y) + "（" + ym(r.a) + "〜" + ym(r.b) + "）" + r.c + "か月：";
+      if (AF === 2026 && R8[y]) { var m = R8[y][col]; total += m * r.c; s += "1か月" + yen(m) + "×" + r.c + "＝" + yen(m * r.c) + (add ? "（加算あり）" : "（加算なし）"); }
+      else { unknown += r.c; s += (add ? "加算あり" : "加算なし") + "。額は年金事務所で確かめる"; }
+      li("rows", s);
+    });
+
+    if (ok === 0) {
+      box("あなたの場合", "どの月も10年を過ぎている", "追納できるのは、追納が承認された月の前10年以内の月に限られます。" + ym(A) + "に承認されるとすると、" + ym(limit) + "より前の月は追納できません。", true);
+    } else {
+      box("追納できる月の目安", ok + "か月" + (gone ? "（" + gone + "か月は10年を過ぎていて対象外）" : ""), "追納できるのは、追納が承認された月の前10年以内の月です。" + ym(A) + "に承認されるとすると、" + ym(limit) + "の分からが対象です。", gone > 0);
+      box("いちばん古い月の期限の目安", ym(oldestOk + 120) + "までに承認", ym(oldestOk) + "の分は、この月を過ぎて承認されると追納できません。申込書を期限の直前に出すと間に合わないことがあるので、早めに出します。原則として古い月から払います。", false);
+      if (AF === 2026 && unknown === 0) box("令和8年度に払う額の目安", yen(total), "加算のつく月：" + kasan + "か月。免除などを受けた年度の翌年度から数えて3年度目以降に払う月は、当時の保険料に加算がつきます。", false);
+      else box("額の目安", AF === 2026 ? "一部は年金事務所で確かめる" : "令和9年度以降の額はこのページにない", "このページの額は、令和8年度中（2027年3月まで）に追納する場合の表だけです。加算のつく月：" + kasan + "か月。", false);
+    }
+
+    li("todo", "ねんきんネットか年金事務所で、免除などを受けた月と種類を確かめる");
+    if (ichibu) li("todo", "一部免除の月の、自分が払う分を納めたかを確かめる");
+    li("todo", "「国民年金保険料 追納申込書」を用意する（日本年金機構のページから出せる。ねんきんネットでも作れる）");
+    li("todo", "近くの年金事務所に出す（郵送も可。街角の年金相談センターでは手続きできない）");
+    li("todo", "届いた納付書で、金融機関・コンビニ・ペイジーなどで払う（口座振替・クレジットカードでは払えない）");
+    li("todo", "払った年の確定申告・年末調整で、社会保険料控除に入れる");
+
+    $("memo").textContent = "追納の申し込み\n種類：" + NAME[k] + "\n期間：" + ym(F) + "〜" + ym(T) + "\n対象の目安：" + (ok ? ok + "か月（" + ym(oldestOk) + "から）" : "なし") + "\n申し込む月：" + ym(A) + (AF === 2026 && ok && unknown === 0 ? "\n額の目安：" + yen(total) : "") + "\n聞くこと：払う順番、分けて払えるか";
+
+    li("chk", "追納できる月と、いちばん古い月の期限");
+    li("chk", "納付書の額と、加算がつく月");
+    if (mix === "yes") li("chk", "免除と、納付猶予・学生納付特例の月がどちらもあるときの払う順番");
+    li("chk", "一度に全部ではなく、月を選んで分けて払えるか");
+    if (k === "0y" || k === "0g") li("chk", "追納しないと、この期間は年金の額に反映されないこと（受け取る資格の期間には入る）");
+
+    $("ng").textContent = "・ここに出るのは目安。期限と額は年金事務所の納付書で確かめる\n・申込書は期限の直前ではなく早めに出す\n・追納した保険料は社会保険料控除の対象";
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  var now = new Date(); $("ap").value = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2);
+  if (DEMO) { $("kind").value = "0"; $("from").value = "2022-07"; $("to").value = "2024-06"; $("ap").value = "2026-12"; $("old").value = "no"; $("mix").value = "no"; }
+  upd();
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
