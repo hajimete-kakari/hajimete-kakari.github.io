@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>契約社員の途中退職 辞められる道と伝える日｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #chk li, .mihon #memo, .mihon #ng, .mihon #days li { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>契約社員の途中退職 辞められる道と伝える日</h1>
+  <p class="lead">契約期間が決まっている働き方（契約社員・期間のあるパートなど）で、契約の途中に辞めたいときに、どの道があるかを、契約の長さ・始まった日・辞めたい日・理由から並べます。会社に伝える日の目安と、最初の一言も出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 今の契約</h2>
+    <label class="f" for="len">1回の契約の長さ<span class="hint">契約書・労働条件通知書の「契約期間」</span></label>
+    <select id="len">
+      <option value="le1">1年以内（6か月・1年など）</option>
+      <option value="gt1">1年を超える（2年・3年など）</option>
+    </select>
+    <label class="f" for="rei">この契約にあてはまるもの</label>
+    <select id="rei">
+      <option value="none">どちらでもない</option>
+      <option value="age60">60歳以上で結んだ契約</option>
+      <option value="kodo">国の決める高度な専門知識の人としての契約</option>
+    </select>
+    <label class="f" for="start">今の契約が始まった日<span class="hint">更新した人は、今の契約の初日</span></label>
+    <input type="date" id="start">
+    <label class="f" for="end">今の契約が終わる日</label>
+    <input type="date" id="end">
+  </div>
+
+  <div class="card">
+    <h2>2. 辞めたい日と理由</h2>
+    <label class="f" for="want">辞めたい日（最後に在籍する日）</label>
+    <input type="date" id="want">
+    <label class="f" for="riyu">辞めたい理由にいちばん近いもの</label>
+    <select id="riyu">
+      <option value="other">転職したい・ほかの事情</option>
+      <option value="body">体調・けがで続けにくい</option>
+      <option value="family">家族の介護・看病・引っ越し</option>
+      <option value="chigau">入社前に示された条件と、実際がちがう</option>
+    </select>
+    <label class="f" for="nichi">契約書・就業規則にある、辞めるときの申し出の日数<span class="hint">「退職の○日前までに申し出る」など</span></label>
+    <select id="nichi">
+      <option value="0">書いていない・わからない</option>
+      <option value="14">14日前</option>
+      <option value="30">30日前（1か月前）</option>
+      <option value="60">60日前（2か月前）</option>
+      <option value="90">90日前（3か月前）</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>日付の並び</h3>
+    <ul class="mo" id="days"></ul>
+    <h3>伝える前にやること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>最初の一言</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">一言をコピー</button>
+    <h3>相談先で確かめること</h3>
+    <ul class="mo" id="chk"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※民法627条・628条、労働基準法14条・15条・137条（e-Gov法令検索）と、厚生労働省「確かめよう労働条件」の退職のページをもとにした目安です。あなたの場合に辞められるか、理由が「やむを得ない事由」に当たるかを決めるものではありません。迷うときは、都道府県労働局の総合労働相談コーナー（無料）で確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function D(s) { return new Date(s + "T00:00:00"); }
+  function fmt(d) { var w = "日月火水木金土".charAt(d.getDay()); return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）"; }
+  function md(d) { return (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+  function plus1y(d) { var x = new Date(d.getFullYear() + 1, d.getMonth(), d.getDate()); if (x.getMonth() !== d.getMonth()) x = new Date(d.getFullYear() + 1, d.getMonth() + 1, 1); return x; }
+
+  function make() {
+    var len = $("len").value, rei = $("rei").value, s = $("start").value, e = $("end").value,
+        w = $("want").value, riyu = $("riyu").value, nichi = parseInt($("nichi").value, 10);
+    ["sum", "days", "todo", "chk"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("memo").textContent = ""; $("ng").textContent = "";
+    if (!s || !e || !w) { box("入力が足りません", "日付を3つとも入れてください", "", true); $("result").hidden = false; return true; }
+    var start = D(s), end = D(e), want = D(w), today = new Date(); today.setHours(0, 0, 0, 0);
+    if (end < start) { box("日付を確かめてください", "終わる日が、始まった日より前になっています", "", true); $("result").hidden = false; return true; }
+    var ok137 = (len === "gt1" && rei === "none");
+    var y1 = plus1y(start);
+    var atEnd = want >= end;
+    var michi, why, no = false;
+
+    if (atEnd) {
+      michi = "契約が終わる日で辞める（更新しない）";
+      why = "辞めたい日が契約の終わる日以後なので、契約の途中で辞めることにはなりません。更新の話が出る前に「次は更新しない」と伝えるのが、揉めにくい道です。" + (want > end ? "更新しなければ、在籍は契約が終わる日までです。" : "");
+    } else if (ok137 && want >= y1) {
+      michi = "申し出れば、いつでも辞められる決まりの範囲";
+      why = "1年を超える契約（60歳以上・高度な専門知識の契約を除く）は、契約の初日から1年を過ぎた日からは、会社に申し出ることで、いつでも退職できるとされています（労働基準法137条）。辞めたい日はその日より後です。";
+    } else if (riyu === "chigau") {
+      michi = "条件のちがいを確かめ、すぐ解除できるかを相談する";
+      why = "入社のときに明示された労働条件が事実とちがう場合は、働く人はすぐに労働契約を解除できる決まりがあります（労働基準法15条2項）。あなたの場合に当たるかは、示された条件と実際をくらべて、労働基準監督署か総合労働相談コーナーで確かめます。";
+      no = true;
+    } else {
+      michi = "契約の途中：まず会社と話して退職日を決める";
+      why = "契約期間が決まっている場合、途中で辞めるには「やむを得ない事由」が要るとされています（民法628条）。理由なく一方的に辞めて会社に損害が出たときは、賠償を求められる恐れがあります。まずは会社に事情を話し、退職日を話し合います。";
+      if (riyu === "body" || riyu === "family") why += "体調や家族の事情が「やむを得ない事由」に当たるかは、事情によって判断されます。このページでは決められないので、話がまとまらないときは総合労働相談コーナーで確かめます。";
+      no = true;
+    }
+    if (!atEnd && len === "le1") why += "なお、1年以内の契約には、1年を過ぎたら辞められる決まり（労働基準法137条）は当てはまりません。";
+    if (!atEnd && len === "gt1" && rei !== "none") why += "なお、60歳以上・高度な専門知識の契約は、1年を過ぎたら辞められる決まり（労働基準法137条）の対象外です。";
+    box("あなたの道", michi, why, no);
+
+    // ほかの道
+    if (!atEnd) box("ほかの道", "契約が終わる日まで待つ", fmt(end) + "まで待てば、途中で辞めることになりません" + (end >= today ? "（今日からあと" + diff(today, end) + "日）。" : "。"), false);
+    if (ok137 && want < y1) box("ほかの道", "1年を過ぎた日から申し出る", "1年を超える契約なので、" + fmt(y1) + "からは、申し出ればいつでも辞められる決まりの範囲に入ります。", false);
+
+    // 日付
+    var tell = nichi > 0 ? addDays(want, -nichi) : null;
+    li("days", "今の契約が始まった日：" + fmt(start));
+    if (len === "gt1") li("days", "初日から1年を過ぎた日：" + fmt(y1) + (rei === "none" ? "" : "（この契約は対象外）"));
+    li("days", "契約が終わる日：" + fmt(end));
+    li("days", "辞めたい日：" + fmt(want));
+    if (tell) {
+      var left = diff(today, tell);
+      li("days", "伝える日の目安：" + fmt(tell) + "（辞めたい日の" + nichi + "日前）" + (left < 0 ? "。もう過ぎているので、早めに伝えて退職日を相談します" : left === 0 ? "。今日です" : "。今日からあと" + left + "日"));
+    } else {
+      li("days", "伝える日の目安：決まった日数がなければ、引き継ぎや有給の日数も考えて、なるべく早く");
+    }
+
+    // やること
+    li("todo", "契約書・労働条件通知書で、契約期間と「退職」「更新」の書き方を確かめる");
+    li("todo", "就業規則の退職の決まり（申し出の日数・出し方）を確かめる");
+    if (riyu === "body") li("todo", "体調のことを会社にどう伝えるか決める（診断書が要るかは会社に聞く）");
+    if (riyu === "chigau") li("todo", "入社前に受け取った条件（求人票・労働条件通知書）と、実際の給料明細・勤務表を並べておく");
+    li("todo", "残っている有給の日数を確かめる");
+    li("todo", "話した日・相手・言われたことをメモに残す");
+
+    // 一言
+    var m;
+    if (atEnd) m = "お時間をいただき、ありがとうございます。\n今の契約は" + md(end) + "までですが、\n次の更新はせず、\n契約満了で退職したいと考えています。\n引き継ぎの進め方を\nご相談させてください。";
+    else if (ok137 && want >= y1) m = "お時間をいただき、ありがとうございます。\n" + md(want) + "付けで\n退職したいと考えています。\n引き継ぎの進め方を\nご相談させてください。";
+    else m = "お時間をいただき、ありがとうございます。\n" + { other: "一身上の都合で", body: "体調の事情で", family: "家族の事情で", chigau: "働く条件のことで" }[riyu] + "、\n契約の途中ですが、\n" + md(want) + "ごろに\n退職できないか、\nご相談させてください。";
+    $("memo").textContent = m;
+
+    // 相談先
+    li("chk", "契約の途中で辞めたいとき、どの道がとれるか（総合労働相談コーナー・無料）");
+    if (riyu === "body" || riyu === "family") li("chk", "自分の事情が「やむを得ない事由」に当たりそうか");
+    if (riyu === "chigau") li("chk", "示された条件と実際のちがいが、すぐ解除できる場合に当たるか（労働基準監督署）");
+    if (len === "gt1") li("chk", "1年を過ぎた日の数え方が合っているか");
+    li("chk", "辞めたあとの失業保険の扱い（ハローワーク）");
+
+    $("ng").textContent = "・ここに出るのは目安。辞められるかを決めるものではない\n・会社と話して退職日を決めるのが、揉めにくい\n・やむを得ない事由が自分の落ち度で生じたときは、相手への賠償の責任を負うとされている\n・「明日から行かない」は避け、日付の残る形で伝える";
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("len").value = "le1"; $("rei").value = "none"; $("start").value = "2026-04-01"; $("end").value = "2027-03-31"; $("want").value = "2027-01-31"; $("riyu").value = "other"; $("nichi").value = "30"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
