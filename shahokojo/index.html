@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>確定申告の社会保険料控除、退職後の分を足す｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #docs li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>確定申告の社会保険料控除、退職後の分を足す</h1>
+  <p class="lead">会社を辞めた年に確定申告をする人向けです。源泉徴収票の金額と、辞めたあとに自分で払った国保・国民年金・任意継続などを入れると、社会保険料控除に入れる合計の目安、足し忘れやすいもの、用意する書類がわかります。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 会社で引かれていた分</h2>
+    <label class="f" for="gs">源泉徴収票の「社会保険料等の金額」（円）<span class="hint">2枚あるときは合計。再就職先で年末調整を受けたときは、その源泉徴収票の金額</span></label>
+    <input id="gs" type="number" inputmode="numeric" min="0" step="1" placeholder="例：480000">
+    <label class="f" for="ye">再就職先の年末調整で、辞めたあとに払った国保・国民年金も申告した？</label>
+    <select id="ye">
+      <option value="none">年末調整は受けていない（再就職していない・年内に辞めた）</option>
+      <option value="no">年末調整は受けたが、国保・国民年金は書いていない</option>
+      <option value="yes">年末調整で国保・国民年金も書いた</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 辞めたあとに自分で払った分</h2>
+    <p class="hint" style="margin:0 0 6px">その年の1月1日〜12月31日に払った額で数えます（何月分かではなく、払った日で）</p>
+    <label class="f" for="kk">国民健康保険（国保の保険料・国保税）（円）</label>
+    <input id="kk" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+    <label class="f" for="nk">国民年金（円）<span class="hint">去年までの分をまとめて払った分も、今年払ったなら入れる</span></label>
+    <input id="nk" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+    <label class="f" for="nini">任意継続の健康保険（円）</label>
+    <input id="nini" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+    <label class="f" for="mae">国民年金の前納（先の月の分をまとめて払った）</label>
+    <select id="mae">
+      <option value="none">していない</option>
+      <option value="y1">1年以内の分を前納した</option>
+      <option value="y2">2年分を前納した</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. 家族の分</h2>
+    <label class="f" for="fam">家族（配偶者・子など）の国民年金・国保などを、自分が払った額（円）<span class="hint">生計を一にしている家族の分だけ。家族の年金から天引きされた分は入れない</span></label>
+    <input id="fam" type="number" inputmode="numeric" min="0" step="1" placeholder="0">
+    <label class="f" for="fmv">その家族は、途中で別に暮らし始めた？</label>
+    <select id="fmv">
+      <option value="no">いいえ（ずっと生計が同じ）</option>
+      <option value="yes">はい（途中から生計が別）</option>
+    </select>
+  </div>
+  <button id="make" type="button">合計の目安を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>できあがり</h2>
+    <div id="sum"></div>
+    <h3>申告書に入れる順番</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>用意する書類</h3>
+    <ul class="mo" id="docs"></ul>
+    <h3>手元のメモ（コピーできます）</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">メモをコピー</button>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※国税庁タックスアンサー No.1130「社会保険料控除」とそのQ&A（令和8年4月1日現在法令等）をもとにした目安です。税額の計算はしていません。自分の場合の扱いは、税務署や確定申告の相談窓口で確かめてください。<br>
+  最終更新：2026年11月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function n(id) { var v = parseInt(String($(id).value).replace(/[^0-9]/g, ""), 10); return isNaN(v) ? 0 : v; }
+  function yen(v) { return v.toLocaleString("ja-JP") + "円"; }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function make() {
+    var gs = n("gs"), kk = n("kk"), nk = n("nk"), nini = n("nini"), fam = n("fam");
+    var ye = $("ye").value, mae = $("mae").value, fmv = $("fmv").value === "yes";
+    $("sum").innerHTML = ""; $("todo").innerHTML = ""; $("docs").innerHTML = "";
+    var self = kk + nk + nini;
+    var add = (ye === "yes") ? 0 : self;  // 年末調整で書いた分は源泉徴収票に入っている
+    var total = gs + add + fam;
+
+    box("社会保険料控除に入れる合計の目安", yen(total),
+      "源泉徴収票 " + yen(gs) + (ye === "yes" ? "（年末調整で書いた国保・国民年金を含む）" : " ＋ 自分で払った分 " + yen(self)) + (fam ? " ＋ 家族の分 " + yen(fam) : "") + "。払った年の分として、全額を入れます。", false);
+    if (ye === "yes" && self > 0) box("二重に足さない", "自分で払った分は、もう入っている",
+      "年末調整で書いた国保・国民年金は、再就職先の源泉徴収票の「社会保険料等の金額」に入っています。確定申告で同じ額をもう一度足さないようにします。", true);
+    else if (gs > 0 && self === 0 && ye === "none") box("足し忘れていない？", "辞めたあとの分が0円",
+      "辞めた月の翌月から国保・国民年金・任意継続・家族の扶養のどれかに入っているはずです。家族の扶養に入っていたなら0円で合っています。払った分があれば、領収書や通帳で額を確かめて入れます。", true);
+    if (mae === "y1") box("1年以内の前納", "払った年に全額か、年ごとに分けるか",
+      "1年以内の前納は、払った年に全額入れてよいとされています。年ごとに分けて入れる方法も選べます。", false);
+    if (mae === "y2") box("2年前納", "払った年に全額か、年ごとに分けるか",
+      "2年分の前納も、払った年に全額入れてよいとされています。年ごとに分けて入れる方法も選べます。分けるときは、年金の控除証明書に年ごとの額が書かれているかを見ます。", false);
+    if (fam > 0 && fmv) box("途中で別に暮らし始めた家族", "生計が同じだった間に払った分だけ",
+      "生計が同じかは、払ったときで見ます。別になったあとに払った分は、自分の控除に入れられません。入力した額から、その分を引いて考えます。", true);
+
+    // 入れる順番
+    li("todo", "源泉徴収票の「社会保険料等の金額」を書き写す（2枚あれば足す）");
+    if (ye !== "yes") {
+      if (kk) li("todo", "国保：その年に払った額を、領収書・通帳・市区町村の納付の記録で確かめて足す");
+      if (nk) li("todo", "国民年金：控除証明書の額を足す。1〜9月に払った人には10〜11月ごろ、10月以降に初めて払った人には翌年2月上旬に届く。書かれた額に入っていない分があれば、領収書で確かめて足す");
+      if (nini) li("todo", "任意継続：その年に払った額を、領収書や通帳で確かめて足す");
+    } else {
+      li("todo", "年末調整で書いた国保・国民年金は、源泉徴収票の額に入っているので足さない");
+      li("todo", "年末調整のあと（12月など）に払った分があれば、その分だけ足す");
+    }
+    if (fam) li("todo", "家族の分：自分の口座や現金で払った分だけを足す（家族の年金から天引きされた分は家族本人の控除）");
+    li("todo", "確定申告書の「社会保険料控除」の欄に合計を入れる（作成コーナーでは種類ごとに入れる）");
+
+    // 書類
+    li("docs", "源泉徴収票（辞めた会社の分。再就職したなら新しい会社の分も）");
+    if (nk || fam || mae !== "none") li("docs", "国民年金の控除証明書（日本年金機構から届くはがき）。確定申告書に付けるか見せる必要がある。令和8年分を令和9年1月1日以後に出すときは、決まった事項を書いた明細書で代えることもできる");
+    if (kk || nini) li("docs", "国保・任意継続：国税庁のページには添付の決まりは書かれていない。額を確かめるための領収書・通帳・納付額のお知らせは手元に残す");
+    li("docs", "国民年金の控除証明書は、マイナポータルで電子データで受け取れば、e-Taxの確定申告に使える。なくしたときは、ねんきんネットなどで再交付を頼める（1週間程度）");
+
+    $("memo").textContent = "■社会保険料控除のメモ\n源泉徴収票　" + yen(gs) + "\n国保　　　　" + yen(ye === "yes" ? 0 : kk) + "\n国民年金　　" + yen(ye === "yes" ? 0 : nk) + "\n任意継続　　" + yen(ye === "yes" ? 0 : nini) + "\n家族の分　　" + yen(fam) + "\n合計　　　　" + yen(total);
+
+    $("ng").textContent = "・数えるのは「その年に払った額」。何月分の保険料かではない（去年の分を今年払ったら今年に入れる）\n・家族の年金から天引きされた介護保険料などは、その家族の控除。自分には入れない\n・家族の保険料を口座振替で払ったときは、口座の名義人の控除になる\n・年末調整で書いた分を、確定申告でもう一度足さない\n・会社の給料から引かれた分は源泉徴収票に入っているので、給与明細から足し直さない";
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("gs").value = "480000"; $("ye").value = "none"; $("kk").value = "120000"; $("nk").value = "100000"; $("nini").value = "0"; $("mae").value = "none"; $("fam").value = "0"; $("fmv").value = "no"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
