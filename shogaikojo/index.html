@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>障害者控除 入るか・いくら・どこで入れるか｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date], input[type=month] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #chk li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>障害者控除 入るか・いくら・どこで入れるか</h1>
+  <p class="lead">自分や家族の手帳などを選ぶと、所得税の障害者控除の区分と額、退職した年にどこで入れるか（年末調整か確定申告か）、会社や税務署に伝える一言が出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. だれのこと？</h2>
+    <label class="f" for="who">障害のある人</label>
+    <select id="who">
+      <option value="self">自分（申告する本人）</option>
+      <option value="spouse">配偶者（同じ家計）</option>
+      <option value="fam">扶養している家族（16歳未満の子も）</option>
+    </select>
+    <label class="f" for="have">持っているもの・当てはまるもの<span class="hint">いちばん上の等級のものを1つ</span></label>
+    <select id="have">
+      <option value="sh12">身体障害者手帳（1級・2級）</option>
+      <option value="sh36">身体障害者手帳（3〜6級）</option>
+      <option value="se1">精神障害者保健福祉手帳（1級）</option>
+      <option value="se23">精神障害者保健福祉手帳（2級・3級）</option>
+      <option value="ch_j">知的障害の判定（重度と判定）</option>
+      <option value="ch">知的障害の判定（重度以外）</option>
+      <option value="nt_t">65歳以上で市町村などの認定（特別障害者に準ずる）</option>
+      <option value="nt">65歳以上で市町村などの認定（障害者に準ずる）</option>
+      <option value="ne">年末まで6か月以上寝たきりで、介護が要る</option>
+      <option value="apply">身体障害者手帳を申請中・手帳用の診断書がある</option>
+      <option value="nenkin">障害年金を受けているが、手帳や認定はない</option>
+    </select>
+    <label class="f" for="dou" id="douL">その家族と一緒に住んでいる？<span class="hint">自分・配偶者・同じ家計の親族のだれかと</span></label>
+    <select id="dou">
+      <option value="yes">一緒に住んでいる</option>
+      <option value="no">住んでいない（施設など）</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. その年の働き方</h2>
+    <label class="f" for="nc">年末調整は？<span class="hint">退職した年のこと</span></label>
+    <select id="nc">
+      <option value="none">年の途中で辞めて、年末は無職（年末調整なし）</option>
+      <option value="new">年末までに再就職して、新しい会社で年末調整</option>
+      <option value="miss">年末調整は受けたが、障害者控除を入れていない</option>
+      <option value="done">年末調整で入れてもらった</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>やること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>伝える一言</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">一言をコピー</button>
+    <h3>窓口で確かめること</h3>
+    <ul class="mo" id="chk"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※国税庁 タックスアンサー No.1160「障害者控除」、No.1186「身体障害者手帳等の交付を申請中である場合の障害者控除の適用について」（どちらも令和8年4月1日現在法令等）をもとにした所得税の目安です。住民税の控除額は別に決まっています。最後は税務署で確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  // 区分：t＝特別障害者、f＝障害者
+  var KUBUN = { sh12: "t", sh36: "f", se1: "t", se23: "f", ch_j: "t", ch: "f", nt_t: "t", nt: "f", ne: "t" };
+  var NAME = { sh12: "身体障害者手帳1級・2級", sh36: "身体障害者手帳3〜6級", se1: "精神障害者保健福祉手帳1級", se23: "精神障害者保健福祉手帳2級・3級",
+    ch_j: "重度の知的障害と判定された人", ch: "知的障害と判定された人", nt_t: "65歳以上の市町村などの認定（特別障害者に準ずる）", nt: "65歳以上の市町村などの認定（障害者に準ずる）",
+    ne: "6か月以上寝たきりで介護が要る人", apply: "身体障害者手帳を申請中", nenkin: "障害年金のみ" };
+  var WHO = { self: "自分", spouse: "配偶者", fam: "扶養している家族" };
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function upd() { var w = $("who").value, k = KUBUN[$("have").value]; var show = w !== "self" && k === "t"; $("dou").hidden = !show; $("douL").hidden = !show; }
+  $("who").addEventListener("change", upd); $("have").addEventListener("change", upd);
+
+  function make() {
+    var w = $("who").value, h = $("have").value, d = $("dou").value, nc = $("nc").value, k = KUBUN[h];
+    ["sum", "todo", "chk"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("memo").textContent = ""; $("ng").textContent = ""; $("result").hidden = false;
+    var ok = true, gaku = "", kname = "";
+    if (h === "nenkin") {
+      ok = false;
+      box("区分の目安", "この選び方だけでは、対象の一覧に当てはまらない", "障害者控除の対象は、手帳を持っている人、知的障害と判定された人、65歳以上で市町村などの認定を受けた人、寝たきりで介護が要る人などです。障害年金を受けていることは、この一覧には入っていません。手帳を持っていないか、申請できる程度かを先に確かめます。", true);
+    } else if (h === "apply") {
+      box("区分の目安", "入れられる場合がある", "手帳をまだ受け取っていなくても、申告書を出すときに申請中か手帳用の診断書があり、12月31日の時点で手帳を受けられる程度の障害があると認められれば、対象になります。区分は見込みの等級によります（1級・2級なら特別障害者）。", false);
+      gaku = "障害者 27万円／特別障害者 40万円" + (w !== "self" ? "／同居特別障害者 75万円" : "");
+    } else {
+      var dokyo = (w !== "self" && k === "t" && d === "yes");
+      kname = dokyo ? "同居特別障害者" : (k === "t" ? "特別障害者" : "障害者");
+      gaku = dokyo ? "75万円" : (k === "t" ? "40万円" : "27万円");
+      box("区分の目安", kname, WHO[w] + "（" + NAME[h] + "）は、" + (k === "t" ? "特別障害者" : "障害者") + "の区分です。" + (dokyo ? "特別障害者の家族と一緒に住んでいるので、同居特別障害者になります。" : (w !== "self" && k === "t" ? "一緒に住んでいないので、同居の区分にはなりません。" : "")), false);
+    }
+    if (ok) box("所得税の控除額", gaku, "所得から差し引く額です。戻る税金の額ではありません。住民税の控除額は別に決まっています。", false);
+
+    var where = "", say = "";
+    if (nc === "none") { where = "確定申告で入れる"; say = "zei"; }
+    else if (nc === "new") { where = "新しい会社の年末調整で入れる"; say = "kaisha"; }
+    else if (nc === "miss") { where = "確定申告で入れる"; say = "zei"; }
+    else { where = "入れてあるので、ほかの理由がなければ手続きは要らない"; say = "none"; }
+    if (ok) box("どこで入れるか", where, nc === "none" ? "年末調整を受けていないので、翌年の確定申告（還付申告）で入れます。還付申告は翌年1月1日から出せて、5年以内です。" : (nc === "new" ? "新しい会社に出す扶養控除等申告書に、障害者の欄を書きます。前の会社の源泉徴収票も一緒に出します。" : (nc === "miss" ? "年末調整で入れていない控除は、確定申告で入れられます。" : "源泉徴収票の障害者の欄に数字が入っているかを見ます。")), false);
+
+    if (ok) {
+      li("todo", "手帳などの種類と等級（判定・認定の区分）を手元で確かめる");
+      if (h === "apply") li("todo", "手帳の申請日か、手帳用の診断書の日付がわかるものを用意する");
+      if (w === "spouse") li("todo", "配偶者が、同じ家計で所得が一定以下（同一生計配偶者）かを確かめる");
+      if (w === "fam") li("todo", "その家族が、扶養親族（同じ家計で所得が一定以下）かを確かめる");
+      if (nc === "none" || nc === "miss") { li("todo", "退職した会社の源泉徴収票を用意する"); li("todo", "確定申告書の障害者控除の欄に入れる（作成コーナーなら画面に沿って選ぶ）"); }
+      if (nc === "new") li("todo", "新しい会社の扶養控除等申告書の障害者の欄を書いて出す");
+      if (nc === "done") li("todo", "源泉徴収票の障害者の欄に数字が入っているかを見る");
+    } else {
+      li("todo", "身体障害者手帳・精神障害者保健福祉手帳を申請できる程度かを、主治医か市区町村の窓口で確かめる");
+      li("todo", "65歳以上の家族なら、市区町村の障害者控除の認定があるかを確かめる");
+    }
+
+    var who2 = WHO[w] + "が\n" + NAME[h] + "に\n当たります。\n";
+    if (!ok) $("memo").textContent = "障害者控除の\n対象になるか\n知りたいです。\n" + WHO[w] + "は\n障害年金を\n受けていますが、\n手帳はありません。\n対象になる道は\nありますか。";
+    else if (h === "apply") $("memo").textContent = (say === "kaisha" ? "年末調整で" : "確定申告で") + "\n障害者控除を\n入れたいです。\n" + WHO[w] + "は\n身体障害者手帳を\n申請中です。\n見込みの等級で\nどの区分に\nなりますか。";
+    else if (say === "zei") $("memo").textContent = "確定申告で\n障害者控除を\n入れたいです。\n" + who2 + "区分は\n" + kname + "で\n合っていますか。";
+    else if (say === "kaisha") $("memo").textContent = "年末調整で\n障害者控除を\n入れたいです。\n" + who2 + "扶養控除等申告書の\nどこに書けば\nよいですか。";
+    else $("memo").textContent = "（手続きは要らない見込みです）\n源泉徴収票の\n障害者の欄に\n数字が入っているかを\n見てください。";
+
+    li("chk", "区分（障害者・特別障害者・同居特別障害者）が合っているか");
+    if (h === "ch_j" || h === "ch") li("chk", "療育手帳の区分の書き方は自治体で違うので、重度に当たるか");
+    if (h === "apply") li("chk", "手帳を受け取った年と、控除を入れる年の関係");
+    if (w !== "self" && k === "t" && d === "no") li("chk", "長く入院している場合に、同居として扱えるか");
+    if (w === "spouse") li("chk", "配偶者の所得の線（同一生計配偶者に当たるか）");
+    li("chk", "住民税の控除の扱い（所得税とは額がちがう）");
+
+    $("ng").textContent = "・ここに出るのは所得税の目安。最後は税務署で確かめる\n・障害者かどうかは、原則その年の12月31日の状態で見る\n・控除額は所得から引く額で、戻る税金の額ではない\n・入れ忘れても、5年以内なら還付申告・更正の請求で入れられる";
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("who").value = "fam"; $("have").value = "sh12"; $("dou").value = "yes"; $("nc").value = "none"; }
+  upd();
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
