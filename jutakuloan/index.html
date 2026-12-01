@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>住宅ローン控除 退職した年の受け方｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date], input[type=month] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .ck { display: block; font-weight: 400; margin: 6px 0; } .ck input { margin-right: 6px; }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #lack li, .mihon #chk li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>住宅ローン控除 退職した年の受け方</h1>
+  <p class="lead">退職した年の状況と、手元にある書類を選ぶと、住宅ローン控除（住宅借入金等特別控除）をどこで受けるか（年末調整か確定申告か）、出すもの、出せる期間、足りない書類の手当て、税務署で聞く一言が出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. いつの分？</h2>
+    <label class="f" for="yr">控除を受けたい年<span class="hint">退職した年</span></label>
+    <select id="yr"></select>
+    <label class="f" for="nen">住宅ローン控除は何年目？</label>
+    <select id="nen">
+      <option value="later">2年目以降（前の年までに一度受けている）</option>
+      <option value="first">1年目（住み始めた年）</option>
+    </select>
+    <label class="f" for="live">その年の12月31日まで、その家に住んでいる？</label>
+    <select id="live">
+      <option value="yes">住んでいる</option>
+      <option value="no">年の途中で引っ越した・売った</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. その年の働き方</h2>
+    <label class="f" for="nc">年末調整は？</label>
+    <select id="nc">
+      <option value="none">年の途中で辞めて、年末は勤めていない（年末調整なし）</option>
+      <option value="new">年末までに再就職して、新しい会社で年末調整</option>
+      <option value="miss">年末調整は受けたが、住宅ローン控除が入っていない</option>
+      <option value="late">年末残高等証明書が、年末調整に間に合わなかった</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. 手元にある書類</h2>
+    <label class="ck"><input type="checkbox" id="d_zan" checked>年末残高等証明書（借入先から届く、年末のローン残高の証明）</label>
+    <label class="ck"><input type="checkbox" id="d_zei">税務署から届いた「年末調整のための住宅借入金等特別控除証明書兼給与所得者の住宅借入金等特別控除申告書」</label>
+    <label class="ck"><input type="checkbox" id="d_gen" checked>辞めた会社の源泉徴収票</label>
+    <label class="f" for="cho">借入先が「調書方式」で、適用申請書を出した？<span class="hint">わからなければ「わからない」</span></label>
+    <select id="cho">
+      <option value="no">出していない</option>
+      <option value="unk">わからない</option>
+      <option value="yes">出した</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>やること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>足りない書類の手当て</h3>
+    <ul class="mo" id="lack"></ul>
+    <h3>税務署で聞く一言</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">一言をコピー</button>
+    <h3>窓口で確かめること</h3>
+    <ul class="mo" id="chk"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※国税庁 タックスアンサー No.1211-1「住宅の新築等をし、令和4年以降に居住の用に供した場合（住宅借入金等特別控除）」、「住宅借入金等特別控除に関するQ&amp;A」（Q4・Q5・Q7・Q8・Q11）、No.2030「還付申告」（令和8年4月1日現在法令等）をもとにした目安です。控除額の計算はしません。最後は税務署で確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var cy = new Date().getFullYear();
+  for (var y = cy; y >= cy - 5; y--) { var o = document.createElement("option"); o.value = y; o.textContent = y + "年"; $("yr").appendChild(o); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+
+  function make() {
+    var yr = +$("yr").value, nen = $("nen").value, live = $("live").value, nc = $("nc").value, cho = $("cho").value;
+    var zan = $("d_zan").checked, zei = $("d_zei").checked, gen = $("d_gen").checked;
+    ["sum", "todo", "lack", "chk"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("memo").textContent = ""; $("ng").textContent = ""; $("result").hidden = false;
+    var from = (yr + 1) + "年1月1日", to = (yr + 5) + "年12月31日";
+    var kaisha = (nc === "new" && nen === "later");
+
+    if (live === "no") {
+      box("受けられるか", "その年の分は、受けられない見込み", "住宅ローン控除は、控除を受ける年の12月31日まで続けて住んでいることが条件の1つです（亡くなった年は亡くなった日まで）。転勤などの事情があるときは扱いが別になることがあるので、税務署で確かめます。", true);
+      li("todo", "引っ越した理由（転勤など）と日付を書き出す");
+      li("todo", "税務署で、その年と次の年以降の扱いを聞く");
+      li("lack", "まず受けられるかを確かめてから、書類をそろえる");
+      $("memo").textContent = "住宅ローン控除の\n" + yr + "年分について\n聞きたいです。\n年の途中で\n家を出ました。\nこの年と\n次の年以降は\nどうなりますか。";
+      li("chk", "その年に受けられない場合に当たるか");
+      li("chk", "また住んだときに、残りの年を受けられるか");
+      $("ng").textContent = "・ここに出るのは手続きの目安。受けられるかの最後の判断は税務署\n・控除額の計算はこのページではしない";
+      return true;
+    }
+
+    if (nen === "first") {
+      box("受け方", "確定申告で受ける（1年目は確定申告が要る）", "給与をもらっている人も、控除を受ける最初の年は確定申告が要ります。1年目は、計算明細書と年末残高等証明書のほか、家の登記事項証明書や売買（工事）契約書の写しなど、出す書類が多くなります。", false);
+    } else if (kaisha) {
+      box("受け方", "新しい会社の年末調整で受ける", "2年目以降は、年末調整で受けられます。税務署から届いた控除証明書兼申告書と、年末残高等証明書を新しい会社に出します。間に合わなかったときは、確定申告で受けられます。", false);
+    } else if (nc === "late") {
+      box("受け方", "確定申告で受ける（翌年1月31日までに証明書が届けば、会社の再計算も）", "年末残高等証明書が年末調整に間に合わなかったときは、確定申告で受けられます。翌年1月31日までに証明書を受け取ったら、勤め先に出して年末調整をやり直してもらう道もあります。", false);
+    } else {
+      box("受け方", "確定申告で受ける", (nc === "none" ? "年末調整を受けていないので、" : "年末調整で入っていないので、") + "確定申告書に、住宅借入金等特別控除額の計算明細書と年末残高等証明書を付けて出します。2年目以降は、これで控除を受けられます。", false);
+    }
+
+    if (kaisha) box("出す時期", "新しい会社の年末調整の締め切りまで", "締め切りは会社で決まります。過ぎたら、" + from + "から確定申告（還付申告）で受けられます。", false);
+    else if (nen === "first") box("出せる期間", from + "〜" + to, "給与所得者で確定申告の義務がない人は、住み始めた年の5年後の12月31日まで申告できます（国税庁Q&A）。", false);
+    else box("出せる期間", from + "〜" + to, "税金を返してもらうだけの申告（還付申告）は、翌年1月1日から5年間出せます。ほかに納める税金がある人は、原則3月15日までです。", false);
+
+    if (kaisha) {
+      li("todo", "税務署から届いた控除証明書兼申告書の、その年の分を書く");
+      li("todo", "年末残高等証明書と一緒に、新しい会社に出す");
+      li("todo", "前の会社の源泉徴収票も、新しい会社に出す");
+    } else {
+      li("todo", "辞めた会社の源泉徴収票を手元に置く（申告書に付けなくてよいが、作るときに要る）");
+      li("todo", "住宅借入金等特別控除額の計算明細書を書く（用紙は国税庁のホームページにある）");
+      li("todo", "確定申告書に計算明細書と年末残高等証明書を付けて、税務署に出す");
+      if (nen === "first") li("todo", "家の登記事項証明書（床面積がわかるもの）と、売買契約書か工事請負契約書の写しを用意する");
+      if (nc === "late") li("todo", "翌年1月31日までに証明書が届いたら、勤め先に再計算を頼めるか聞く");
+    }
+
+    var lack = 0, info = false;
+    if (!zan) {
+      lack++;
+      if (cho === "yes") li("lack", "年末残高等証明書：調書方式の借入先で適用申請書を出した人は、出す書類が一部ちがいます。年末残高はマイナポータルなどで確かめられます（国税庁Q&AのQ11）");
+      else li("lack", "年末残高等証明書：借入先（銀行など）に、その年の分の発行を頼む" + (cho === "unk" ? "。調書方式で適用申請書を出しているかも、借入先に聞く" : ""));
+    }
+    if (kaisha && !zei) { lack++; li("lack", "控除証明書兼申告書：住所地の税務署に「年末調整のための（特定増改築等）住宅借入金等特別控除関係書類の交付申請書」を出すと、再交付を受けられる"); }
+    if (!kaisha && !zei && nen === "later") { info = true; li("lack", "税務署からの控除証明書兼申告書：年末調整で使う書類なので、確定申告で受けるときは無くても進められます"); }
+    if (!gen) { lack++; li("lack", "源泉徴収票：辞めた会社に発行を頼む" + (kaisha ? "（新しい会社に出す）" : "（申告書を作るときに要る）")); }
+    if (!lack && !info) li("lack", "選んだ範囲では、足りない書類はありません");
+
+    if (kaisha) $("memo").textContent = "（新しい会社へ）\n住宅ローン控除を\n年末調整で\n受けたいです。\n控除証明書兼申告書と\n年末残高等証明書を\nいつまでに\n出せばよいですか。";
+    else if (nen === "first") $("memo").textContent = "住宅ローン控除の\n1年目の\n確定申告をしたいです。\n" + yr + "年に住み始め、\n同じ年に退職しました。\n付ける書類は\nこれで足りますか。";
+    else $("memo").textContent = "住宅ローン控除の\n" + yr + "年分を\n確定申告で\n受けたいです。\n年の途中で退職し、\n" + (nc === "none" ? "年末調整を\n受けていません。" : (nc === "late" ? "年末残高等証明書が\n年末調整に\n間に合いませんでした。" : "年末調整に\n入っていませんでした。")) + "\n計算明細書と\n年末残高等証明書で\n足りますか。";
+
+    li("chk", "その年の合計所得金額が上限（原則2,000万円以下）に収まっているか");
+    if (nen === "first") li("chk", "1年目に付ける書類の一覧（住宅の種類で追加がある）");
+    if (cho !== "no") li("chk", "調書方式のときの出す書類のちがい");
+    li("chk", "所得税から引ききれない分の、住民税での扱い");
+    if (!kaisha) li("chk", "次の年に再就職したら、年末調整で受けるための書類が手元にあるか");
+
+    $("ng").textContent = "・ここに出るのは手続きの目安。控除額の計算はしない\n・所得税から引ききれない分は、一定の計算で住民税から引かれる仕組みがある\n・年末残高等証明書は、2か所以上から借りていれば全部が要る\n・連帯債務があるときは、計算明細書の付表も要る";
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("yr").value = String(cy); $("nen").value = "later"; $("nc").value = "none"; $("d_zei").checked = false; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
