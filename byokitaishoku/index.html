@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>傷病手当金をもらいながら退職する｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5; --mus: #c99a2e; --mid-soft: #fbf1d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622; --mus: #e3c578; --mid-soft: #3a3322;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input, select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; min-width: 0; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; white-space: pre-wrap; }
+  .big.no { background: var(--warn-soft); }
+  .big.mid { background: var(--mid-soft); }
+  ol.tl, ul.tl { margin: 0; padding-left: 1.3em; } .tl li { margin-bottom: 6px; }
+  .tl li b { display: block; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; margin-bottom: 8px; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .lead, .mihon .hint, .mihon #c3 { display: none; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #dates, .mihon #todo, .mihon #memo1, .mihon #memo2, .mihon #ng { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>傷病手当金をもらいながら退職する</h1>
+  <p class="lead">健康保険に入った日・休み始めた日・退職日・退職日の過ごし方・辞めたあとの健康保険を入れると、退職後も傷病手当金を続けて受けられそうか、大事な日付（待期・1年6か月の目安・健康保険と年金の届出・失業保険の延長）、次にやること、会社と医師に伝える文を出します。支給の決定は加入している健康保険がします。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. いまの健康保険と日付</h2>
+    <label class="f" for="ins">いま入っている健康保険<span class="hint">保険証や資格確認書、資格情報のお知らせに書かれている名前</span></label>
+    <select id="ins">
+      <option value="kyokai">協会けんぽ（全国健康保険協会）</option>
+      <option value="kumiai">会社の健康保険組合（〇〇健康保険組合）</option>
+      <option value="kyosai">共済組合（公務員・私学など）</option>
+      <option value="kokuho">国民健康保険</option>
+    </select>
+    <label class="f" for="d0">いまの健康保険に入った日<span class="hint">途切れずに入っている最初の日。前の会社から1日も空けずに入った人は、つながるかを健康保険に確かめます。任意継続・国保だった期間は数えません</span></label>
+    <input type="date" id="d0">
+    <label class="f" for="d1">病気やけがで休み始めた日<span class="hint">続けて休んだ最初の日（待期の1日目）。土日・祝日・有給休暇の日も入ります</span></label>
+    <input type="date" id="d1">
+    <label class="f" for="d2">退職日（最後に在籍する日）</label>
+    <input type="date" id="d2">
+  </div>
+
+  <div class="card">
+    <h2>2. 退職まわりの予定</h2>
+    <label class="f" for="last">退職日の過ごし方（予定）</label>
+    <select id="last">
+      <option value="off">休む（欠勤・有給休暇・休職のまま）</option>
+      <option value="work">出勤する（あいさつ・引き継ぎ・荷物の受け取り、半日でも）</option>
+      <option value="un">まだ決めていない</option>
+    </select>
+    <label class="f" for="st">傷病手当金の今の状態</label>
+    <select id="st">
+      <option value="got">申請して、受け取っている（または申請中）</option>
+      <option value="not">休んでいるが、まだ申請していない</option>
+    </select>
+    <label class="f" for="doc">医師の見立て<span class="hint">退職日のあとも、働けない状態が続きそうか</span></label>
+    <select id="doc">
+      <option value="cont">退職日のあとも、しばらく働けない</option>
+      <option value="soon">退職日のころには働けそう</option>
+      <option value="un">わからない</option>
+    </select>
+    <label class="f" for="after">辞めたあとの健康保険（予定）</label>
+    <select id="after">
+      <option value="ninkei">任意継続（いまの健康保険を続ける）</option>
+      <option value="kokuho">国民健康保険</option>
+      <option value="fuyo">家族の扶養</option>
+      <option value="next">すぐ次の会社の健康保険</option>
+      <option value="un">まだ決めていない</option>
+    </select>
+    <label class="f" for="age">退職日の年齢</label>
+    <select id="age">
+      <option value="u60">60歳未満</option>
+      <option value="60">60〜64歳</option>
+      <option value="65">65歳以上</option>
+    </select>
+  </div>
+
+  <div class="card" id="c3">
+    <h2>3. 額の目安（わかれば・空欄でも可）</h2>
+    <label class="f" for="day">傷病手当金の1日あたりの額<span class="hint">支給決定通知書の「日額」。わからなければ空欄</span></label>
+    <input inputmode="numeric" id="day" placeholder="例：5000">
+    <label class="f" for="nen">老齢年金・退職年金の年額<span class="hint">受け取っている人だけ。年金の額が書かれた通知の年額（老齢基礎年金と老齢厚生年金の合計）</span></label>
+    <input inputmode="numeric" id="nen" placeholder="例：1260000">
+  </div>
+  <button id="make" type="button">続けて受けられるか見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>できあがり</h2>
+    <div id="sum"></div>
+    <h3>大事な日付</h3>
+    <ol class="tl" id="dates"></ol>
+    <h3>次にやること</h3>
+    <ol class="tl" id="todo"></ol>
+    <h3>会社（人事・総務）に伝える文</h3>
+    <div class="memo" id="memo1"></div>
+    <h3>医師に伝える文</h3>
+    <div class="memo" id="memo2"></div>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※協会けんぽ「傷病手当金」（支給の4つの条件・待期3日・支給期間は支給を始めた日から通算1年6か月・資格喪失後の継続給付の条件・いったん働ける状態になると、その後は支給されない）、協会けんぽ「傷病手当金支給申請書」と記入の手引き（退職後の申請は在職時の記号・番号と仕事の内容を書く・資格喪失日以降の期間は事業主の欄を空欄で出す・退職後の期間は老齢年金の欄に答える）、健康保険法と施行規則（退職後に老齢退職年金を受けるときは、年額÷360と比べて差額だけ）、協会けんぽ「任意継続」（2か月以上・退職日の翌日から20日以内・2年間）、日本年金機構（国民年金は14日以内、扶養は日額3,611円以下が目安）、ハローワーク「基本手当について」（受給期間は離職日の翌日から1年・病気などで引き続き30日以上働けないときは最長3年延長できる）をもとにした目安です。健康保険組合・共済組合は、細かい扱いが違うことがあります。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function num(v) { var n = Number(String(v).replace(/[^0-9.]/g, "")); return isFinite(n) && n > 0 ? n : 0; }
+  function yen(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "円"; }
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  function fmt(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + WD[d.getDay()] + "）"; }
+  function md(d) { return (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function addMonths(d, n) {
+    var y = d.getFullYear(), m = d.getMonth() + n, day = d.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(day, last));
+  }
+  function pd(v) { if (!v) return null; var p = v.split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function li(ul, t, head) {
+    var x = document.createElement("li");
+    if (head) { var b = document.createElement("b"); b.textContent = head; x.appendChild(b); x.appendChild(document.createTextNode(t)); }
+    else x.textContent = t;
+    ul.appendChild(x);
+  }
+  function box(cls, k, v, s) {
+    var el = document.createElement("div"); el.className = "big" + (cls ? " " + cls : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s || "";
+    $("sum").appendChild(el);
+  }
+  function clearOut() { $("dates").innerHTML = ""; $("todo").innerHTML = ""; $("memo1").textContent = ""; $("memo2").textContent = ""; $("ng").textContent = ""; }
+  function make() {
+    var ins = $("ins").value, last = $("last").value, st = $("st").value, doc = $("doc").value, after = $("after").value, age = $("age").value;
+    var day = num($("day").value), nen = num($("nen").value);
+    var A = pd($("d0").value), S = pd($("d1").value), R = pd($("d2").value);
+    $("sum").innerHTML = ""; clearOut(); $("result").hidden = false;
+    if (ins === "kokuho") {
+      box("no", "退職後の傷病手当金", "国民健康保険には、ふつう傷病手当金がありません",
+        "傷病手当金は、会社の健康保険（協会けんぽ・健康保険組合）や共済組合のしくみです。国民健康保険は、一部の国保組合などをのぞき、傷病手当金がありません。お住まいの国保や国保組合の窓口で、仕組みがあるか確かめます。");
+      return;
+    }
+    if (!A || !S || !R) { box("no", "日付", "3つの日付を入れてください", "健康保険に入った日・休み始めた日・退職日の3つで判定します。退職日が決まっていなければ、予定の日を入れます。"); return; }
+    if (S > R) { box("no", "日付", "休み始めた日が、退職日より後になっています", "休み始めた日と退職日を確かめて、入れ直してください。退職後に初めて休んだ病気やけがは、退職後の傷病手当金の対象になりません。"); return; }
+    if (A > S) { box("no", "日付", "健康保険に入った日が、休み始めた日より後になっています", "入った日を確かめて、入れ直してください。"); return; }
+    var loss = addDays(R, 1);                 // 資格を失う日（退職日の翌日）
+    var oneY = addMonths(A, 12);               // 入った日から1年たつ日
+    var okYear = oneY <= loss;                 // 退職日までに続けて1年以上
+    var taikiEnd = addDays(S, 2);              // 待期の3日目
+    var payStart = addDays(S, 3);              // 支給が始まる日
+    var okTaiki = taikiEnd <= R;
+    var end18 = addDays(addMonths(payStart, 18), -1); // 休みが続いた場合の1年6か月の終わり
+    var problems = [], cautions = [];
+    // 1. 1年
+    if (okYear) box("", "条件1：続けて1年以上入っている", "満たしていそうです",
+      "入った日 " + fmt(A) + " から退職日 " + fmt(R) + " までで、1年以上（1年たつのは " + fmt(oneY) + "）。" + (ins === "kyosai" ? "\n共済組合の期間の数え方は、共済組合に確かめます。" : "\n前の会社の健康保険とつながる人は、つながるかを健康保険に確かめます。"));
+    else { problems.push("year"); box("no", "条件1：続けて1年以上入っている", "退職日までに1年に届きません",
+      "続けて1年になるのは " + fmt(oneY) + " で、資格を失う日（退職日の翌日 " + fmt(loss) + "）より後です。\nこのままだと、退職日までの分は受けられても、退職後の分は受けられない見込みです。前の会社の健康保険と1日も空けずにつながっている人は、その期間も数えられるかを健康保険に確かめます。"); }
+    // 2. 待期
+    if (okTaiki) box("", "条件2：退職日までに待期（3日）が終わっている", "満たしていそうです",
+      "休み始めた日から3日続けて休むと、待期が終わります（3日目は " + fmt(taikiEnd) + "）。傷病手当金が出るのは4日目の " + fmt(payStart) + " からです。" + (st === "not" ? "\nまだ申請していなくても、退職日に『受けられる状態』なら条件に当たります。申請は退職後でもできます。" : ""));
+    else { problems.push("taiki"); box("no", "条件2：退職日までに待期（3日）が終わっている", "退職日までに待期が終わりません",
+      "待期の3日目は " + fmt(taikiEnd) + " で、退職日より後です。退職日の時点で『受けられる状態』にならないので、退職後の傷病手当金は受けられない見込みです。退職日をずらせるかを会社に相談する人もいます。"); }
+    // 3. 退職日
+    if (last === "work") { problems.push("work"); box("no", "条件3：退職日に、働けない状態で休んでいる", "退職日に出勤すると、続けて受けられなくなるおそれがあります",
+      "退職日に『受けている、または受けられる状態』であることが条件です。あいさつや引き継ぎで少しでも働くと、その日は働いた日になり、条件に当たらないと判断されるおそれがあります（申請書でも、一部だけ働いた日は出勤した日に数えます）。\nあいさつ・荷物の受け取り・書類のやりとりは、退職日より前に済ませるか、郵送やメールにします。"); }
+    else if (last === "un") { cautions.push("last"); box("mid", "条件3：退職日に、働けない状態で休んでいる", "退職日は、出勤しない予定にしておきます",
+      "退職日に少しでも働くと、条件に当たらないと判断されるおそれがあります。欠勤でも有給休暇でも、出勤しないことが大事です。"); }
+    else box("", "条件3：退職日に、働けない状態で休んでいる", "休む予定なら満たしていそうです",
+      "協会けんぽの説明では、『受けられる状態』は（1）仕事以外の病気やけが（2）仕事に就けない（3）待期が終わっている、の3つです。給料が出ないことは入っていないので、有給休暇で休んでも、この条件には当たると読めます。健康保険組合・共済組合の人は、念のため確かめます。");
+    // 医師
+    if (doc === "soon") { cautions.push("soon"); box("mid", "医師の見立て", "退職後、すぐ働ける状態なら、そこで終わります",
+      "退職後の傷病手当金は、働けない状態が続いている間だけ出ます。一度働ける状態になると、そのあと同じ病気でまた働けなくなっても、退職後の分は出ません。働けるようになったら、失業保険（基本手当）の手続きに切り替えます。"); }
+    else if (doc === "un") { cautions.push("docun"); box("mid", "医師の見立て", "退職日のあとも働けない状態か、医師に聞いておきます",
+      "退職後の分は、医師が『働けない』と認めた期間だけ出ます。退職日をはさむ期間も書いてもらえるか、次の受診で聞いておきます（下の文）。"); }
+    // 総合
+    var ok = !problems.length;
+    var penBlock = !!(nen && day && Math.floor(nen / 360) >= day);
+    var head = ok ? (penBlock ? "条件は満たしていそう。ただ、退職後は年金との調整で出ない見込み" : (cautions.length ? "条件は満たしていそう。気をつける所があります" : "退職後も続けて受けられそうです")) : "このままだと、退職後は受けられない見込みです";
+    var sumS = ok ? "退職後の分も、いま入っている健康保険から続けて出る見込みです。辞めたあとにどの健康保険に入っても（任意継続・国保・扶養）、出るのは前の健康保険からです。\n支給を始めた日から通算1年6か月まで。休みが途切れずに続いた場合は " + fmt(end18) + " ごろまでが目安です（在職中に働いた日があると、その分うしろにずれます）。"
+      : "上の赤い所が、満たしていない条件です。在職中の分（退職日まで）は、条件に当たれば受けられます。";
+    var top = document.createElement("div"); top.className = "big" + (ok ? "" : " no");
+    top.innerHTML = '<div class="k">判定</div><div class="v"></div><div class="s"></div>';
+    top.querySelector(".v").textContent = head; top.querySelector(".s").textContent = sumS;
+    $("sum").insertBefore(top, $("sum").firstChild);
+    // 年金
+    if (nen && day) {
+      var nd = Math.floor(nen / 360);
+      if (nd >= day) box("no", "老齢年金との調整", "退職後の傷病手当金は出ない見込みです", "年金の年額 " + yen(nen) + " ÷360＝" + yen(nd) + " が、傷病手当金の日額 " + yen(day) + " 以上です。退職後の期間は、年金の方を受けます（年金は減りません）。");
+      else box("mid", "老齢年金との調整", "退職後は1日 " + yen(day - nd) + " の差額だけ", "年金の年額 " + yen(nen) + " ÷360＝" + yen(nd) + "。傷病手当金の日額 " + yen(day) + " との差 " + yen(day - nd) + " が、退職後の1日あたりの目安です。在職中の分は調整されません。");
+    } else if (nen && !day) box("mid", "老齢年金との調整", "傷病手当金の日額を入れると、差額の目安が出ます", "退職後の期間は、老齢年金の年額÷360と傷病手当金の日額を比べて、傷病手当金の方が多いときだけ差額が出ます。");
+    else if (age !== "u60") cautions.push("nenkin");
+    // 扶養
+    if (after === "fuyo") {
+      if (day && age === "u60" && day > 3611) box("mid", "家族の扶養", "日額 " + yen(day) + " だと、扶養に入れない見込みです", "60歳未満は、傷病手当金のような給付の日額が3,611円以下が目安です。受けている間は国保か任意継続にして、受け終わってから扶養を考える人が多いです。");
+      else if (day && age === "u60") box("", "家族の扶養", "日額 " + yen(day) + " なら、収入の目安の範囲です", "60歳未満は、日額3,611円以下が目安です。ほかの収入も合わせて、家族の勤め先の健康保険が判断します。");
+      else box("mid", "家族の扶養", "傷病手当金も収入に数えられます", age === "u60" ? "60歳未満は、日額3,611円以下が目安です。日額を入れると比べられます。" : "60歳以上は収入の目安が変わります。家族の勤め先の健康保険に確かめます。");
+    }
+    // 日付
+    var d = $("dates");
+    li(d, fmt(taikiEnd) + "：待期の3日目。" + fmt(payStart) + "から傷病手当金の対象", "待期が終わる日");
+    li(d, fmt(R) + "：この日は出勤しない。あいさつ・返すもの・受け取るものは前日までか郵送で", "退職日");
+    li(d, fmt(loss) + "：いまの健康保険の資格を失う日。保険証や資格確認書は会社を通じて返す", "資格を失う日");
+    var nk = addDays(R, 20); while (nk.getDay() === 0 || nk.getDay() === 6) nk = addDays(nk, 1);
+    if (after === "ninkei" || after === "un") li(d, fmt(nk) + "まで：任意継続の申し込み（退職日の翌日から20日以内。20日目が土日なら次の平日にしてある。祝日・年末年始に当たるときは健康保険に確かめる。退職日まで2か月以上入っている人）", "任意継続の期限");
+    if (after === "kokuho" || after === "un") li(d, fmt(addDays(R, 14)) + "ごろまで：国民健康保険の届出（退職日の翌日から14日以内）", "国保の届出");
+    if (after !== "next" && age !== "65") li(d, fmt(addDays(R, 14)) + "ごろまで：国民年金の届出（60歳未満で、家族の扶養（第3号）に入らない人。退職日の翌日から14日以内）", "国民年金");
+    if (age !== "65") li(d, fmt(addDays(R, 31)) + "から：失業保険の受給期間の延長を申し出られる目安（退職日の翌日から30日続けて働けない日が過ぎた次の日。延長した期間の最後の日までなら申し出られる。早めが原則）", "失業保険の延長");
+    if (ok) li(d, fmt(end18) + "：休みが途切れずに続いた場合の、1年6か月の終わりの目安", "1年6か月");
+    li(d, "休んだ日ごとに、その翌日から2年で申請できなくなる。退職後の分も、1〜3か月ごとに区切って出すと安心", "申請の期限");
+    // 次にやること
+    var t = $("todo");
+    if (problems.indexOf("work") >= 0 || last === "un") li(t, "会社に、退職日は出勤しないことを伝える（下の文）。あいさつは前日までか、メール・手紙で");
+    if (problems.indexOf("taiki") >= 0) li(t, "退職日を、待期が終わる日より後にできないか、会社に相談する");
+    if (problems.indexOf("year") >= 0) li(t, "前の会社の健康保険とつながっているか、いまの健康保険に確かめる。つながらなければ、退職日までの分を申請する");
+    if (st === "not" && okTaiki) li(t,"退職日までの分の申請書を、会社の欄も書いてもらって出す（在職中の期間は会社の証明が要る）");
+    if (ok) li(t, "退職後の分は、自分で申請書を出す。在職時の記号・番号と、在職中の仕事の内容を書き、会社の欄は空欄。医師の欄は毎回書いてもらう");
+    if (after === "ninkei" || after === "un") li(t, "任意継続にするなら、20日以内に申し込み、初回の保険料を期限までに納める。任意継続の間に新しく始まった病気には、傷病手当金は出ない");
+    if (after === "kokuho" || after === "un") li(t, "国保にするなら、14日以内に市区町村へ届け出る。会社都合などで辞めた人は、保険料の軽減も聞く");
+    if (age !== "65") li(t, "住所の地域のハローワークに、受給期間の延長を申し出る（本人が行けなければ、代理人か郵送も可。出すものはハローワークで確かめる）。働けるようになったら、ハローワークで失業保険の手続きへ");
+    else li(t, "65歳以上で辞めた人の失業保険は形が違う（高年齢求職者給付金）。働けるようになったときの手続きを、ハローワークで確かめる");
+    if (nen || age !== "u60") li(t, "老齢年金を受けている（受け始める）なら、退職後の申請書の年金の欄に答える。あとから年金をさかのぼって受けたら、健康保険に知らせる");
+    li(t, "住民税は、辞めたあと自分で納める形に変わることが多い。最後の給料から引くか、会社に確かめる");
+    // 文
+    $("memo1").textContent = "お世話になっております。\n療養中のため、退職日の\n" + md(R) + "は出勤せず、\n休んだまま退職したいと\n考えています。\n\n・あいさつや返却物は\n　" + md(addDays(R, -1)) + "までか、\n　郵送で失礼します\n・在職中の傷病手当金の\n　申請書の会社の欄を\n　お願いします\n・離職票と、健康保険の\n　資格を失った日がわかる\n　書類を送ってください\n\nよろしくお願いします。";
+    $("memo2").textContent = "会社を" + md(R) + "付けで\n退職することに\nなりました。\n退職後も、働けない間は\n傷病手当金を申請します。\n\n・退職日をはさむ期間も\n　労務不能の欄を\n　書いていただけますか\n・働けるようになりそうな\n　時期の見通しを\n　教えてください";
+    $("ng").textContent = "・退職日に少しでも働くと、退職後の分が出ないおそれがある\n" +
+      "・退職後に一度でも働ける状態になると、そのあとは出ない（同じ病気でも）\n" +
+      "・1年6か月は通算。退職したから延びることはない\n" +
+      "・傷病手当金を受けている間は、失業保険（基本手当）は受けられない。受給期間の延長で、あとに回す\n" +
+      "・ハローワークの「傷病手当」は、失業保険の手続きのあとに病気になった人の、別の給付\n" +
+      "・任意継続に入ってから新しく始まった病気やけがには、傷病手当金は出ない\n" +
+      "・判定は目安。決めるのは加入している健康保険";
+  }
+  $("make").addEventListener("click", function () { make(); if (!DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("ins").value = "kyokai"; $("d0").value = "2022-04-01"; $("d1").value = "2026-10-06"; $("d2").value = "2026-12-31";
+    $("last").value = "un"; $("st").value = "got"; $("doc").value = "cont"; $("after").value = "un"; $("age").value = "u60";
+    $("day").value = "5000"; $("nen").value = "";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
