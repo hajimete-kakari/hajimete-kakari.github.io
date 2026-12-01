@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>年金と給料の確定申告 要るか・要らないか｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=number] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #chk li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+
+</head>
+<body>
+<main>
+  <h1>年金と給料の確定申告 要るか・要らないか</h1>
+  <p class="lead">年金をもらいながら働いていて、その年に退職した人向けです。その年の年金と給料などを入れると、所得税の「公的年金等に係る確定申告不要制度」（年金400万円以下・ほかの所得20万円以下）に当たりそうか、確定申告を出すか、用意するもの、税務署などで伝える一言が出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. その年の年金（万円）</h2>
+    <label class="f" for="nen">受け取った年金の合計<span class="hint">公的年金等の源泉徴収票の「支払金額」を足す（老齢の年金、企業年金・確定給付企業年金も）。障害年金・遺族年金は入れない</span></label>
+    <input type="number" id="nen" inputmode="decimal" min="0" placeholder="例：180">
+    <label class="f" for="gai">外国の年金は？<span class="hint">外国の制度から受け取る年金は、日本で源泉徴収されないことがある</span></label>
+    <select id="gai">
+      <option value="no">ない（日本の年金だけ）</option>
+      <option value="yes">ある</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. その年の給料・ほかの所得（万円）</h2>
+    <label class="f" for="kyu">給料の合計<span class="hint">辞めた会社と新しい会社の給与の源泉徴収票の「支払金額」を足す。失業保険は入れない</span></label>
+    <input type="number" id="kyu" inputmode="decimal" min="0" placeholder="例：120">
+    <label class="f" for="hoka">そのほかの所得<span class="hint">副業・個人年金（生命保険の年金）などの、もうけ（所得）。なければ0</span></label>
+    <input type="number" id="hoka" inputmode="decimal" min="0" value="0">
+    <label class="f" for="nc">年末調整は？</label>
+    <select id="nc">
+      <option value="none">年の途中で辞めて、年末調整を受けていない</option>
+      <option value="new">年末までに再就職して、新しい会社で年末調整</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. 退職金・退職後に払ったもの</h2>
+    <label class="f" for="tai">退職金は？</label>
+    <select id="tai">
+      <option value="no">もらっていない</option>
+      <option value="sho">もらった（退職所得の受給に関する申告書を出した）</option>
+      <option value="nosho">もらった（申告書を出していない・わからない）</option>
+    </select>
+    <label class="f" for="kj">退職後に払ったもの<span class="hint">国保の保険料・国民年金・多めの医療費 など</span></label>
+    <select id="kj">
+      <option value="yes">ある</option>
+      <option value="no">ない・わからない</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+  <div class="err" id="err" hidden></div>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>やること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>伝える一言</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">一言をコピー</button>
+    <h3>窓口で確かめること</h3>
+    <ul class="mo" id="chk"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※国税庁 タックスアンサー No.1600「公的年金等の課税関係」、No.1900「給与所得者で確定申告が必要な人」、No.1410「給与所得控除」（令和8年4月1日現在法令等）と、確定申告の手引き「確定申告が必要な方」をもとにした令和8年分の所得税の目安です。給与所得の見積りはおおよそで、境目の近くは源泉徴収票で確かめてください。税額は計算しません。住民税は別に決まっています。最後は税務署で確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = $(id).value.trim(); if (v === "") return null; var n = Number(v); return isFinite(n) && n >= 0 ? n : null; }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  // 令和8年分の給与所得（万円）。660万円未満は本来は別表の表で決まるので目安
+  function kyuyoShotoku(s) {
+    if (s < 69.1) return 0;
+    if (s < 220) return s - 74;
+    if (s <= 360) return s - (s * 0.3 + 8);
+    if (s <= 660) return s - (s * 0.2 + 44);
+    if (s <= 850) return s - (s * 0.1 + 110);
+    return s - 195;
+  }
+  function make() {
+    $("err").hidden = true;
+    var nen = num("nen"), kyu = num("kyu"), hoka = num("hoka");
+    var gai = $("gai").value, nc = $("nc").value, tai = $("tai").value, kj = $("kj").value;
+    if (nen === null) { $("err").textContent = "年金の合計を入れてください。"; $("err").hidden = false; return false; }
+    if (kyu === null) { $("err").textContent = "給料の合計を入れてください（なければ0）。"; $("err").hidden = false; return false; }
+    if (hoka === null) hoka = 0;
+    ["sum", "todo", "chk"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("memo").textContent = ""; $("ng").textContent = ""; $("result").hidden = false;
+
+    var ks = r1(kyuyoShotoku(kyu)), igai = r1(ks + hoka);
+    var igaiTxt = (ks > 0 ? "給与所得 約" + ks + "万円" : "給与所得 0円") + (hoka > 0 ? "＋そのほか " + hoka + "万円＝約" + igai + "万円" : "");
+    var okNen = nen <= 400, okIgai = igai <= 20, okGai = gai === "no";
+    var fuyo = okNen && okIgai && okGai;
+    var why = [];
+    if (!okGai) why.push("外国の年金で源泉徴収されないものがあると、この制度は使えません");
+    if (!okNen) why.push("年金の合計が400万円を超えています");
+    if (!okIgai) why.push("年金以外の所得が20万円を超える見込みです（" + igaiTxt + "）");
+
+    if (fuyo) box("申告不要制度", "当たりそう", "年金の合計が400万円以下で、年金以外の所得が20万円以下の見込み（" + igaiTxt + "）です。所得税の確定申告は、出さなくてもよい見込みです。", false);
+    else box("申告不要制度", "当たらない見込み", why.join("。") + "。", true);
+    var nearNen = nen > 380 && nen <= 420, nearIgai = igai > 10 && igai <= 30;
+    if (nearNen || nearIgai) box("境目に近い", nearNen ? "年金が400万円の近く" : "年金以外の所得が20万円の近く", "このページの給与所得はおおよその見積りです。源泉徴収票の「支払金額」「給与所得控除後の金額」で確かめてください。", true);
+
+    var kanpu = (nc === "none" && kyu > 0) || kj === "yes" || tai === "nosho";
+    var concl, s2;
+    if (fuyo) {
+      if (kanpu) {
+        concl = "出さなくてよいが、出すと戻るかもしれない";
+        s2 = "申告不要でも、税金を戻してもらうための還付申告は出せます。" + (nc === "none" && kyu > 0 ? "年末調整を受けずに辞めた年は、給料から引かれた税金が多めのことがあります。" : "") + (kj === "yes" ? "退職後に払った国保・国民年金や医療費は、控除に入れられることがあります。" : "") + "還付申告は翌年1月1日から5年以内に出せます。";
+      } else {
+        concl = "所得税の確定申告は、出さなくてよい見込み";
+        s2 = "ただし、住民税の申告が必要な場合があります。お住まいの市区町村で確かめてください。";
+      }
+    } else {
+      concl = "確定申告の用意をする";
+      s2 = "申告書を作ってみて、納める税金が出るなら、翌年3月15日までに確定申告が必要です。戻る税金が出るなら、還付申告として出します（翌年1月1日から5年以内）。";
+    }
+    box("どうするか", concl, s2, false);
+    if (tai === "nosho") box("退職金", "申告書を出していないなら要注意", "退職所得の受給に関する申告書を出していないと、退職金から20.42％が引かれていて、確定申告で戻ることがあります。確定申告書を出すときは、退職所得も書きます。", true);
+    else if (tai === "sho") box("退職金", "一般に、引かれた税金で済む", "申告書を出していれば、退職金の税金は一般に源泉徴収で済みます。ただし確定申告書を出すときは、退職所得も含めて書きます。", false);
+
+    var dasu = !fuyo || kanpu;
+    li("todo", "公的年金等の源泉徴収票（年金ごとに届く）をそろえ、支払金額を足す");
+    if (kyu > 0) li("todo", "辞めた会社の給与の源泉徴収票を用意する（再就職した人は新しい会社の分も）");
+    if (tai !== "no") li("todo", "退職所得の源泉徴収票も用意する");
+    if (dasu) {
+      if (kj === "yes") li("todo", "退職後に払った国保・国民年金の額（控除証明書や領収書）、医療費の明細を用意する");
+      li("todo", "確定申告書等作成コーナーか税務署で申告書を作り、納める額か戻る額かを見る");
+      li("todo", fuyo ? "戻る額が出たら、還付申告として出す（翌年1月1日から）" : "納める額が出たら翌年3月15日までに出して納める。戻るなら還付申告で出す");
+    } else {
+      li("todo", "住民税の申告が要るかを、お住まいの市区町村に確かめる");
+    }
+
+    var memo;
+    if (!fuyo) memo = "今年、年金を\nもらいながら\n働いていて、\n途中で退職しました。\n年金は約" + nen + "万円、\n給料は約" + kyu + "万円です。\n確定申告は\n必要ですか。";
+    else if (kanpu) memo = "年金を\nもらっていて、\n今年の途中で\n退職しました。\n申告不要の範囲だと\n思いますが、\n還付申告をすると\n戻りそうですか。";
+    else memo = "（市区町村に聞く一言）\n" + (kyu > 0 ? "年金と少しの給料で、\n" : "収入は年金だけで、\n") + "所得税の\n確定申告は\nしない予定です。\n住民税の申告は\n必要ですか。";
+    $("memo").textContent = memo;
+
+    li("chk", "年金の合計に入れるもの（企業年金などを入れたか。障害年金・遺族年金は入れない）");
+    if (nearIgai || nearNen) li("chk", "源泉徴収票の金額で、400万円・20万円の線をこえないか");
+    if (tai !== "no") li("chk", "退職金を、年金以外の所得20万円の線でどう数えるか（このページでは数えていない）");
+    if (!okGai) li("chk", "外国の年金の扱い");
+    li("chk", "住民税の申告が要るか（市区町村）");
+
+    $("ng").textContent = "・ここに出るのは所得税の目安。税額は計算しない。最後は税務署で確かめる\n・申告不要でも、還付申告は出せる\n・申告不要でも、住民税の申告が要る場合がある\n・失業保険（基本手当）は所得に入れない\n・予定納税がある人などは、制度に当たっても申告が要る";
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("nen").value = "180"; $("gai").value = "no"; $("kyu").value = "120"; $("hoka").value = "0"; $("nc").value = "none"; $("tai").value = "no"; $("kj").value = "yes"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
