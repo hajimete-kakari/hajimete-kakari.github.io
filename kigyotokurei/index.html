@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>起業したときの失業保険の受給期間の特例 判定｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #jo li, .mihon #days li, .mihon #mochi li, .mihon #todo li, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>起業したときの失業保険 受給期間の特例 判定</h1>
+  <p class="lead">会社を辞めたあとに事業を始めた（始める準備に専念した）人が、失業保険の受給期間の特例を申請できそうかと、申請の期限の目安、事業をやめたあとにもらえる期間の目安を並べます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 辞めたときのこと</h2>
+    <label class="f" for="rishoku">離職日（会社を辞めた日）</label>
+    <input type="date" id="rishoku">
+    <label class="f" for="kettei">ハローワークでの失業保険の手続き<span class="hint">受給資格者証を受け取っていれば「済んでいる」</span></label>
+    <select id="kettei">
+      <option value="mada">まだ（離職票を持っている）</option>
+      <option value="zumi">済んでいる（受給資格者証がある）</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 事業のこと</h2>
+    <label class="f" for="kata">いちばん近いもの</label>
+    <select id="kata">
+      <option value="kaishi">辞めたあとに事業を始めた（開業・会社の設立）</option>
+      <option value="sennen">辞める前から始めていた事業に、辞めたあと専念し始めた</option>
+      <option value="junbi">事業の準備（借入れ・事務所探しなど）に専念し始めた</option>
+      <option value="yakuin">会社の役員になって、その会社の経営に専念し始めた</option>
+    </select>
+    <label class="f" for="hajime">始めた日（専念し始めた日）</label>
+    <input type="date" id="hajime">
+    <label class="f" for="teate">この事業で、再就職手当・就業手当は</label>
+    <select id="teate">
+      <option value="nashi">申請していない</option>
+      <option value="fushi">申請したが、出なかった（不支給）</option>
+      <option value="uke">受け取った・受け取る予定</option>
+    </select>
+    <label class="f" for="shiryo">事業を始めたことを示せるもの</label>
+    <select id="shiryo">
+      <option value="aru">開業届の写し・登記事項証明書・許可証などがある</option>
+      <option value="junbi">借入れの契約書・事務所の賃貸借契約書などがある</option>
+      <option value="nai">まだない・わからない</option>
+    </select>
+    <label class="f" for="yame">事業をやめた日（休業・廃業した人だけ）<span class="hint">まだ続けている人は空のまま</span></label>
+    <input type="date" id="yame">
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>条件の見通し</h3>
+    <ul class="mo" id="jo"></ul>
+    <h3>日付の並び</h3>
+    <ul class="mo" id="days"></ul>
+    <h3>ハローワークへ出すもの</h3>
+    <ul class="mo" id="mochi"></ul>
+    <h3>次にやること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※厚生労働省・ハローワークのリーフレット「離職後に事業を開始等した方は雇用保険受給期間の特例を申請できます」と、ハローワークインターネットサービス「基本手当について」をもとにした目安です。特例が使えるか、受給期間がいつまでになるかは、住所を管轄するハローワークが決めます。日にちの数え方も窓口で確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function D(s) { return new Date(s + "T00:00:00"); }
+  function fmt(d) { var w = "日月火水木金土".charAt(d.getDay()); return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）"; }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+  function addMonths(d, n) { var x = new Date(d.getFullYear(), d.getMonth() + n, d.getDate()); if (x.getDate() !== d.getDate()) x = new Date(d.getFullYear(), d.getMonth() + n + 1, 0); return x; }
+
+  function make() {
+    var r = $("rishoku").value, h = $("hajime").value, y = $("yame").value,
+        kettei = $("kettei").value, kata = $("kata").value, teate = $("teate").value, shiryo = $("shiryo").value;
+    ["sum", "jo", "days", "mochi", "todo"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("ng").textContent = "";
+    if (!r || !h) { box("入力が足りません", "離職日と始めた日を入れてください", "", true); $("result").hidden = false; return true; }
+    var rishoku = D(r), hajime = D(h), today = new Date(); today.setHours(0, 0, 0, 0);
+    var yame = y ? D(y) : null;
+    if (yame && yame < hajime) { box("日付を確かめてください", "事業をやめた日が、始めた日より前になっています", "", true); $("result").hidden = false; return true; }
+
+    var honraiEnd = addMonths(rishoku, 12);          // 離職日の翌日から1年
+    var kigen = addMonths(hajime, 2);                 // 始めた日の翌日から2か月
+    var day30 = addDays(hajime, 29);                  // 始めた日から数えて30日目
+    var bad = [], maybe = [];
+
+    // 条件
+    if (kata === "sennen") li("jo", "○ 辞める前から始めていた事業でも、辞めたあとに専念し始めた場合は対象に入る");
+    else if (hajime <= rishoku) { li("jo", "× 始めた日が離職日以前になっている。辞めたあとに始めた（専念し始めた）事業が対象"); bad.push("start"); }
+    else li("jo", "○ 離職日の翌日以後に始めた事業");
+
+    if (day30 > honraiEnd) { li("jo", "× 始めた日から30日たつ日が、本来の受給期間の終わり（" + fmt(honraiEnd) + "）より後。受給期間が残り30日を切ってから始めた場合は、特例は使えない"); bad.push("30"); }
+    else if (diff(day30, honraiEnd) < 7) { li("jo", "？ 本来の受給期間の終わりまで、ほぼ30日しか残っていない時に始めている。数え方しだいなので、窓口で確かめる"); maybe.push("30"); }
+    else li("jo", "○ 本来の受給期間が30日以上残っているうちに始めている");
+
+    if (yame) {
+      var len = diff(hajime, yame) + 1;
+      if (len < 30) { li("jo", "× 事業をしていた期間が" + len + "日。30日以上続いた事業が対象"); bad.push("len"); }
+      else li("jo", "○ 事業をしていた期間が30日以上（約" + len + "日）");
+    } else li("jo", "○ 事業を30日以上続けることが条件。今続けているなら、30日たつまで様子を見る");
+
+    if (teate === "uke") { li("jo", "× この事業で再就職手当・就業手当を受け取ると、特例は使えない"); bad.push("teate"); }
+    else if (teate === "fushi") li("jo", "○ 再就職手当・就業手当が不支給なら、2か月を過ぎていても、その手当の申請日を特例の申請日にできる");
+    else li("jo", "○ この事業で再就職手当・就業手当を受けていない");
+
+    if (shiryo === "nai") { li("jo", "？ 事業を始めたこと・始めた日を示す書類が要る。開業届の写し・登記事項証明書・許可証など（準備に専念した人は借入れや事務所の契約書の写しなど）"); maybe.push("shiryo"); }
+    else if (shiryo === "junbi" && kata !== "junbi") { li("jo", "？ 事業を始めた（専念した）人は、開業届の写し・登記事項証明書・許可証などで確かめるのが一般的。手元の書類で足りるか窓口で聞く"); maybe.push("shiryo"); }
+    else li("jo", "○ 事業を始めたことを示す書類がある");
+    li("jo", "・その事業で自立できないと見られる事業ではないことも条件。雇用保険に入る人を雇っている、または開業届・登記などで事業の中身と事業所が確かめられると、この条件に当たるとされている");
+    li("jo", "・もともと失業保険をもらえる条件（原則、離職日以前2年間に雇用保険の加入期間が12か月以上など）を満たしていることが前提");
+
+    // 判定
+    var late = (teate !== "fushi") && today > kigen;
+    if (bad.length) box("見通し", "このままでは特例は使えない見込み", "×の条件があります。くわしい事情は窓口で確かめてください。", true);
+    else if (late) box("見通し", "申請の期限の目安を過ぎています", "期限の目安は" + fmt(kigen) + "でした。過ぎたあとの扱いは、住所を管轄するハローワークに早めに聞いてください。", true);
+    else if (maybe.length) box("見通し", "条件は満たしそう（？の点を窓口で確かめる）", "申請の期限の目安は " + fmt(kigen) + "。？の点は、申請のときにハローワークで確かめます。", false);
+    else box("見通し", "特例を申請できそう", "申請の期限の目安は " + fmt(kigen) + (kigen >= today ? "（今日からあと" + diff(today, kigen) + "日）" : "") + "。住所を管轄するハローワークへ。郵送でも出せます。", false);
+
+    // 受給期間
+    if (yame && bad.length === 0) {
+      var fuku = Math.min(diff(hajime, yame) + 1, diff(hajime, addMonths(hajime, 36)));
+      var newEnd = addDays(honraiEnd, fuku);
+      var nokori = diff(addDays(yame, 1), newEnd) + 1;
+      var cap = fuku >= diff(hajime, addMonths(hajime, 36));
+      box("事業をやめたあと、もらえる期間の目安", fmt(addDays(yame, 1)) + "から " + fmt(newEnd) + "まで",
+        "事業をしていた期間" + (cap ? "のうち3年分" : "") + "を受給期間に数えないので、終わりが後ろにずれます。残りは約" + nokori + "日（目安）。この期間のうちに、ハローワークで失業保険の手続きをします。", nokori <= 0);
+    } else if (!yame && bad.length === 0) {
+      box("事業を続けている間", "受給期間に数えない期間は、最長3年", "事業をやめた日を入れると、そのあとにもらえる期間の目安が出ます。", false);
+    }
+
+    // 日付
+    li("days", "離職日：" + fmt(rishoku));
+    li("days", "本来の受給期間の終わり：" + fmt(honraiEnd) + "（離職日の翌日から1年）");
+    li("days", "事業を始めた日：" + fmt(hajime));
+    li("days", "始めた日から30日目：" + fmt(day30));
+    li("days", "特例の申請の期限の目安：" + fmt(kigen) + "（始めた日の翌日から2か月）" + (teate === "fushi" ? "。不支給だった場合は、その手当の申請日を申請日にできる" : ""));
+    if (yame) li("days", "事業をやめた日：" + fmt(yame));
+    li("days", "受給期間に数えない期間の上限：始めた日から最長3年");
+
+    // 出すもの
+    li("mochi", "受給期間延長等申請書（ハローワークにある。病気などの延長と同じ様式）");
+    li("mochi", kettei === "zumi" ? "受給資格者証" : "離職票－２");
+    if (kata === "junbi") li("mochi", "準備に専念し始めた事実と日がわかるもの：金融機関との借入れの契約書の写し、事務所を借りる賃貸借契約書の写しなど");
+    else li("mochi", "事業を始めた事実と日がわかるもの：登記事項証明書、開業届の写し、事業の許可証など");
+    li("mochi", "本人が行けないときは委任状（代わりの人が出す場合）");
+
+    // 次に
+    if (bad.length === 0) {
+      li("todo", "期限の目安までに、住所を管轄するハローワークへ申請書を出す（行くか郵送）");
+      li("todo", "出した日と、受け取った控え・説明をメモに残す");
+      li("todo", "事業をやめたら、受給期間のうちにハローワークで失業保険の手続きをする");
+    } else {
+      li("todo", "×の条件について、住所を管轄するハローワークで、自分の場合を確かめる");
+      if (bad.indexOf("teate") >= 0) li("todo", "再就職手当をもらうか、特例を残すかを、申請の前にくらべる");
+    }
+    li("todo", "もらえる日数（所定給付日数）と残りの日数は、受給資格者証かハローワークで確かめる");
+
+    $("ng").textContent = "・ここに出る日付は目安。受給期間がいつまでかはハローワークが決める\n・特例は、もらえる期限（受給期間）のしくみ。日数がいくら残るかは窓口で確かめる\n・この事業で再就職手当・就業手当を受けると、特例は使えない\n・病気・出産などの受給期間の延長とは別の申請";
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("rishoku").value = "2026-03-31"; $("kettei").value = "zumi"; $("kata").value = "kaishi"; $("hajime").value = "2026-06-01"; $("teate").value = "nashi"; $("shiryo").value = "aru"; $("yame").value = "2028-05-31"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
