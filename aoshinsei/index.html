@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>青色申告承認申請書 いつまでに出すか｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=number], input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #chk li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>青色申告承認申請書 いつまでに出すか</h1>
+  <p class="lead">会社を辞めて、個人で仕事（事業）を始めた人向けです。業務を始めた日と今日の日付を入れると、青色申告承認申請書の提出期限の目安、今から間に合うか、帳簿のつけ方ごとの青色申告特別控除の上限、用意するもの、税務署で伝える一言が出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 業務を始めた日</h2>
+    <label class="f" for="kai">個人で仕事を始めた日<span class="hint">最初の仕事を受けた日・お店を開けた日など。会社を辞めた日ではない</span></label>
+    <input type="date" id="kai">
+    <label class="f" for="kyo">今日の日付<span class="hint">ふつうは今日のまま</span></label>
+    <input type="date" id="kyo">
+  </div>
+
+  <div class="card">
+    <h2>2. いつの分から青色にしたいか</h2>
+    <label class="f" for="nen">青色申告にしたい年</label>
+    <select id="nen">
+      <option value="kono">仕事を始めた年の分から</option>
+      <option value="yoku">次の年の分から</option>
+    </select>
+    <label class="f" for="dashi">申請書は？</label>
+    <select id="dashi">
+      <option value="mada">まだ出していない</option>
+      <option value="zumi">もう出した</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. 帳簿のつけ方（予定）</h2>
+    <label class="f" for="bo">どうつけるか<span class="hint">複式簿記＝会計ソフトなどで、貸借対照表と損益計算書まで作るつけ方</span></label>
+    <select id="bo">
+      <option value="etax">複式簿記で、確定申告はe-Taxで出す</option>
+      <option value="kami">複式簿記で、確定申告は紙で出す</option>
+      <option value="kan">簡単な帳簿（お金の出入りだけ）</option>
+    </select>
+    <label class="f" for="shitsu">失業保険は？</label>
+    <select id="shitsu">
+      <option value="no">受けていない・もう終わった</option>
+      <option value="yes">受けている途中・これから受ける</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+  <div class="err" id="err" hidden></div>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>やること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>伝える一言</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">一言をコピー</button>
+    <h3>窓口で確かめること</h3>
+    <ul class="mo" id="chk"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※国税庁 タックスアンサー No.2070「青色申告制度」、No.2090「新たに事業を始めたときの届出など」（令和8年4月1日現在法令等）をもとにした目安です。期限の日の数え方や、期限が土日・祝日にかかるときの扱いは、税務署で確かめてください。税額は計算しません。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function pd(s) { if (!s) return null; var a = s.split("-"); if (a.length !== 3) return null; var d = new Date(+a[0], +a[1] - 1, +a[2]); return isNaN(d) ? null : d; }
+  function ymd(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  // 2か月後の同じ日（その日がない月は月末）。日の数え方の最後は税務署で確かめる
+  function plus2m(d) {
+    var y = d.getFullYear(), m = d.getMonth() + 2, day = d.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(day, last));
+  }
+  function days(a, b) { return Math.round((b - a) / 86400000); }
+  function make() {
+    $("err").hidden = true;
+    var kai = pd($("kai").value), kyo = pd($("kyo").value);
+    if (!kai) { $("err").textContent = "仕事を始めた日を入れてください。"; $("err").hidden = false; return false; }
+    if (!kyo) { $("err").textContent = "今日の日付を入れてください。"; $("err").hidden = false; return false; }
+    var nen = $("nen").value, dashi = $("dashi").value, bo = $("bo").value, shitsu = $("shitsu").value;
+    ["sum", "todo", "chk"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("memo").textContent = ""; $("ng").textContent = ""; $("result").hidden = false;
+
+    var y = kai.getFullYear(), early = kai.getMonth() === 0 && kai.getDate() <= 15;
+    var limit, rule, target;
+    if (nen === "kono") {
+      target = y;
+      if (early) { limit = new Date(y, 2, 15); rule = "1月1日〜15日に始めた人は、原則どおりその年の3月15日まで"; }
+      else { limit = plus2m(kai); rule = "1月16日以後に始めた人は、業務を始めた日から2か月以内"; }
+    } else {
+      target = y + 1; limit = new Date(y + 1, 2, 15); rule = "青色にしたい年の3月15日まで（原則）";
+    }
+    var left = days(kyo, limit);
+    box("申請書の期限（" + target + "年分）", ymd(limit) + "ごろまで", rule + "。提出先は、住所地などの納税地の税務署です。", false);
+
+    var ok = left >= 0, nextY = target + 1;
+    if (dashi === "zumi") box("今の状況", "出してある", "控えを取ってあるかを確かめます。出した日が期限内かも、控えで確かめておきます。", false);
+    else if (ok) box("間に合うか", "あと" + left + "日", left <= 14 ? "期限が近いです。今週のうちに出す用意をします。" : "期限の前に出しておきます。e-Taxでも、郵送でも、窓口でも出せます。", left <= 14);
+    else box("間に合うか", "期限を" + (-left) + "日過ぎた見込み", target + "年分の扱いは、税務署で確かめます。" + nextY + "年分から青色にするなら、" + nextY + "年3月15日までに出します。", true);
+
+    var kojo, ks;
+    if (bo === "etax") { kojo = "最高65万円"; ks = "複式簿記で貸借対照表・損益計算書を付け、確定申告の期限までにe-Taxで出す場合（優良な電子帳簿の保存でも可）。"; }
+    else if (bo === "kami") { kojo = "最高55万円"; ks = "複式簿記で貸借対照表・損益計算書を付け、確定申告の期限までに出す場合。e-Taxで出すと最高65万円になります。"; }
+    else { kojo = "最高10万円"; ks = "簡単な帳簿の青色申告者は最高10万円です。複式簿記にすると55万円・65万円の道があります。"; }
+    box("青色申告特別控除の上限", kojo, ks + "（事業所得の場合。青色申告の承認が前提）", bo === "kan");
+    box("その年の確定申告", target + "年分は" + (target + 1) + "年3月15日まで", "55万円・65万円は、この期限までに出すことが条件です。遅れると受けられません。", false);
+
+    if (dashi !== "zumi") {
+      li("todo", "国税庁のホームページかe-Taxで「所得税の青色申告承認申請書」を用意する");
+      li("todo", "業務を始めた日、帳簿のつけ方（複式簿記か簡易簿記か）、備える帳簿の名前を書く");
+      li("todo", ok ? ymd(limit) + "ごろまでに、納税地の税務署へ出す（e-Tax・郵送・窓口）" : nextY + "年分から青色にするなら、" + nextY + "年3月15日までに出す");
+      li("todo", "出した控え（e-Taxなら受付の記録）を保存する");
+    } else {
+      li("todo", "控えを、帳簿と一緒にしまっておく");
+    }
+    li("todo", "個人事業の開業届出書も、同じ税務署に出す（まだなら一緒に）");
+    li("todo", "業務を始めた日から、売上と経費を帳簿につけ始める");
+    if (shitsu === "yes") li("todo", "失業保険を受けている人は、仕事を始めたことをハローワークに申告する");
+
+    var md = (kai.getMonth() + 1) + "月" + kai.getDate() + "日に\n";
+    var memo;
+    if (dashi === "zumi") memo = "青色申告承認申請書を\n出しました。\n" + target + "年分から\n青色申告になるか、\n確かめたいです。";
+    else if (ok) memo = "会社を辞めて、\n" + md + "個人で仕事を\n始めました。\n" + target + "年分から\n青色申告にしたいので、\n承認申請書を\n出しに来ました。";
+    else memo = "会社を辞めて、\n" + md + "個人で仕事を\n始めました。\n青色申告の申請が\n期限を過ぎました。\n" + target + "年分と\n" + nextY + "年分の扱いを\n教えてください。";
+    $("memo").textContent = memo;
+
+    li("chk", "業務を始めた日をいつと数えるか（最初の仕事を受けた日か、準備を始めた日か）");
+    li("chk", "期限の日の数え方と、土日・祝日にかかるときの扱い");
+    if (!ok && dashi !== "zumi") li("chk", target + "年分を青色にできるか、" + nextY + "年分からになるか");
+    if (bo !== "kan") li("chk", "55万円・65万円を受けるための帳簿と書類（貸借対照表・損益計算書）");
+    if (shitsu === "yes") li("chk", "失業保険・再就職手当の扱い（ハローワーク）");
+
+    $("ng").textContent = "・期限はこのページの目安。最後は税務署で確かめる\n・会社を辞めた日ではなく、業務を始めた日から数える\n・55万円・65万円は、確定申告の期限に遅れると受けられない\n・税額は計算しない\n・相続で業務を引き継いだ人は期限が別。このページは使わない";
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  $("kyo").value = iso(new Date());
+  if (DEMO) { $("kai").value = "2026-11-10"; $("kyo").value = "2026-12-02"; $("nen").value = "kono"; $("dashi").value = "mada"; $("bo").value = "etax"; $("shitsu").value = "yes"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
