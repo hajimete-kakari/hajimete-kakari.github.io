@@ -74,7 +74,7 @@
       <option value="junbi">事業の準備（借入れ・事務所探しなど）に専念し始めた</option>
       <option value="yakuin">会社の役員になって、その会社の経営に専念し始めた</option>
     </select>
-    <label class="f" for="hajime">始めた日（専念し始めた日）</label>
+    <label class="f" for="hajime">始めた日<span class="hint">専念・準備に専念した人は、専念し始めた日</span></label>
     <input type="date" id="hajime">
     <label class="f" for="teate">この事業で、再就職手当・就業手当は</label>
     <select id="teate">
@@ -146,6 +146,7 @@
     var bad = [], maybe = [];
 
     // 条件
+    if (kata === "sennen" && hajime <= rishoku) { box("日付を確かめてください", "辞める前から始めていた事業は、辞めたあとに専念し始めた日を入れてください", "", true); $("result").hidden = false; return true; }
     if (kata === "sennen") li("jo", "○ 辞める前から始めていた事業でも、辞めたあとに専念し始めた場合は対象に入る");
     else if (hajime <= rishoku) { li("jo", "× 始めた日が離職日以前になっている。辞めたあとに始めた（専念し始めた）事業が対象"); bad.push("start"); }
     else li("jo", "○ 離職日の翌日以後に始めた事業");
@@ -221,7 +222,7 @@
     return true;
   }
   $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
-  if (DEMO) { $("rishoku").value = "2026-03-31"; $("kettei").value = "zumi"; $("kata").value = "kaishi"; $("hajime").value = "2026-06-01"; $("teate").value = "nashi"; $("shiryo").value = "aru"; $("yame").value = "2028-05-31"; }
+  if (DEMO) { $("rishoku").value = "2027-03-31"; $("kettei").value = "zumi"; $("kata").value = "kaishi"; $("hajime").value = "2027-06-01"; $("teate").value = "nashi"; $("shiryo").value = "aru"; $("yame").value = "2029-05-31"; }
   if (DEMO) make();
 })();
 </script>
