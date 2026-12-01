@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ひとり親控除・寡婦控除 入るか・どこで入れるか｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=number] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  .err { color: var(--warn); font-size: .9rem; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #chk li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ひとり親控除・寡婦控除 入るか・どこで入れるか</h1>
+  <p class="lead">12月31日の時点の家族の状況と、その年のお金を入れると、所得税のひとり親控除・寡婦控除に当たりそうか、退職した年にどこで入れるか（年末調整か確定申告か）、税務署や会社に伝える一言が出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 12月31日の時点で</h2>
+    <label class="f" for="kon">結婚は？</label>
+    <select id="kon">
+      <option value="rikon">離婚して、そのあと結婚していない</option>
+      <option value="shibetsu">配偶者と死別して、そのあと結婚していない</option>
+      <option value="mikon">結婚したことがない</option>
+      <option value="fumei">配偶者が生死不明</option>
+      <option value="kon">結婚している（再婚も）</option>
+    </select>
+    <label class="f" for="aite" id="aiteL">別れた・亡くなった相手は</label>
+    <select id="aite">
+      <option value="otto">夫</option>
+      <option value="tsuma">妻</option>
+    </select>
+    <label class="f" for="jj">事実婚の相手はいる？<span class="hint">住民票の続柄に「夫（未届）」「妻（未届）」などとある人</span></label>
+    <select id="jj">
+      <option value="no">いない</option>
+      <option value="yes">いる</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 子ども・家族</h2>
+    <label class="f" for="ko">同じ家計の子は？<span class="hint">その子の所得が62万円以下か（給料だけなら136万円以下）。令和8年分の線</span></label>
+    <select id="ko">
+      <option value="ok">いる（所得62万円以下）</option>
+      <option value="over">いるが、所得が62万円を超える</option>
+      <option value="unk">いるが、所得がわからない</option>
+      <option value="no">いない</option>
+    </select>
+    <label class="f" for="kf" id="kfL">その子を、ほかの人が扶養に入れている？<span class="hint">別れた相手や祖父母などの年末調整・確定申告で</span></label>
+    <select id="kf">
+      <option value="no">入れていない</option>
+      <option value="yes">入れている</option>
+      <option value="unk">わからない</option>
+    </select>
+    <label class="f" for="fy" id="fyL">ほかに扶養している家族は？<span class="hint">同じ家計で所得62万円以下の親族（ほかの人の扶養に入っていない）</span></label>
+    <select id="fy">
+      <option value="no">いない</option>
+      <option value="yes">いる</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. その年のお金（万円）</h2>
+    <label class="f" for="kyu">給料の合計<span class="hint">前の会社と新しい会社の源泉徴収票の「支払金額」を足す。失業保険は入れない</span></label>
+    <input type="number" id="kyu" inputmode="decimal" min="0" placeholder="例：280">
+    <label class="f" for="tai">退職金<span class="hint">なければ0</span></label>
+    <input type="number" id="tai" inputmode="decimal" min="0" value="0">
+    <label class="f" for="nen" id="nenL">退職金の勤続年数（年）<span class="hint">1年未満は切り上げ（10年2か月なら11）</span></label>
+    <input type="number" id="nen" inputmode="numeric" min="1" placeholder="例：11">
+    <label class="f" for="hoka">そのほかの所得<span class="hint">副業・年金などの所得（わからなければ0）</span></label>
+    <input type="number" id="hoka" inputmode="decimal" min="0" value="0">
+  </div>
+
+  <div class="card">
+    <h2>4. 年末調整は？</h2>
+    <select id="nc">
+      <option value="none">年の途中で辞めて、年末は無職（年末調整なし）</option>
+      <option value="new">年末までに再就職して、新しい会社で年末調整</option>
+      <option value="miss">年末調整は受けたが、この控除を入れていない</option>
+      <option value="done">年末調整で入れてもらった</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+  <div class="err" id="err" hidden></div>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>やること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>伝える一言</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">一言をコピー</button>
+    <h3>窓口で確かめること</h3>
+    <ul class="mo" id="chk"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※国税庁 タックスアンサー No.1171「ひとり親控除」、No.1170「寡婦控除」、No.1410「給与所得控除」、No.1420「退職金を受け取ったとき」（令和8年4月1日現在法令等）と、令和8年度税制改正Q&A（令和8年5月）をもとにした令和8年分の所得税の目安です。所得の見積りはおおよそで、境目の近くは源泉徴収票で確かめてください。住民税は別に決まっています。最後は税務署で確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var v = $(id).value.trim(); if (v === "") return null; var n = Number(v); return isFinite(n) && n >= 0 ? n : null; }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  // 令和8年分の給与所得（万円）。660万円未満は本来は別表の表で決まるので目安
+  function kyuyoShotoku(s) {
+    if (s < 69.1) return 0;
+    if (s < 220) return s - 74;
+    if (s <= 360) return s - (s * 0.3 + 8);
+    if (s <= 660) return s - (s * 0.2 + 44);
+    if (s <= 850) return s - (s * 0.1 + 110);
+    return s - 195;
+  }
+  // 退職所得の金額（万円）。役員の退職金は考えない
+  function taiShotoku(a, n) {
+    if (!a) return 0;
+    var kj = n <= 20 ? Math.max(80, 40 * n) : 800 + 70 * (n - 20);
+    var x = a - kj; if (x <= 0) return 0;
+    if (n <= 5) return x <= 300 ? x / 2 : 150 + (x - 300);
+    return x / 2;
+  }
+  function upd() {
+    var k = $("kon").value, ko = $("ko").value;
+    var showAite = (k === "rikon" || k === "shibetsu" || k === "fumei");
+    $("aite").hidden = !showAite; $("aiteL").hidden = !showAite;
+    var showKf = (ko === "ok" || ko === "unk");
+    $("kf").hidden = !showKf; $("kfL").hidden = !showKf;
+    var showFy = (k === "rikon");
+    $("fy").hidden = !showFy; $("fyL").hidden = !showFy;
+    var t = num("tai"); var showNen = t !== null && t > 0;
+    $("nen").hidden = !showNen; $("nenL").hidden = !showNen;
+  }
+  ["kon", "ko", "tai"].forEach(function (id) { $(id).addEventListener("change", upd); $(id).addEventListener("input", upd); });
+
+  function make() {
+    $("err").hidden = true;
+    var k = $("kon").value, aite = $("aite").value, jj = $("jj").value, ko = $("ko").value, kf = $("kf").value, fy = $("fy").value, nc = $("nc").value;
+    var kyu = num("kyu"), tai = num("tai"), nen = num("nen"), hoka = num("hoka");
+    if (kyu === null) { $("err").textContent = "給料の合計を入れてください（なければ0）。"; $("err").hidden = false; return false; }
+    if (tai === null) tai = 0; if (hoka === null) hoka = 0;
+    if (tai > 0 && (nen === null || nen < 1)) { $("err").textContent = "退職金の勤続年数を入れてください（1年未満は1）。"; $("err").hidden = false; return false; }
+    nen = nen ? Math.ceil(nen) : 0;
+    ["sum", "todo", "chk"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("memo").textContent = ""; $("ng").textContent = ""; $("result").hidden = false;
+
+    var ks = kyuyoShotoku(kyu), ts = taiShotoku(tai, nen), gokei = r1(ks + ts + hoka);
+    var gTxt = "給与所得 約" + r1(ks) + "万円" + (tai > 0 ? "＋退職所得 約" + r1(ts) + "万円" : "") + (hoka > 0 ? "＋そのほか " + hoka + "万円" : "") + ((tai > 0 || hoka > 0) ? "＝約" + gokei + "万円" : "");
+
+    var notMarried = (k !== "kon");
+    var koOk = (ko === "ok" && kf !== "yes");
+    var res = "", reason = "", kind = "";
+    if (!notMarried) { res = "当たらない"; reason = "12月31日の時点で結婚している人は、ひとり親控除・寡婦控除のどちらにも当たりません。"; }
+    else if (jj === "yes") { res = "当たらない"; reason = "事実婚の相手（住民票に「夫（未届）」「妻（未届）」などとある人）がいると、どちらの控除にも当たりません。"; }
+    else if (gokei > 500) { res = "当たらない見込み"; reason = "あなたの合計所得金額が500万円を超える見込みです（" + gTxt + "）。ひとり親控除・寡婦控除はどちらも500万円以下が条件です。" + (ts > 0 ? "退職金は、確定申告が要らない場合でも、合計所得金額に入ります。" : ""); }
+    else if (koOk) { kind = "hitori"; res = "ひとり親控除 35万円"; reason = "結婚しておらず、同じ家計で所得62万円以下の子がいて、合計所得金額が500万円以下の見込み（" + gTxt + "）なので、ひとり親控除に当たりそうです。" + (kf === "unk" ? "ただし、その子をほかの人が扶養に入れていると当たりません。" : ""); }
+    else if (ko === "unk") { res = "子の所得を先に確かめる"; reason = "子の所得が62万円以下（給料だけなら136万円以下）なら、ひとり親控除（35万円）に当たる見込みです。超えるときは、寡婦控除に当たるかを見ます。"; }
+    else if (aite === "otto" && (k === "shibetsu" || k === "fumei")) { kind = "kafu"; res = "寡婦控除 27万円"; reason = "夫と死別した（または夫が生死不明の）あと結婚しておらず、合計所得金額が500万円以下の見込み（" + gTxt + "）なので、寡婦控除に当たりそうです。この場合は、扶養している家族がいなくても当たります。"; }
+    else if (aite === "otto" && k === "rikon" && fy === "yes") { kind = "kafu"; res = "寡婦控除 27万円"; reason = "夫と離婚したあと結婚しておらず、扶養している家族がいて、合計所得金額が500万円以下の見込み（" + gTxt + "）なので、寡婦控除に当たりそうです。"; }
+    else {
+      res = "当たらない見込み";
+      if (ko === "ok" && kf === "yes") reason = "その子をほかの人が扶養に入れていると、ひとり親控除の「子」には数えません。";
+      else if (k === "mikon") reason = "結婚したことがない人は、同じ家計で所得62万円以下の子がいるときだけ、ひとり親控除に当たります。寡婦控除には当たりません。";
+      else if (k === "rikon" && aite === "otto") reason = "夫と離婚した人の寡婦控除は、扶養している家族がいることが条件です。";
+      else reason = "妻と別れた・死別した人は、同じ家計で所得62万円以下の子がいるときに、ひとり親控除に当たります。寡婦控除は、夫と別れた・死別した人の控除です。";
+    }
+    var hit = (kind !== "");
+    box("当たりそうな控除", res, reason, !hit && res !== "子の所得を先に確かめる");
+    if (hit) box("所得税の控除額", kind === "hitori" ? "35万円" : "27万円", "所得から差し引く額です。戻る税金の額ではありません。住民税の控除額は別に決まっています。" + (kind === "hitori" ? "ひとり親控除は令和9年分から38万円に上がります（令和8年分は35万円）。" : ""), false);
+    if (!hit && gokei > 500 && gokei <= 550) box("境目に近い", "500万円を少し超える見込み", "このページの所得はおおよその見積りです。源泉徴収票の「給与所得控除後の金額」などで、500万円以下かを確かめてください。", true);
+    if (hit && gokei >= 450) box("境目に近い", "合計所得が500万円に近い", "このページの所得はおおよその見積りです。源泉徴収票の「給与所得控除後の金額」などで確かめてください。", true);
+
+    var where = "";
+    if (nc === "none" || nc === "miss") where = "確定申告で入れる";
+    else if (nc === "new") where = "新しい会社の年末調整で入れる";
+    else where = "入れてあるので、ほかの理由がなければ手続きは要らない";
+    if (hit) box("どこで入れるか", where, nc === "none" ? "年末調整を受けていないので、翌年の確定申告（還付申告）で入れます。還付申告は翌年1月1日から出せて、5年以内です。" : (nc === "new" ? "新しい会社に出す扶養控除等申告書の、寡婦・ひとり親の欄を書きます。前の会社の源泉徴収票も一緒に出します。" : (nc === "miss" ? "年末調整で入れていない控除は、確定申告で入れられます。" : "源泉徴収票の寡婦・ひとり親の欄に印があるかを見ます。")), false);
+
+    if (hit) {
+      li("todo", "12月31日の時点の状況（結婚・事実婚の相手・子や家族の所得）を確かめる");
+      if (nc === "none" || nc === "miss") {
+        li("todo", "退職した会社の源泉徴収票を用意する（再就職した人は新しい会社の分も）");
+        li("todo", "確定申告書の第一表「寡婦、ひとり親控除」の欄に" + (kind === "hitori" ? "35万円を書き、区分の□に「1」" : "27万円") + "（作成コーナーなら画面に沿って選ぶ）");
+        li("todo", "第二表の「本人に関する事項」の" + (kind === "hitori" ? "ひとり親" : "寡婦") + "に○" + (kind === "kafu" ? "（当てはまる事由にもチェック）" : ""));
+        if (tai > 0) li("todo", "退職金をもらった人は、確定申告書に退職所得の金額も書く（退職所得の源泉徴収票を用意）");
+      }
+      if (nc === "new") li("todo", "新しい会社の扶養控除等申告書の、寡婦・ひとり親の欄を書いて出す");
+      if (nc === "done") li("todo", "源泉徴収票の寡婦・ひとり親の欄に印があるかを見る");
+    } else if (res === "子の所得を先に確かめる") {
+      li("todo", "子の、その年の給料やアルバイト代の合計を確かめる（給料だけなら136万円以下か）");
+      li("todo", "その子を、ほかの人が扶養に入れていないか確かめる");
+      li("todo", "わかったら、もう一度このページで選び直す");
+    } else {
+      li("todo", "選んだ内容に間違いがないか、12月31日の時点の状況で見直す");
+      if (gokei > 500) li("todo", "源泉徴収票で、給与所得控除後の金額と退職所得を確かめる");
+      li("todo", "ほかに入れられる控除（扶養控除・医療費控除など）がないかを確かめる");
+    }
+
+    var nm = kind === "hitori" ? "ひとり親控除" : "寡婦控除";
+    var jo = { rikon: "離婚して、\nそのあと\n結婚していません。\n", shibetsu: "配偶者と死別して、\nそのあと\n結婚していません。\n", mikon: "結婚したことは\nありません。\n", fumei: "配偶者が\n生死不明です。\n", kon: "結婚しています。\n" }[k];
+    if (hit && (nc === "none" || nc === "miss")) $("memo").textContent = "確定申告で\n" + nm + "を\n入れたいです。\n" + jo + (kind === "hitori" ? "同じ家計の子が\nいます。\n" : "") + "今年の途中で\n退職しました。\n" + nm + "で\n合っていますか。";
+    else if (hit && nc === "new") $("memo").textContent = "年末調整で\n" + nm + "を\n入れたいです。\n" + jo + (kind === "hitori" ? "同じ家計の子が\nいます。\n" : "") + "扶養控除等申告書の\nどこに書けば\nよいですか。";
+    else if (hit) $("memo").textContent = "（手続きは要らない見込みです）\n源泉徴収票の\n寡婦・ひとり親の欄に\n印があるかを\n見てください。";
+    else if (res === "子の所得を先に確かめる") $("memo").textContent = "（家族に聞く一言）\n今年の\n給料やアルバイト代は\n合計いくら？\n源泉徴収票が\n届いたら\n見せてほしい。";
+    else $("memo").textContent = "ひとり親控除・\n寡婦控除に\n当たるか\n知りたいです。\n12月31日の時点で\n" + (k === "kon" ? "結婚しています。\n" : jo) + "当たらない場合、\nほかに入れられる\n控除はありますか。";
+
+    li("chk", "12月31日の時点の状況で、どちらの控除に当たるか");
+    if (ko === "ok" || ko === "unk") li("chk", "子の所得の線（令和8年分は62万円以下）と、ほかの人の扶養に入っていないか");
+    if (tai > 0) li("chk", "退職所得の金額（勤続5年以下・役員の退職金・2か所以上からの退職金は計算がちがう）");
+    if (gokei >= 450 && gokei <= 550) li("chk", "合計所得金額が500万円以下か（源泉徴収票の金額で）");
+    li("chk", "住民税の扱い（所得税とは額がちがう）");
+
+    $("ng").textContent = "・ここに出るのは所得税の目安。最後は税務署で確かめる\n・当たるかどうかは、原則その年の12月31日の状態で見る\n・失業保険（基本手当）は所得に入れない\n・退職金は、確定申告が要らない場合でも合計所得金額に入る\n・控除額は所得から引く額で、戻る税金の額ではない";
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("kon").value = "rikon"; $("aite").value = "otto"; $("jj").value = "no"; $("ko").value = "ok"; $("kf").value = "no"; $("kyu").value = "280"; $("tai").value = "0"; $("hoka").value = "0"; $("nc").value = "none"; }
+  upd();
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
