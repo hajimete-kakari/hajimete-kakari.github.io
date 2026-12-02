@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>老齢年金の請求、いつ・何を出す？｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5; --mus: #c99a2e; --mid-soft: #fbf1d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622; --mus: #e3c578; --mid-soft: #3a3322;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input, select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; min-width: 0; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; white-space: pre-wrap; }
+  .big.no { background: var(--warn-soft); }
+  .big.mid { background: var(--mid-soft); }
+  ol.tl, ul.tl { margin: 0; padding-left: 1.3em; } .tl li { margin-bottom: 6px; }
+  .tl li b { display: block; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; margin-bottom: 8px; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon .lead, .mihon .hint, .mihon #c3 { display: none; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #dates, .mihon #docs, .mihon #todo, .mihon #memo1, .mihon #ng { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>老齢年金の請求、いつ・何を出す？</h1>
+  <p class="lead">生年月日・性別・年金の入り方・受け取り方・家族と雇用保険のことを入れると、請求書が届く目安、出せる最初の日、そろえる書類、出したあとの流れ、年金事務所に予約するときの文を出します。年金の額は計算しません。決めるのは日本年金機構です。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 生年月日と年金の入り方</h2>
+    <label class="f" for="b">生年月日</label>
+    <input type="date" id="b">
+    <label class="f" for="sex">性別<span class="hint">65歳より前から受け取れる年金（特別支給の老齢厚生年金）の対象は、生年月日と性別で決まります</span></label>
+    <select id="sex">
+      <option value="f">女性</option>
+      <option value="m">男性</option>
+    </select>
+    <label class="f" for="kosei">会社員・公務員として、厚生年金に入ったことがある</label>
+    <select id="kosei">
+      <option value="y">ある</option>
+      <option value="n">ない（国民年金だけ）</option>
+      <option value="u">わからない</option>
+    </select>
+    <label class="f" for="ten">年金に入っていた期間の合計が10年以上ある<span class="hint">保険料を納めた期間・免除の期間などの合計。ねんきん定期便の「受給資格期間」の数字で確かめられます</span></label>
+    <select id="ten">
+      <option value="y">ある</option>
+      <option value="n">足りない</option>
+      <option value="u">わからない</option>
+    </select>
+    <label class="f" for="kyosai">共済組合（公務員・私学など）に入っていた期間がある</label>
+    <select id="kyosai">
+      <option value="n">ない</option>
+      <option value="y">ある</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 受け取り方と書類</h2>
+    <label class="f" for="how">65歳からの受け取り方（予定）<span class="hint">遅らせる（繰下げ）と、1か月ごとに0.7%増えた額がずっと続きます</span></label>
+    <select id="how">
+      <option value="both">基礎年金も厚生年金も、65歳から受け取る</option>
+      <option value="kiso">基礎年金だけ65歳から（厚生年金は遅らせる）</option>
+      <option value="kosei">厚生年金だけ65歳から（基礎年金は遅らせる）</option>
+      <option value="late">両方とも遅らせる</option>
+      <option value="un">まだ決めていない</option>
+    </select>
+    <label class="f" for="myn">請求書にマイナンバーを書く</label>
+    <select id="myn">
+      <option value="y">書く</option>
+      <option value="n">書かない（基礎年金番号で出す）</option>
+    </select>
+    <label class="f" for="koza">年金を受け取る口座</label>
+    <select id="koza">
+      <option value="tsucho">本人名義の口座（通帳やキャッシュカードがある）</option>
+      <option value="kokin">公金受取口座として登録済みの口座</option>
+    </select>
+    <label class="f" for="fam">生計を同じくする家族</label>
+    <select id="fam">
+      <option value="none">配偶者も18歳未満の子もいない</option>
+      <option value="sp">配偶者がいる</option>
+      <option value="ch">18歳未満の子がいる（配偶者はいない）</option>
+      <option value="spch">配偶者と18歳未満の子がいる</option>
+    </select>
+    <label class="f" for="nijuu">自分か配偶者の厚生年金（共済を含む）が20年以上ある<span class="hint">家族がいる人だけ。加給年金・振替加算という上乗せの書類にかかわります</span></label>
+    <select id="nijuu">
+      <option value="n">ない</option>
+      <option value="y">ある</option>
+      <option value="u">わからない</option>
+    </select>
+    <label class="f" for="koyo">雇用保険（失業保険のしくみ）</label>
+    <select id="koyo">
+      <option value="now">いまも入っている（会社で働いている）</option>
+      <option value="7">やめてから7年たっていない</option>
+      <option value="old">やめてから7年以上たつ・入ったことがない</option>
+    </select>
+    <label class="f" for="kyufu">60歳から65歳までに、失業保険（基本手当）か高年齢雇用継続給付を受けた・受ける予定</label>
+    <select id="kyufu">
+      <option value="n">いいえ</option>
+      <option value="y">はい</option>
+    </select>
+  </div>
+  <button id="make" type="button">請求の流れを出す</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>できあがり</h2>
+    <div id="sum"></div>
+    <h3>大事な日付</h3>
+    <ol class="tl" id="dates"></ol>
+    <h3>そろえる書類</h3>
+    <ol class="tl" id="docs"></ol>
+    <h3>次にやること</h3>
+    <ol class="tl" id="todo"></ol>
+    <h3>年金事務所に予約するときに伝える文</h3>
+    <div class="memo" id="memo1"></div>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※日本年金機構「老齢年金の請求手続きの流れ」（受給開始年齢の3か月前に年金請求書が届く・誕生日の前日以降に提出・提出の約1〜2か月後に年金証書、その1〜2か月後に振込通知・受給権が発生した月の翌月分から偶数月の15日に前月と前々月の分）、「65歳時の年金の手続き（老齢年金を初めて請求する方）」（65歳になる前は受け付けない・戸籍や住民票は受給権発生日以降で提出日の6か月以内に交付・マイナンバーで原則不要・通帳等・配偶者の厚生年金20年以上の場合の書類）、「特別支給の老齢厚生年金を受給するときの手続き」（雇用保険被保険者証・加給年金の書類・繰下げ制度はない）、「65歳時の年金の手続き（特別支給の老齢厚生年金を受給している方）」（誕生月の初め頃に届き、誕生月の末日までに提出）、「初めて老齢年金を請求するとき」（受取方法確認書・令和8年4月以降に送られた請求書は受取開始時期の選択欄）、「特別支給の老齢厚生年金」（男性 昭和36年4月1日以前・女性 昭和41年4月1日以前生まれ）、「年金の繰下げ受給」（1か月0.7%・最大84%・別々に繰下げできる）、「年金の時効」（5年）、「失業給付・高年齢雇用継続給付を受けるとき」、老齢年金の請求手続きのご案内（添付書類）をもとにした目安です。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+  function fmt(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + WD[d.getDay()] + "）"; }
+  function ym(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月"; }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function addMonths(d, n) {
+    var y = d.getFullYear(), m = d.getMonth() + n, day = d.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(day, last));
+  }
+  function pd(v) { if (!v) return null; var p = v.split("-"); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function li(ul, t, head) {
+    var x = document.createElement("li");
+    if (head) { var b = document.createElement("b"); b.textContent = head; x.appendChild(b); x.appendChild(document.createTextNode(t)); }
+    else x.textContent = t;
+    ul.appendChild(x);
+  }
+  function box(cls, k, v, s) {
+    var el = document.createElement("div"); el.className = "big" + (cls ? " " + cls : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s || "";
+    $("sum").appendChild(el);
+  }
+  function clearOut() { ["sum", "dates", "docs", "todo"].forEach(function (i) { $(i).innerHTML = ""; }); $("memo1").textContent = ""; $("ng").textContent = ""; }
+  function make() {
+    var B = pd($("b").value), sex = $("sex").value, kosei = $("kosei").value, ten = $("ten").value, kyosai = $("kyosai").value;
+    var how = $("how").value, myn = $("myn").value, koza = $("koza").value, fam = $("fam").value, nijuu = $("nijuu").value, koyo = $("koyo").value, kyufu = $("kyufu").value;
+    clearOut(); $("result").hidden = false;
+    if (!B) { box("no", "生年月日", "生年月日を入れてください", "65歳になる日（誕生日の前日）から、請求書が届く目安と出せる日を出します。"); return; }
+    var b65 = new Date(B.getFullYear() + 65, B.getMonth(), B.getDate());
+    if (b65.getMonth() !== B.getMonth()) b65 = new Date(B.getFullYear() + 65, B.getMonth() + 1, 1); // 2月29日生まれ
+    var age65 = addDays(b65, -1);               // 65歳になる日（誕生日の前日）
+    var arrive = addMonths(age65, -3);          // 請求書が届く目安
+    var payFrom = new Date(age65.getFullYear(), age65.getMonth() + 1, 1); // 受け取れる最初の月
+    var kurisage = addMonths(age65, 12);        // 66歳になる日
+    var today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var limitM = sex === "m" ? new Date(1961, 3, 1) : new Date(1966, 3, 1);
+    var tokubetsu = B <= limitM && kosei !== "n";
+    var tokuMaybe = B <= limitM && kosei === "u";
+    var oneDay = B.getDate() === 1;
+    var bm = new Date(B.getFullYear() + 65, B.getMonth() + (oneDay ? -1 : 0), 1); // 誕生月（1日生まれは前月）
+    if (kosei === "n" && (how === "kiso" || how === "kosei")) how = "un";
+    var bmEnd = new Date(bm.getFullYear(), bm.getMonth() + 1, 0);
+    var lateBoth = how === "late";
+    var past = age65 < today;
+    // 判定
+    if (ten === "n") {
+      box("no", "判定", "10年に届かないと、請求書は届かないことがあります",
+        "老齢基礎年金は、受給資格期間が10年以上ある人が65歳から受け取れます。請求書が届かないときは、年金事務所で、数えられる期間（合算対象期間など）がないかを相談します。請求書の用紙は、年金事務所・街角の年金相談センターの窓口にもあり、日本年金機構のサイトから印刷もできます。");
+    } else if (tokubetsu) {
+      box("", "判定", tokuMaybe ? "65歳より前から受け取れる年金の生年月日です（厚生年金に入っていれば）" : "65歳より前から受け取れる年金（特別支給の老齢厚生年金）の生年月日です",
+        (sex === "m" ? "男性は昭和36年4月1日以前" : "女性は昭和41年4月1日以前") + "に生まれた人が対象です（ほかに、厚生年金に入っていた期間などの条件があります）。受け取り始める年齢は生年月日で決まり、ねんきん定期便や、届いた請求書の案内に書かれています。\nこの年金には繰下げ（遅らせて増やす）がありません。受け取れる年齢になったら、早めに請求します。\nそのあと65歳になったときに、もう一度、別の請求書（はがき型）を出します。");
+    } else {
+      box("", "判定", "65歳から受け取る形です。請求書は65歳の3か月前に届きます",
+        "65歳になる日（誕生日の前日）の約3か月前に、名前・基礎年金番号・加入記録が印字された年金請求書が届きます。誕生日の前日より前に出すと受け付けてもらえません。" + (kosei === "n" ? "\n国民年金だけの人は、老齢基礎年金の請求です。" : ""));
+    }
+    if (ten === "u") box("mid", "10年の確かめ", "ねんきん定期便で受給資格期間を見ておきます", "10年に足りないと、請求書が届かないことがあります。足りるかわからないときは、年金事務所で確かめます。");
+    // 受け取り方
+    if (lateBoth) box("mid", "受け取り方", "両方遅らせるなら、65歳のときの請求は要りません",
+      "66歳以降に、受け取りたくなった時点で手続きします。遅らせた月数×0.7%増えた額が、一生続きます（75歳まで、最大84%）。" + (tokubetsu ? "\n65歳より前から受け取る特別支給の老齢厚生年金は、遅らせても増えません。こちらは受け取れる年齢になったら請求します。" : ""));
+    else if (how === "kiso" || how === "kosei") box("mid", "受け取り方", (how === "kiso" ? "基礎年金だけ" : "厚生年金だけ") + "を65歳から受け取れます",
+      "基礎年金と厚生年金は、別々に繰下げできます。請求書の受け取り方の欄で、65歳から受け取る方を選びます。令和8年4月以降に届いた請求書は「受取開始時期の選択」の欄に書くと、別の確認書・申出書を付けずに済みます。");
+    else if (how === "un") box("mid", "受け取り方", "請求書を出す前に、受け取り方を決めます",
+      "65歳以降に出すときは、受け取り方（すぐ受け取る・遅らせる）を書く欄があります。迷うなら、年金事務所の予約相談で、遅らせた場合の額も聞けます。");
+    if (kyosai === "y") box("mid", "共済の期間", "共済組合の期間がある人は、書類が1つ増えることがあります", "年金加入期間確認通知書が要ることがあります。共済組合の期間だけの人は、原則として、入っていた共済組合などに請求します。");
+    if (past && !lateBoth) box("mid", "65歳を過ぎている", "請求していなければ、いまからでも出せます", "年金を受ける権利は5年で時効になります。遅れた分は5年までさかのぼって受け取れますが、それより前の分は受け取れなくなることがあります。遅らせて増やしたい人は、年金事務所で相談してから出します。");
+    // 日付
+    var d = $("dates");
+    if (tokubetsu) li(d, "受け取り始める年齢の約3か月前：特別支給の老齢厚生年金の請求書が届く（年齢はねんきん定期便で確かめる）", "65歳より前の年金");
+    if (ten === "n") li(d, ym(arrive) + "ごろ：10年に足りていれば請求書が届く目安。届かなければ年金事務所へ相談する", "請求書が届く目安");
+    else if (!tokubetsu) li(d, ym(arrive) + "ごろ：年金請求書が届く目安（65歳になる日の約3か月前）。届いたら加入記録にもれ・誤りがないか見る", "請求書が届く");
+    if (tokubetsu) li(d, ym(bm) + "の初めごろ：65歳のときの年金請求書（はがき型）が届く。" + fmt(bmEnd) + "までに出す（遅れると支払いが一時止まることがある）" + (lateBoth ? "。両方遅らせるなら、65歳のときの請求は要らない" : ""), "65歳のときの請求書");
+    if (tokubetsu) li(d, fmt(age65) + "：65歳になる日（誕生日の前日）。ここから65歳からの年金に切り替わる", "65歳になる日");
+    else li(d, fmt(age65) + "：65歳になる日（誕生日の前日）。" + (lateBoth ? "両方遅らせるなら、この日の請求は要らない" : "この日から請求書を出せる。前に出すと受け付けてもらえない"), "出せる最初の日");
+    if (myn === "n" && tokubetsu) li(d, "特別支給の請求で出す戸籍・住民票は、受け取り始める日（その年齢の誕生日の前日）以降に交付され、出す日に6か月以内のもの。65歳のときのはがき型の請求書で何を付けるかは、届いた案内で確かめる", "戸籍・住民票を取る日");
+    else if (myn === "n") li(d, fmt(age65) + "以降に取る：戸籍か住民票（この日以降に交付され、出す日に6か月以内のもの）。先に取ると使えない", "戸籍・住民票を取る日");
+    if (!lateBoth) li(d, ym(payFrom) + "分から：" + (tokubetsu ? "65歳からの年金（老齢基礎年金と老齢厚生年金）の最初の月。" : "受け取れる年金の最初の月。") + "ふだんは偶数月の15日に、前の2か月分が振り込まれる", "受け取れる月");
+    li(d, "出してから約1〜2か月：年金証書・年金決定通知書が届く。そこから約1〜2か月：年金振込通知書が届き、振り込みが始まる", "出したあと");
+    if (how !== "both") li(d, fmt(kurisage) + "以降：遅らせた年金を受け取る手続きができる（66歳から。増える率は1か月0.7%）", "繰下げの手続き");
+    li(d, "請求が遅れても、さかのぼれるのは5年まで", "時効");
+    // 書類
+    var c = $("docs");
+    li(c, "届いた年金請求書（届かなければ、年金事務所の窓口か日本年金機構のサイトで用紙を手に入れる）");
+    if (myn === "y") li(c, "戸籍・住民票は原則いらない（マイナンバーを書くため）。家族の書類も、マイナンバーで省けるものがある");
+    else li(c, "戸籍謄本・戸籍抄本・住民票などのどれか（" + (tokubetsu ? "受け取り始める日" : "65歳になる日") + "以降に交付され、出す日に6か月以内のもの）");
+    if (koza === "kokin") li(c, "通帳のコピーはいらない（公金受取口座を使うため）。請求書の口座の欄は書く");
+    else li(c, "本人名義の通帳かキャッシュカード（コピーでよい。カナの名前・金融機関・支店・口座番号がわかるもの）。請求書に金融機関の証明をもらえば不要");
+    li(c, "基礎年金番号以外の番号の年金手帳を持っていれば、その年金手帳");
+    if (fam !== "none" && nijuu !== "n") li(c, "家族の上乗せ用：戸籍謄本（続柄がわかるもの）・世帯全員の住民票・配偶者や子の収入がわかる書類（所得証明書・課税証明書・源泉徴収票など）。マイナンバーで省けるものがある" + (fam === "ch" || fam === "spch" ? "。高校などに通う子は在学証明書か学生証のコピーが要ることがある" : ""));
+    if (koyo === "now" || koyo === "7") li(c, "雇用保険の番号がわかる書類（雇用保険被保険者証など）。いまも入っているか、やめてから7年たっていない人");
+    if (kyufu === "y") li(c, "受けた給付の書類（雇用保険受給資格者証・高年齢雇用継続給付の支給決定通知書など）");
+    if (kyosai === "y") li(c, "共済組合の期間がある人：年金加入期間確認通知書（要るか年金事務所で確かめる）");
+    if (how !== "both" && !lateBoth) li(c, "令和8年3月以前に届いた請求書なら：老齢年金の受取方法確認書と、支給繰下げ申出書（4月以降の請求書は、受取開始時期の選択欄に書けば省ける）");
+    // 次にやること
+    var t = $("todo");
+    li(t, "請求書が届いたら、印字された加入記録を見る。もれ・誤りがあれば、出す前に年金事務所へ");
+    if (how === "un") li(t, "受け取り方（65歳から・遅らせる）を決める。迷うなら予約相談で、遅らせた場合の額を聞く");
+    if (myn === "n") li(t, (tokubetsu ? "受け取り始める日" : "65歳になる日") + "を過ぎてから、戸籍か住民票を取る");
+    li(t, "書類をそろえて、近くの年金事務所か街角の年金相談センターへ出す。郵送でもよい（郵送なら、書類のもれをもう一度見る）。窓口は予約しておくと待たずに済む");
+    li(t, "請求書に電子申請の案内が入っていれば、条件に合う人はオンラインでも出せる");
+    if (tokubetsu || kyufu === "y") li(t, "65歳より前の年金を受けながらハローワークで求職の申込みをすると、その翌月から失業保険を受け終わるまで、年金が全額止まる。どちらが多いか比べてから動く");
+    li(t, "年金証書が届いたら、なくさずにしまう。振込通知書で、振り込みの月と額を確かめる");
+    // 文
+    $("memo1").textContent = "老齢年金の請求の\n予約をお願いします。\n\n・生年月日：" + (B.getFullYear()) + "年" + (B.getMonth() + 1) + "月" + B.getDate() + "日\n・基礎年金番号：\n　（請求書に印字の番号）\n・相談したいこと：\n　" + (how === "un" ? "遅らせた場合の額と\n　請求のしかた" : (how === "both" ? "65歳からの請求と\n　書類の確認" : "片方を遅らせる\n　請求のしかた")) + (fam !== "none" && nijuu !== "n" ? "\n・家族の上乗せの書類\n　も確かめたい" : "") + "\n\n持っていくものを\n教えてください。";
+    $("ng").textContent = "・誕生日の前日より前に出すと、受け付けてもらえない\n" +
+      "・戸籍や住民票は、65歳になる日より前に取ると使えない（マイナンバーを書けば原則いらない）\n" +
+      "・65歳以降に出すときは、受け取り方（すぐか、遅らせるか）を書く\n" +
+      (tokubetsu ? "・65歳より前から受け取る年金は、遅らせても増えない\n・65歳より前の年金は、失業保険の求職の申込みをすると止まる\n・65歳のときのはがき型の請求書は、誕生月の末日までに出す\n" : "") +
+      "・請求しないままだと、5年より前の分は受け取れなくなることがある\n" +
+      "・額の計算はしていない。決めるのは日本年金機構";
+  }
+  $("make").addEventListener("click", function () { make(); if (!DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("b").value = "1962-03-15"; $("sex").value = "m"; $("kosei").value = "y"; $("ten").value = "y"; $("kyosai").value = "n";
+    $("how").value = "un"; $("myn").value = "y"; $("koza").value = "tsucho"; $("fam").value = "sp"; $("nijuu").value = "y";
+    $("koyo").value = "7"; $("kyufu").value = "n";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
