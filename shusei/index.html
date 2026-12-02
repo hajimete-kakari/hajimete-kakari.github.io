@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>確定申告の修正申告の確かめ｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5; --mus: #c99a2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622; --mus: #e3c578;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ol.tl, ul.tl { margin: 0; padding-left: 1.3em; } .tl li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .hint, .mihon .note { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>確定申告の修正申告の確かめ</h1>
+  <p class="lead">出した確定申告に、税金が少なくなる間違い（給料の書き忘れ・控除の入れすぎなど）があったと気づいたときに、修正申告になるか、過少申告加算税がかかる区分か、納める期限と延滞税を数える期間、出すまでにやることを確かめます。税額の計算や書類の作成はしません。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. もとの申告</h2>
+    <label class="f" for="nen">申告した年<span class="hint">1月〜12月の、どの年の収入の分かです</span></label>
+    <select id="nen">
+      <option value="2023">2023年分（期限 2024年3月15日）</option>
+      <option value="2024">2024年分（期限 2025年3月17日）</option>
+      <option value="2025" selected>2025年分（期限 2026年3月16日）</option>
+      <option value="2026">2026年分（期限 2027年3月15日）</option>
+    </select>
+    <label class="f" for="kata">もとの申告は？</label>
+    <select id="kata">
+      <option value="in">期限までに出した（税金を納める申告）</option>
+      <option value="late">期限を過ぎてから出した（期限後申告）</option>
+      <option value="kw">税金が戻る申告（まだ振り込まれていない）</option>
+      <option value="kd">税金が戻る申告（もう振り込まれた）</option>
+    </select>
+    <label class="f" for="mday">もとの申告を出した日<span class="hint">控えや、e-Taxの受信通知で確かめられます</span></label>
+    <input type="date" id="mday">
+  </div>
+
+  <div class="card">
+    <h2>2. 間違いの中身</h2>
+    <label class="f" for="naiyo">何が違っていた？</label>
+    <select id="naiyo">
+      <option value="kyuyo">給料の会社を1つ書き忘れた（転職した年など）</option>
+      <option value="fuku">副業・業務委託の収入を書き忘れた</option>
+      <option value="kojo">控除を入れすぎた（家族の所得が線を超えていた など）</option>
+      <option value="keisan">計算や写しまちがい</option>
+      <option value="other">そのほか・はっきりしない</option>
+    </select>
+    <label class="f" for="dir">正しく直すと、税金は？<span class="hint">作成コーナーで入れ直すと、増えるか減るかがわかります</span></label>
+    <select id="dir">
+      <option value="up">納める額が増える・戻る額が減る</option>
+      <option value="down">納める額が減る・戻る額が増える</option>
+      <option value="same">変わらない</option>
+      <option value="unk">まだわからない</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. いつ直す？ 税務署から連絡は？</h2>
+    <label class="f" for="day">直した申告書を出す予定の日</label>
+    <input type="date" id="day">
+    <label class="f" for="tsuchi">税務署からの連絡</label>
+    <select id="tsuchi">
+      <option value="none">まだ何も来ていない</option>
+      <option value="tsuchi">「調査をします」という連絡（調査の通知）が来た</option>
+      <option value="chosa">調査を受けた・税額を直す通知（更正）が来た</option>
+    </select>
+  </div>
+  <button id="make" type="button">確かめる</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>できあがり</h2>
+    <div id="sum"></div>
+    <h3>出すまでにやること</h3>
+    <ol class="tl" id="todo"></ol>
+    <h3>手元に残すメモ</h3>
+    <div class="memo" id="memo"></div>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※国税庁タックスアンサー No.2026「確定申告を間違えたとき」と同Q&amp;A、No.9205「延滞税について」、国税庁「延滞税の計算方法」をもとにした目安です（2026年12月に確かめたもの）。期限は3月15日で、土日にあたるときは次の月曜日にしています。延滞税の割合は、2025年までが年2.4％と年8.7％、2026年が年2.8％と年9.1％、2027年が年3.2％と年9.5％です。2028年以降の割合は、国税庁のページで確かめてください。加算税・延滞税の額や、どの区分にあたるかを決めるのは税務署です。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
