@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>退職した年の確定申告　書く欄・書かない欄の仕分け｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5; --mus: #c99a2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622; --mus: #e3c578;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  label.c { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0; font-size: .95rem; }
+  label.c input { margin-top: 6px; flex: none; width: 18px; height: 18px; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; white-space: pre-wrap; }
+  .big.no { background: var(--warn-soft); }
+  ol.tl, ul.tl { margin: 0; padding-left: 1.3em; } .tl li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #docs li, .mihon #todo li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .hint { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>退職した年の確定申告　書く欄・書かない欄の仕分け</h1>
+  <p class="lead">会社を辞めた年に受け取ったお金と、自分で払ったものを選ぶと、確定申告がいるかの目安、申告書に書くお金とその欄、書かないお金、入れられる控除、用意する書類が出ます。税額の計算はしません。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 給料</h2>
+    <label class="f" for="nencho">その年の給料と年末調整は？</label>
+    <select id="nencho">
+      <option value="none">年の途中で辞めて、年末調整を受けていない</option>
+      <option value="inc">次の会社で年末調整を受けた（前の会社の分も入れた）</option>
+      <option value="exc">次の会社で年末調整を受けた（前の会社の分は入っていない・わからない）</option>
+      <option value="dec">12月まで同じ会社にいて、年末調整を受けた（12月に辞めた）</option>
+      <option value="zero">その年は給料がない</option>
+    </select>
+    <label class="f" for="mai">給料の源泉徴収票は何枚？<span class="hint">辞めた会社・次の会社・アルバイト先など、その年の分ぜんぶ</span></label>
+    <select id="mai">
+      <option value="1">1枚</option>
+      <option value="2">2枚</option>
+      <option value="3">3枚以上</option>
+    </select>
+    <label class="f" for="gensen">源泉徴収票の「源泉徴収税額」は？</label>
+    <select id="gensen">
+      <option value="yes">1円以上ある（税金が引かれている）</option>
+      <option value="zero">どれも0円</option>
+      <option value="unk">まだ届いていない・わからない</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 退職金</h2>
+    <label class="f" for="taishoku">退職金と「退職所得の受給に関する申告書」は？</label>
+    <select id="taishoku">
+      <option value="nashi">退職金はない</option>
+      <option value="yes">退職金があり、申告書を会社に出した</option>
+      <option value="no">退職金があり、申告書を出していない</option>
+      <option value="unk">退職金があり、申告書を出したかわからない</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. ほかに受け取ったお金</h2>
+    <span class="hint">1月〜12月に受け取ったものに、すべてチェックを入れてください</span>
+    <label class="c"><input type="checkbox" id="kihon">失業保険（雇用保険の基本手当）</label>
+    <label class="c"><input type="checkbox" id="saishu">再就職手当・就業促進定着手当</label>
+    <label class="c"><input type="checkbox" id="shobyo">傷病手当金・出産手当金（健康保険から）</label>
+    <label class="c"><input type="checkbox" id="shogai">障害年金・遺族年金</label>
+    <label class="c"><input type="checkbox" id="rourei">老齢年金（年をとってからの国民年金・厚生年金）</label>
+    <label class="c"><input type="checkbox" id="gyomu">業務委託・フリーランスの報酬、副業の売上</label>
+    <label class="f" for="hoka">給料・退職金のほかの「所得」の合計は？<span class="hint">所得＝収入から経費や控除を引いた額。老齢年金・業務委託・副業などの分。失業保険などの税金がかからないお金は入れません</span></label>
+    <select id="hoka">
+      <option value="0">ない</option>
+      <option value="le">20万円以下</option>
+      <option value="gt">20万円を超える</option>
+      <option value="unk">わからない</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>4. 自分で払ったもの</h2>
+    <span class="hint">その年の1月〜12月に払ったものに、チェックを入れてください</span>
+    <label class="c"><input type="checkbox" id="kokuho">国民健康保険の保険料（税）</label>
+    <label class="c"><input type="checkbox" id="nkin">国民年金の保険料</label>
+    <label class="c"><input type="checkbox" id="nini">健康保険の任意継続の保険料</label>
+    <label class="c"><input type="checkbox" id="seiho">生命保険料（年末調整に入れていない分）</label>
+    <label class="c"><input type="checkbox" id="iryo">医療費（家族の分も合わせて多かった）</label>
+    <label class="c"><input type="checkbox" id="furusato">ふるさと納税</label>
+  </div>
+  <button id="make" type="button">仕分けを見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>できあがり</h2>
+    <div id="sum"></div>
+    <h3>手元に用意する書類</h3>
+    <ul class="tl" id="docs"></ul>
+    <h3>次にやること</h3>
+    <ol class="tl" id="todo"></ol>
+    <h3>税務署に聞くときの一言</h3>
+    <div class="memo" id="memo"></div>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※国税庁タックスアンサー No.1900「給与所得者で確定申告が必要な人」・No.1910「中途で退職し年末調整を受けていないとき」・No.2030「還付申告」・No.1420「退職金を受け取ったとき」・No.2732「退職手当等に対する源泉徴収」・No.1130「社会保険料控除」・No.1140「生命保険料控除」、令和7年分「確定申告の手引き」（給与所得・退職所得の記入方法等・社会保険料控除・源泉徴収税額・申告書に添付・提示する書類）、雇用保険法12条・健康保険法62条・国民年金法25条・厚生年金保険法41条をもとにした目安です。欄の名前は令和7年分の申告書のものです。令和8年分の申告書で名前が変わることがあります。最後は税務署で確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function c(id) { return $(id).checked; }
+
+  function make() {
+    $("sum").innerHTML = ""; $("docs").innerHTML = ""; $("todo").innerHTML = "";
+    var nc = $("nencho").value, mai = $("mai").value, gs = $("gensen").value;
+    var tk = $("taishoku").value, hoka = $("hoka").value;
+    var kyuryo = nc !== "zero";
+    var kojo = c("kokuho") || c("nkin") || c("nini") || c("seiho") || c("iryo") || c("furusato");
+    var mustReasons = [];
+    var maybe = false;
+
+    // 1. 申告がいるか
+    if (hoka === "gt" && kyuryo) mustReasons.push("給料・退職金のほかの所得が20万円を超えている");
+    if (kyuryo && (nc === "exc" || ((nc === "none" || nc === "dec") && mai !== "1") || (nc === "inc" && mai === "3"))) mustReasons.push("2か所以上から給料を受けていて、年末調整に入っていない給料がある（年末調整に入っていない給料と、ほかの所得の合計が20万円を超えるとき。給料が少ない人などの例外あり）");
+    if (!kyuryo && hoka === "gt") mustReasons.push("給料はないが、ほかの所得がある（公的年金だけの人などは要らない場合あり）");
+    if (tk === "no") mustReasons.push("退職金から20.42%が引かれていて、確定申告で精算する");
+
+    if (mustReasons.length) {
+      box("確定申告はいる？", "出す必要がある見込み", "・" + mustReasons.join("\n・") + "\n期限は翌年の3月15日です（3月15日が土日なら次の平日）。", true);
+    } else if (nc === "none" && gs === "yes") {
+      maybe = true;
+      box("確定申告はいる？", "出すと戻るかもしれない（還付申告）", "年の途中で辞めて年末調整を受けていないので、引かれた税金が多すぎることがあります。税金が戻るだけの申告は、翌年1月1日から5年の間に出せます。", false);
+    } else if (nc === "none" && gs === "zero" && tk !== "no") {
+      box("確定申告はいる？", "出しても所得税は戻らない見込み", "源泉徴収税額が0円なので、所得税で戻るお金はありません。住民税や国民健康保険のために、市区町村へ所得の申告が要ることがあります。お住まいの市区町村で確かめてください。", false);
+    } else if (gs === "unk" && nc === "none") {
+      maybe = true;
+      box("確定申告はいる？", "源泉徴収票を見てから決める", "源泉徴収税額が1円以上なら、還付申告で戻るかもしれません。0円なら所得税は戻りません。源泉徴収票が届いていなければ、辞めた会社に頼んでください。", true);
+    } else if (kojo) {
+      maybe = true;
+      box("確定申告はいる？", "控除を入れるなら出す", "年末調整で終わっていても、年末調整に入らない控除（医療費控除・年末調整に入れなかった保険料など）を入れるときは、確定申告を出します。", false);
+    } else if (!kyuryo && (hoka === "0" || hoka === "le")) {
+      box("確定申告はいる？", "所得税の申告はいらない見込み", "給料がなく、ほかの所得もないか少ないので、所得税の申告が要る場合に当たらない見込みです。住民税や国民健康保険のために、市区町村へ所得の申告が要ることがあります。", false);
+    } else {
+      box("確定申告はいる？", "いらない見込み", "年末調整で終わっていて、ほかの所得も20万円以下（またはない）ので、確定申告が要る場合に当たらない見込みです。", false);
+    }
+    if (hoka === "unk") box("ほかの所得", "先に所得の額を確かめる", "ほかの所得が20万円を超えるかで、確定申告がいるかが変わります。年金の源泉徴収票や、業務委託の支払いの明細を集めて計算するか、税務署で確かめてください。", true);
+
+    // 出さない見込みのときは、見出しに「出すときの」を付ける
+    var need = mustReasons.length > 0 || maybe || kojo || hoka === "unk" || tk === "unk";
+    var P = need ? "" : "出すときの：";
+    // 2. 書くお金と欄
+    var kaku = [];
+    if (kyuryo) {
+      if (nc === "inc") kaku.push("・給料：年末調整をした会社の源泉徴収票の「支払金額」を、第一表の給与の「収入金額等」に書く。前の会社の分はすでに入っているので、前の会社の1枚は足さない" + (mai === "3" ? "。アルバイト先など、年末調整に入っていない源泉徴収票があれば、その分は足す" : ""));
+      else if (nc === "dec" && mai !== "1") kaku.push("・給料：年末調整をした会社の源泉徴収票と、アルバイト先などほかの源泉徴収票の「支払金額」を足して、第一表の給与の「収入金額等」に書く。第二表の「所得の内訳」に1枚ずつ書く");
+      else if (mai === "1" || nc === "dec") kaku.push("・給料：源泉徴収票の「支払金額」を、第一表の給与の「収入金額等」に書く。給与所得控除を引いた額を「所得金額等」に書く");
+      else kaku.push("・給料：源泉徴収票" + (mai === "2" ? "2枚" : "全部") + "の「支払金額」を足して、第一表の給与の「収入金額等」に書く（足してから給与所得控除を引く）。第二表の「所得の内訳」に1枚ずつ書く");
+    }
+    if (tk === "no") kaku.push("・退職金：第三表（分離課税用）の退職所得の欄と「退職所得に関する事項」に書く。第二表の「所得の内訳」にも書く");
+    if (tk === "yes" && (mustReasons.length || maybe || kojo)) kaku.push("・退職金：引かれた税金で原則は終わっていますが、確定申告書を出すときは退職所得の金額も書く必要があります（国税庁 No.1420）。第三表の退職所得の欄と「退職所得に関する事項」に書く");
+    if (c("rourei")) kaku.push("・老齢年金：公的年金等の源泉徴収票の額を、第一表の雑所得の「公的年金等」に書く");
+    if (c("gyomu")) kaku.push("・業務委託・副業：収入から経費を引いて、雑所得か事業所得として書く。どちらに当たるかは、続け方や規模で変わるので税務署で確かめる");
+    if (kaku.length) box(P + "申告書に書くお金と欄", kaku.length + "つ", kaku.join("\n"), false);
+
+    // 3. 書かないお金
+    var kakanai = [];
+    if (c("kihon")) kakanai.push("・失業保険（基本手当）：雇用保険の失業等給付");
+    if (c("saishu")) kakanai.push("・再就職手当・就業促進定着手当：雇用保険の失業等給付");
+    if (c("shobyo")) kakanai.push("・傷病手当金・出産手当金：健康保険の保険給付");
+    if (c("shogai")) kakanai.push("・障害年金・遺族年金：国民年金・厚生年金の、税金をかけない年金");
+    if (tk === "yes" && !(mustReasons.length || maybe || kojo)) kakanai.push("・退職金：申告書を出していて、確定申告書そのものを出さないなら、書く場面はありません");
+    if (kakanai.length) box("書かないお金", kakanai.length + "つ", kakanai.join("\n") + "\n収入の欄にも、所得の欄にも入れません。給料の額にも足しません。", false);
+
+    if (tk === "unk") box("退職金", "先に、申告書を出したかを確かめる", "出していれば、受け取るときに引かれた税金で原則は終わっています。出していなければ20.42%が引かれていて、確定申告で精算します。退職所得の源泉徴収票の金額を見るか、辞めた会社に聞くのが早いです。", true);
+
+    // 4. 控除
+    var kj = [];
+    if (kyuryo) kj.push("・源泉徴収票の「社会保険料等の金額」：社会保険料控除に入れる" + (nc === "inc" ? "（年末調整をした会社の1枚に、前の会社の分も入っている）" : (mai !== "1" ? "（全部の源泉徴収票の分を足す）" : "")));
+    if (c("kokuho") || c("nkin") || c("nini")) {
+      var sh = [];
+      if (c("kokuho")) sh.push("国民健康保険");
+      if (c("nkin")) sh.push("国民年金");
+      if (c("nini")) sh.push("任意継続");
+      kj.push("・" + sh.join("・") + "：その年に実際に払った額を、社会保険料控除に足す。第一表の社会保険料控除の欄に合計、第二表に種類ごとの額" + (c("nkin") ? "。国民年金は、日本年金機構から届く控除証明書を使う" : ""));
+    }
+    if (c("seiho")) kj.push("・生命保険料：保険会社から届く控除証明書の額で、生命保険料控除に入れる（上限12万円）");
+    if (c("iryo")) kj.push("・医療費：医療費控除の明細書を作って入れる。高額療養費など補てんされた分は引く");
+    if (c("furusato")) kj.push("・ふるさと納税：寄附金控除に入れる。ワンストップ特例を出していても、確定申告を出すと特例は使われないので、その年の寄附を全部書く");
+    if (kj.length) box(P + "入れられる控除と欄", kj.length + "つ", kj.join("\n"), false);
+
+    // 5. 源泉徴収税額
+    var gz = [];
+    if (kyuryo && gs !== "zero") gz.push("・給料：源泉徴収票の「源泉徴収税額」" + ((mai !== "1" && nc !== "inc") ? "を全部足して" : (nc === "inc" ? (mai === "3" ? "を、前の会社の1枚は足さずに（年末調整に入っていない源泉徴収票の分は足して）" : "を、前の会社の1枚は足さずに") : "を")) + "、第一表の「源泉徴収税額」の欄に書く。第二表の「所得の内訳」にも");
+    if (tk === "no" || (tk === "yes" && kaku.join("").indexOf("退職金") >= 0)) gz.push("・退職金：退職所得の源泉徴収票の源泉徴収税額を、第三表の退職所得の分の源泉徴収税額として書く");
+    if (gz.length) box(P + "引かれた税金（源泉徴収税額）の書き方", gz.length + "つ", gz.join("\n") + "\nここを書き忘れると、戻るはずの税金が戻りません。", false);
+
+    // 書類
+    if (kyuryo) li("docs", "給料の源泉徴収票（その年の分を" + (mai === "1" ? "1枚" : "全部") + "）。申告書に貼る必要はありませんが、書き写すのに使います");
+    if (tk !== "nashi") li("docs", "退職所得の源泉徴収票（退職金を受け取った会社から）");
+    if (c("rourei")) li("docs", "公的年金等の源泉徴収票");
+    if (c("gyomu")) li("docs", "業務委託・副業の支払いの明細や請求書の控え、経費の領収書");
+    if (c("kokuho")) li("docs", "国民健康保険の保険料の領収書か、市区町村からの納付額のお知らせ");
+    if (c("nkin")) li("docs", "国民年金の保険料の控除証明書（日本年金機構から届くはがき）");
+    if (c("nini")) li("docs", "任意継続の保険料の領収書か、納付額がわかる書類");
+    if (c("seiho")) li("docs", "生命保険料の控除証明書");
+    if (c("iryo")) li("docs", "医療費の領収書か医療費通知（明細書を作るのに使う）");
+    if (c("furusato")) li("docs", "ふるさと納税の寄附の受領証明書");
+    li("docs", "マイナンバーカード（ない人は、番号がわかる書類と運転免許証など）");
+
+    // 次にやること
+    if (gs === "unk" || (kyuryo && nc === "none")) li("todo", "給料の源泉徴収票が手元にそろっているか見る。ない分は辞めた会社に頼む");
+    if (tk === "unk") li("todo", "辞めた会社に「退職所得の受給に関する申告書を出していたか」を聞く");
+    if (!need) li("todo", "確定申告は出さない見込みです。医療費控除などを入れたくなったら、上の「出すときの」を見て書く");
+    else if (kaku.length) li("todo", "上の「書くお金」だけを、源泉徴収票を見ながら書き写す。書かないお金は足さない");
+    else li("todo", "収入として書くお金がありません。申告が要るか迷うときは、受け取った書類を持って税務署で確かめる");
+    if (need && kojo) li("todo", "控除の書類をそろえて、払った額を足す");
+    if (mustReasons.length) li("todo", "翌年2月16日から3月15日までに出す（還付申告だけなら1月から出せる）");
+    else if (maybe) li("todo", "翌年1月1日から5年の間に出す。源泉徴収票がそろったら、忘れないうちに出すのがおすすめ");
+    li("todo", "確定申告を出せば、住民税の申告もしたことになるのが一般的です。出さない人で、翌年の1月1日に勤めていない人は、市区町村への申告が要るか確かめる");
+
+    // 一言
+    var parts = [];
+    if (kyuryo && nc === "none") parts.push("年の途中で退職して\n年末調整を受けていません。");
+    else if (nc === "exc") parts.push("転職して、前の会社の\n給料が年末調整に\n入っていません。");
+    else parts.push(need ? "退職した年の\n確定申告を出します。" : "退職した年です。");
+    if (tk !== "nashi") parts.push("退職金も受け取りました。");
+    if (c("kihon") || c("shobyo")) parts.push((c("kihon") ? "失業保険" : "傷病手当金") + "は書かなくて\nよいですか。");
+    parts.push(need ? "書く欄を確かめたいです。" : "確定申告が要るか\n確かめたいです。");
+    $("memo").textContent = parts.join("\n");
+
+    $("ng").textContent = "・失業保険や傷病手当金を\n　給料に足さない\n・年末調整をした会社の\n　1枚には、前の会社の分が\n　入っていることがある\n・源泉徴収税額の欄を\n　書き忘れない\n・退職金は、申告書を\n　出したかで書き方が変わる";
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("nencho").value = "none"; $("mai").value = "1"; $("gensen").value = "yes"; $("taishoku").value = "yes";
+    ["kihon", "kokuho", "nkin", "iryo"].forEach(function (id) { $(id).checked = true; });
+    make();
+  }
+})();
+</script>
+</body>
+</html>
