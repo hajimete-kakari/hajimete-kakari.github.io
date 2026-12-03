@@ -63,12 +63,12 @@
       <option value="toroku">派遣先ごとに期間を決めた契約（登録型）</option>
       <option value="muki">期間の定めのない契約（無期雇用派遣）</option>
     </select>
-    <label class="f" for="kai">派遣元との契約を更新した回数<span class="hint">同じ派遣元での更新。派遣先が変わった場合も含めて数えます</span></label>
+    <label class="f" for="kai">派遣元との契約を更新した回数<span class="hint">同じ派遣元との雇用契約の更新</span></label>
     <select id="kai">
       <option value="0">0回（今の契約が最初）</option>
       <option value="1">1回以上</option>
     </select>
-    <label class="f" for="nen">派遣元に最初に雇われた日から、満了日までの通算<span class="hint">同じ派遣元で続けて雇われている期間</span></label>
+    <label class="f" for="nen">派遣元に最初に雇われた日から、満了日までの通算<span class="hint">同じ派遣元で続けて雇われている期間。派遣先が変わるときに雇われていない期間があいた場合は窓口で</span></label>
     <select id="nen">
       <option value="lt3">3年未満</option>
       <option value="ge3">3年以上</option>
@@ -235,7 +235,10 @@
       false);
 
     // 満了日までにやること
-    if (before) {
+    if (kei === "muki") {
+      li("todo", "派遣元から言われたこと（辞めることになった理由・日付・相手）をメモする");
+      li("todo", "派遣元との雇用契約書・就業条件明示書を集める（写しでよい）");
+    } else if (before) {
       if (kibo === "tsutaeta" || kibo === "mada") li("todo", "次の派遣の仕事を希望していることを、満了日までに派遣元へ伝える（メールなど、日付が残る形で）");
       li("todo", "派遣元との雇用契約書・就業条件明示書を、更新のたびの分も集める（写しでよい）");
       if (hanashi === "kaku") li("todo", "次の仕事を約束し合ったときの書面か、日付・相手・言葉をメモする");
@@ -255,8 +258,8 @@
     li("chk", "給付制限があるか、最初の振込はいつごろになるか");
     li("chk", "被保険者期間が足りているか（前の会社の分を足せるか）");
 
-    var memo = "派遣の契約満了で辞めました\n";
-    memo += "満了日：" + day + "\n";
+    var memo = (kei === "muki" ? "無期雇用派遣の派遣元を辞めました\n" : "派遣の契約満了で辞めました\n");
+    memo += (kei === "muki" ? "辞めた日：" : "満了日：") + day + "\n";
     memo += "契約：" + (kei === "muki" ? "無期雇用派遣" : "登録型") + "\n";
     memo += "更新：" + (kai === "1" ? "1回以上" : "0回") + "／通算" + (nen === "ge3" ? "3年以上" : "3年未満") + "\n";
     memo += "次の仕事の話：" + (hanashi === "kaku" ? "約束し合っていた" : "約束はない") + "\n";
