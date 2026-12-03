@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>介護保険料の払い方と始まる月・終わる月の確かめ｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5; --mus: #c99a2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622; --mus: #e3c578;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ol.tl, ul.tl { margin: 0; padding-left: 1.3em; } .tl li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .hint, .mihon .note { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>介護保険料の払い方と、始まる月・終わる月の確かめ</h1>
+  <p class="lead">生年月日と、いま入っている健康保険を選ぶと、介護保険料がいつの月から・いつの月まで・だれに・どう払うものか、月額の目安、次にやることがわかります。退職・40歳・65歳の前後で使えます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 年齢</h2>
+    <label class="f" for="birth">生年月日</label>
+    <input type="date" id="birth">
+    <label class="f" for="kijun">確かめたい日<span class="hint">ふつうは今日のままで大丈夫です。退職する日などを入れて先を見ることもできます</span></label>
+    <input type="date" id="kijun">
+  </div>
+
+  <div class="card">
+    <h2>2. 健康保険</h2>
+    <label class="f" for="hoken">その日に入っている（入る予定の）健康保険</label>
+    <select id="hoken">
+      <option value="kaisha">会社の健康保険（会社に勤めている）</option>
+      <option value="nini">退職して、任意継続</option>
+      <option value="kokuho">国民健康保険（国保）</option>
+      <option value="fuyo">家族の健康保険の扶養に入っている</option>
+    </select>
+    <label class="f" for="kumiai">健康保険の運営元<span class="hint">保険証や資格確認書に書いてあります（国保の人は選ばなくて大丈夫です）</span></label>
+    <select id="kumiai">
+      <option value="kyokai">協会けんぽ（全国健康保険協会）</option>
+      <option value="kumiai">健康保険組合・共済組合</option>
+      <option value="unk">わからない</option>
+    </select>
+    <label class="f" for="hyojun">標準報酬月額（万円）<span class="hint">会社員はいまの、任意継続は辞めたときの額です。給与明細の健康保険料から逆算した額でもかまいません。わからなければ月の給料（残業代・手当こみ）で</span></label>
+    <input type="number" id="hyojun" inputmode="decimal" min="0" step="0.1" placeholder="例：30">
+  </div>
+
+  <div class="card">
+    <h2>3. 年金（65歳以上の人）</h2>
+    <label class="f" for="nenkin">受け取っている公的年金<span class="hint">老齢・退職・障害・遺族の年金のどれか1つの、年の額です</span></label>
+    <select id="nenkin">
+      <option value="over">年18万円以上の年金がある</option>
+      <option value="under">年18万円未満・まだ受け取っていない</option>
+      <option value="unk">わからない</option>
+    </select>
+  </div>
+  <button id="make" type="button">確かめる</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>できあがり</h2>
+    <div id="sum"></div>
+    <h3>次にやること</h3>
+    <ol class="tl" id="todo"></ol>
+    <h3>窓口・会社に聞くときの一言</h3>
+    <div class="memo" id="memo"></div>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※日本年金機構「介護保険第2号被保険者に該当したとき、該当しなくなったとき」、協会けんぽ「協会けんぽの介護保険料率について」（令和8年度 1.62％）・任意継続のページ（標準報酬月額の上限32万円・全額本人負担）・茨城支部「介護保険制度と介護保険料について」（誕生日の前日が属する月）、厚生労働省「第9期介護保険事業計画期間における介護保険の第1号保険料」（全国平均 月6,225円）、大阪市・仙台市・名古屋市・神戸市・世田谷区の介護保険料・国民健康保険料のページをもとにした目安です（2026年12月に確かめたもの）。健康保険組合・共済組合の料率、国保の介護分、65歳以上の保険料の額は、それぞれの組合・市区町村で決まります。保険料を決めるのは、それぞれの保険者です。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
