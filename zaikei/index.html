@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>辞めるときの財形貯蓄、続けるか・期限と出す書類｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #yaru li, .mihon #kigen li, .mihon #zei li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>辞めるときの財形貯蓄、続けるか・期限と出す書類</h1>
+  <p class="lead">会社を辞めるときに、給料から積み立てていた財形貯蓄（一般財形・財形年金・財形住宅）を、次の勤め先で続けられるか、いつまでに何を出すかを並べます。続けられないときに税金がどうなるかの目安と、人事や金融機関に伝えるメモも出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 財形の種類と、辞める日</h2>
+    <label class="f" for="kind">積み立てている財形<span class="hint">給与明細の控除の欄や、金融機関からの残高のお知らせに名前があります</span></label>
+    <select id="kind">
+      <option value="nenkin">財形年金貯蓄</option>
+      <option value="jutaku">財形住宅貯蓄</option>
+      <option value="ippan">一般財形貯蓄</option>
+      <option value="fumei">どれかわからない</option>
+    </select>
+    <label class="f" for="azuke">預け先の種類</label>
+    <select id="azuke">
+      <option value="yokin">銀行・信用金庫・ゆうちょなどの預貯金、証券会社</option>
+      <option value="hoken">生命保険・損害保険の会社（保険の形）</option>
+      <option value="fumei">わからない</option>
+    </select>
+    <label class="f" for="tai">会社を辞める日（辞めた日）</label>
+    <input type="date" id="tai">
+  </div>
+
+  <div class="card">
+    <h2>2. 次の勤め先</h2>
+    <label class="f" for="next">次の勤め先と財形の制度</label>
+    <select id="next">
+      <option value="ari">決まっていて、財形の制度がある</option>
+      <option value="nashi">決まっているが、財形の制度がない</option>
+      <option value="wakaranai">決まっているが、財形があるかわからない</option>
+      <option value="mada">まだ決まっていない（探している）</option>
+      <option value="tsutomenai">しばらく勤めない・自営になる</option>
+    </select>
+    <label class="f" for="kikan">次の勤め先で使う金融機関<span class="hint">次の勤め先に財形があるときだけ見ます</span></label>
+    <select id="kikan">
+      <option value="onaji">今と同じ金融機関で続けられる</option>
+      <option value="betsu">別の金融機関になる</option>
+      <option value="fumei">わからない</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>やること（順番に）</h3>
+    <ul class="mo" id="yaru"></ul>
+    <h3>期限の目安</h3>
+    <ul class="mo" id="kigen"></ul>
+    <h3>続けられないとき・解約するときの税金</h3>
+    <ul class="mo" id="zei"></ul>
+    <h3>人事・金融機関に伝えるメモ</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">メモをコピー</button>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※独立行政法人 勤労者退職金共済機構（勤労者財産形成事業本部）の「財形貯蓄制度について」「一般財形貯蓄」「財形住宅貯蓄」「財形年金貯蓄」「適格払出しについて」をもとにした目安です（2026年12月に確認した掲載）。実際の手続き・税金の扱いは、勤め先の財形の決まりと、財形を扱う金融機関で確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function parse(s) { var a = s.split("-"); return new Date(+a[0], +a[1] - 1, +a[2]); }
+  function ymd(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  function addM(d, m) {
+    var y = d.getFullYear(), mo = d.getMonth() + m, day = d.getDate();
+    var last = new Date(y, mo + 1, 0).getDate();
+    return new Date(y, mo, Math.min(day, last));
+  }
+  var KNAME = { nenkin: "財形年金貯蓄", jutaku: "財形住宅貯蓄", ippan: "一般財形貯蓄", fumei: "財形貯蓄（種類は未確認）" };
+
+  function make() {
+    var kind = $("kind").value, azuke = $("azuke").value, tai = $("tai").value, next = $("next").value, kikan = $("kikan").value;
+    ["sum", "yaru", "kigen", "zei"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("memo").textContent = ""; $("ng").textContent = "";
+    if (!tai) { box("入力が足りません", "辞める日を入れてください", "", true); $("result").hidden = false; return true; }
+    var t = parse(tai);
+    var d2 = addM(t, 24), d6 = addM(t, 6);
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var hikazei = (kind === "nenkin" || kind === "jutaku");
+    var kname = KNAME[kind];
+
+    // まとめの箱
+    if (kind === "fumei") {
+      box("まず確かめること", "財形の種類", "一般財形・財形年金・財形住宅で、税金の扱いが変わります。給与明細の控除の名前か、金融機関からの残高のお知らせで確かめてから、もう一度選んでください。下は、財形年金・財形住宅だった場合の目安も含めて出しています。", true);
+    }
+    if (kind === "ippan") {
+      box("一般財形貯蓄", "非課税の優遇はもともとない", "一般財形は、利子に毎回税金（20.315%）がかかっている貯蓄です。辞めても、2年の期限で税金の扱いが変わる種類ではありません。積み立てを始めて1年たっていれば、いつでも払い出せます。退職後にそのまま置けるか、払い出しになるかは、勤め先と金融機関で確かめます。", false);
+    }
+    var TAIL = (kind === "ippan") ? "一般財形はもともと利子に税金がかかる貯蓄なので、税金の扱いは変わりません。退職後の扱いは、勤め先と金融機関で確かめます。" : "辞めてから2年以内に、財形のある勤め先で再開できなければ、利子の非課税がなくなり、課税扱いになります。";
+    if (next === "ari") {
+      box("次の勤め先で", "続けられる見込み", "辞めてから2年以内に、次の勤め先の財形で積み立てを再開すれば、続けられます。" + (kind === "nenkin" ? "財形年金の非課税も続く形です。" : kind === "jutaku" ? "財形住宅の非課税も続く形です。" : kind === "fumei" ? "財形年金・財形住宅なら、非課税も続く形です。" : ""), false);
+      var sh = (kikan === "onaji") ? "勤務先異動申告書" : (kikan === "betsu") ? "転職者等の非課税継続適用申告書" : "同じ金融機関なら「勤務先異動申告書」、別の金融機関なら「転職者等の非課税継続適用申告書」";
+      box("出す書類（次の勤め先を通して金融機関へ）", sh, kikan === "fumei" ? "次の勤め先の財形が、今と同じ金融機関を扱っているかで書類が変わります。次の勤め先の人事に、扱っている金融機関を聞きます。" : "次の勤め先の人事に渡し、勤め先を通して金融機関に出します。", false);
+    } else if (next === "nashi") {
+      box("次の勤め先で", "このままでは続けられない", "次の勤め先に財形の制度がないと、続けられません。" + TAIL, true);
+    } else if (next === "wakaranai") {
+      box("次の勤め先で", "財形の制度があるかを先に聞く", "制度があれば続けられる見込み、なければ続けられません。入社の書類を出すときに、人事に「財形の制度はありますか、どの金融機関ですか」と聞きます。", true);
+    } else if (next === "mada") {
+      box("次の勤め先が決まるまで", "2年以内に再開できれば続けられる", "辞めてから2年以内に、財形のある勤め先に入って積み立てを再開すれば、続けられます。勤め先を選ぶときに、財形の制度があるかも見ておくと迷いません。", false);
+    } else {
+      box("しばらく勤めない・自営", kind === "ippan" ? "積み立ては止まる" : "2年をすぎると課税扱い", "財形は、勤め先の給料から積み立てる仕組みです。" + TAIL, true);
+    }
+    if (hikazei || kind === "fumei") {
+      box("続けられる期限", ymd(d2) + "ごろまで", "辞めた日から2年以内が目安です。この日をすぎても次の勤め先で再開できていなければ、課税扱いになります（細かい日の数え方は金融機関で確かめる）。", next !== "ari");
+    }
+
+    // やること
+    li("yaru", "辞める前に、今の勤め先の人事に「財形をどうするか」を伝える。今の勤め先から金融機関へ「退職等に関する通知書」が出されます（辞めてから半年以内）");
+    li("yaru", "金融機関からの残高のお知らせで、財形の種類・預け先・残高を確かめて、手元に残しておく");
+    if (next === "ari") {
+      li("yaru", "次の勤め先の人事に、財形の制度と、扱っている金融機関を聞く");
+      li("yaru", "次の勤め先で財形の積み立てを申し込み、申告書（" + (kikan === "onaji" ? "勤務先異動申告書" : kikan === "betsu" ? "転職者等の非課税継続適用申告書" : "同じ金融機関なら勤務先異動申告書、別なら転職者等の非課税継続適用申告書") + "）を勤め先を通して金融機関に出す");
+    } else if (next === "wakaranai") {
+      li("yaru", "次の勤め先の人事に、財形の制度があるか、どの金融機関かを聞く");
+      li("yaru", "制度があれば、積み立てを申し込み、申告書を勤め先を通して金融機関に出す。なければ、下の税金の目安を見て、置いておくか解約するかを金融機関に相談する");
+    } else if (next === "mada") {
+      li("yaru", "勤め先が決まったら、財形の制度があるかを聞き、あれば申し込んで申告書を出す");
+      li("yaru", "2年の期限が近づいても決まらないときは、金融機関に、そのあとの扱いを聞いておく");
+    } else if (kind === "ippan") {
+      li("yaru", "金融機関に、退職後に置いておけるか、払い出しの手続きを聞く（積み立てを始めて1年たっていれば、払い出しは自由）");
+    } else {
+      li("yaru", "金融機関に、退職後に置いておけるか、2年をすぎたあとどうなるかを聞く");
+      li("yaru", "解約するなら、税金のかからない払い出し（財形住宅は家の建設・購入・リフォーム、財形年金は満60歳以降に年金として受け取る）に当たるかを先に聞く");
+    }
+
+    // 期限
+    li("kigen", "今の勤め先から金融機関への「退職等に関する通知書」：辞めてから半年以内（" + ymd(d6) + "ごろまで）。出すのは勤め先です");
+    if (hikazei || kind === "fumei") {
+      li("kigen", "次の勤め先で財形を再開する期限：辞めてから2年以内（" + ymd(d2) + "ごろまで）" + (d2 < today ? "（今日の時点ですぎています。金融機関に、いまの扱いを確かめます）" : ""));
+    } else {
+      li("kigen", "一般財形は、2年の期限で税金の扱いが変わる種類ではありません。続けるか払い出すかは、勤め先と金融機関の決まりで確かめます");
+    }
+
+    // 税金
+    if (kind === "ippan") {
+      li("zei", "一般財形の利子には、もともと毎回20.315%（所得税15%・住民税5%・復興特別所得税0.315%）がかかっています。解約しても、さかのぼって税金がかかる仕組みはありません");
+    } else {
+      if (azuke === "yokin" || azuke === "fumei") {
+        li("zei", "預貯金の形で、決まった使い道以外で払い出して解約すると、さかのぼって払い出しの前5年間の利子に税金がかかります（財形年金は20.315%）");
+      }
+      if (azuke === "hoken" || azuke === "fumei") {
+        if (kind === "nenkin" || kind === "fumei") li("zei", "保険の形の財形年金を解約すると、増えた分（差益）が一時所得になります。(差益−50万円)×1/2 が、ほかの所得と合わせて税金の計算に入ります");
+        if (kind === "jutaku" || kind === "fumei") li("zei", "保険の形の財形住宅を、家の建設・購入・リフォーム以外で解約すると、全期間の増えた分（差益）に税金がかかります");
+      }
+      li("zei", "2年以内に次の勤め先で再開できないときも「課税扱い」になります。どの期間の利子にどうかかるかは、預け先で変わるので、金融機関で確かめます");
+      li("zei", "財形住宅は家の建設・購入・リフォームに使う払い出し、財形年金は満60歳以降に年金として受け取る払い出しなら、非課税のままです（決まった条件があります）");
+    }
+
+    // メモ
+    var nname = { ari: "次の勤め先は決まっていて、\n財形の制度があります。", nashi: "次の勤め先は決まっていますが、\n財形の制度はありません。", wakaranai: "次の勤め先は決まっていますが、\n財形があるかはまだわかりません。", mada: "次の勤め先はまだ決まっていません。", tsutomenai: "しばらく勤めない予定です。" }[next];
+    var memo = "■今の勤め先の人事へ\n" + tai + "に辞めます。\n" + kname + "を積み立てています。\n" + nname + "\n退職の手続き（金融機関への通知書）を\nお願いします。\n\n";
+    memo += "■金融機関へ\n" + kname + "の残高と、\n";
+    if (next === "ari") memo += "次の勤め先で続ける手続き\n（出す申告書）を教えてください。";
+    else if (kind === "ippan") memo += "退職後に置いておけるかと、\n払い出しの手続きを教えてください。";
+    else if (next === "tsutomenai" || next === "nashi") memo +="退職後に置いておけるか、\n2年をすぎたときと解約したときの\n税金の扱いを教えてください。";
+    else memo += "次の勤め先が決まるまでの扱いと、\n2年の期限を教えてください。";
+    $("memo").textContent = memo;
+
+    $("ng").textContent = "・財形は給料から積み立てる仕組みなので、辞めると積み立ては止まる\n・財形年金と財形住宅の非課税は、合わせて550万円まで（保険の形の財形年金は、払い込み385万円まで）\n・2年の期限、税金の扱いの最後の判断は金融機関。ここに出るのは目安";
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("kind").value = "nenkin"; $("azuke").value = "yokin"; $("tai").value = "2027-03-31"; $("next").value = "ari"; $("kikan").value = "betsu"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
