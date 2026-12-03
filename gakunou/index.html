@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>学校に通う人の国民年金、学生納付特例の申請｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #nendo li, .mihon #kigen li, .mihon #mochi li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>学校に通う人の国民年金、学生納付特例の申請</h1>
+  <p class="lead">会社を辞めて学校に通う人が、国民年金の「学生納付特例」（在学中の保険料をあとに回せる仕組み）を、どの期間・どの年度の分として、いつまでに申請するかを並べます。入学までの学生でない月の扱い、持ち物、窓口で伝えるメモも出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 辞める日と、入学する日</h2>
+    <label class="f" for="tai">会社を辞める日（辞めた日）</label>
+    <input type="date" id="tai">
+    <label class="f" for="nyu">入学する日（学生になる日）</label>
+    <input type="date" id="nyu">
+  </div>
+
+  <div class="card">
+    <h2>2. 学校と、辞めたあとの年金</h2>
+    <label class="f" for="sch">通う学校</label>
+    <select id="sch">
+      <option value="daigaku">大学・大学院・短大・高校・高専・専門学校（専修学校）</option>
+      <option value="kaku1">各種学校で、修業年限が1年以上の課程</option>
+      <option value="kaku0">各種学校で、修業年限が1年未満の課程</option>
+      <option value="kunren">ハローワークで申し込む職業訓練</option>
+      <option value="minkan">学校ではない講座・スクール（民間の教室など）</option>
+    </select>
+    <label class="f" for="nen">辞めたあとの年金<span class="hint">夜間・定時制・通信制の学生も対象に入ります</span></label>
+    <select id="nen">
+      <option value="ichi">自分で国民年金に入る（保険料を自分で払う）</option>
+      <option value="san">配偶者の扶養に入る（第3号）</option>
+      <option value="kosei">在学中も会社に勤め、厚生年金に入る</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>申請する年度と、見られる所得の年</h3>
+    <ul class="mo" id="nendo"></ul>
+    <h3>申請の期限の目安</h3>
+    <ul class="mo" id="kigen"></ul>
+    <h3>持っていくもの</h3>
+    <ul class="mo" id="mochi"></ul>
+    <h3>窓口で伝えるメモ</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">メモをコピー</button>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※日本年金機構「国民年金保険料の学生納付特例制度」「国民年金保険料の免除等の申請が可能な期間」「国民年金保険料の免除制度・納付猶予制度」（失業等による特例免除）をもとにした目安です（2026年11月時点の掲載）。承認されるかを決めるのは日本年金機構で、在学期間や所得をもとに審査されます。期限の日が土日・祝日のときは、窓口や郵送では直前の平日までに受け付けてもらう必要があります。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function parse(s) { var a = s.split("-"); return new Date(+a[0], +a[1] - 1, +a[2]); }
+  // 月を「年*12+月(0始まり)」の数で扱う
+  function mi(d) { return d.getFullYear() * 12 + d.getMonth(); }
+  function ym(m) { return Math.floor(m / 12) + "年" + (m % 12 + 1) + "月"; }
+  function nendoOf(m) { var y = Math.floor(m / 12), mo = m % 12; return mo >= 3 ? y : y - 1; } // 4月〜翌3月
+  function kigenOf(m) { var k = m + 1 + 24; return ym(k) + "末"; } // 納付期限（翌月末）の2年後
+
+  function make() {
+    var tai = $("tai").value, nyu = $("nyu").value, sch = $("sch").value, nen = $("nen").value;
+    ["sum", "nendo", "kigen", "mochi"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("memo").textContent = ""; $("ng").textContent = "";
+    if (!tai || !nyu) { box("入力が足りません", "辞める日と、入学する日を入れてください", "", true); $("result").hidden = false; return true; }
+    var t = parse(tai), n = parse(nyu);
+    var t1 = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1); // 辞めた日の翌日
+    var startM = mi(t1);            // 自分で国民年金に入る最初の月
+    var nyuM = mi(n);               // 入学した月
+    var stuM = Math.max(startM, nyuM); // 学生納付特例を考える最初の月
+    var today = new Date(); var todayM = mi(today);
+    var taiY = t.getFullYear();
+
+    var taisho = (sch === "daigaku" || sch === "kaku1");
+    if (!taisho) {
+      var why = {
+        kaku0: "各種学校は、修業年限が1年以上の課程に在学している人だけが対象です。1年未満の課程は対象に入りません。",
+        kunren: "対象は学校（大学・専門学校・各種学校など）に在学する人です。職業訓練の施設が対象に入るかは、日本年金機構の「学生納付特例対象校一覧」で確かめます。載っていなければ、免除・納付猶予のほうを見ます。",
+        minkan: "対象は学校（大学・専門学校・各種学校など）に在学する人です。学校ではない講座・教室は対象に入りません。"
+      }[sch];
+      box("学生納付特例", "対象に入らない見込み", why, true);
+    }
+    if (nen === "san") {
+      box("配偶者の扶養（第3号）の月", "保険料を自分で払う月ではない", "第3号の月は、国民年金の保険料の負担がありません。この申請は要りません。扶養から外れて自分で国民年金に入る月から、学生納付特例を考えます（扶養に入れるかは配偶者の勤め先で確かめます）。", false);
+    } else if (nen === "kosei") {
+      box("会社の厚生年金に入る月", "保険料を自分で払う月ではない", "厚生年金に入っている月は、国民年金の保険料を自分で払う月ではないので、この申請は要りません。会社を辞めて自分で国民年金に入る月から考えます。", false);
+    }
+    var self = (nen === "ichi");
+
+    // 入学までの学生でない月
+    var gapFrom = startM, gapTo = nyuM - 1;
+    if (self) {
+      if (gapTo >= gapFrom) {
+        box("入学までの月（学生でない）", ym(gapFrom) + (gapTo > gapFrom ? "〜" + ym(gapTo) : "") + "（" + (gapTo - gapFrom + 1) + "か月）",
+          "まだ学生ではないので、学生納付特例の対象に入りません。保険料を払うか、退職の特例を使った「免除・納付猶予」を申請します。こちらは7月〜翌6月を1年度として申請し、世帯主・配偶者の所得も見られます。", true);
+      } else {
+        box("入学までの月（学生でない）", "ありません", nyuM < startM ? "辞める前から在学しているので、自分で国民年金に入る " + ym(startM) + " から学生納付特例を考えます。" : "辞めた日の翌日がある月（" + ym(startM) + "）に入学するので、その月から考えます。", false);
+      }
+    }
+
+    function past(m) { return kigenM(m) < todayM ? "（今日の時点ですぎています）" : ""; }
+    if (!self) li("nendo", "自分で国民年金に入る月になってから考えます。");
+    else if (!taisho) li("nendo", "学生納付特例の年度はありません。免除・納付猶予は、7月〜翌6月の年度ごとに申請書を出します。");
+    if (self && taisho) {
+      var n1 = nendoOf(stuM), n2 = n1 + 1;
+      var endM1 = (n1 + 1) * 12 + 2; // n1年度の終わり＝翌年3月
+      box("学生納付特例の1枚目", ym(stuM) + "〜" + ym(endM1) + "（" + n1 + "年度の分）",
+        (nyuM < startM ? "辞める前から在学しているので、自分で国民年金に入る月からが対象です。" : "入学した月ごろからが対象です（何月からになるかは、在学証明書・学生証の在学期間をもとに審査されます）。") + "申請書1枚で出せるのは4月〜翌3月の1年度分です。", false);
+      box("学生納付特例の2枚目", ym(n2 * 12 + 3) + "〜" + ym((n2 + 1) * 12 + 2) + "（" + n2 + "年度の分）",
+        "年度が変わったら、在学中は毎年申請します。退職の特例を使う人も、申請は毎年です。", false);
+
+      [n1, n2].forEach(function (y) {
+        var sy = y - 1;
+        var s = y + "年度（" + y + "年4月〜" + (y + 1) + "年3月）：" + sy + "年中の所得で審査。";
+        if (sy < taiY) s += "会社の給料が1年分ある年なので、基準（128万円＋扶養親族等の数×38万円＋社会保険料控除等）を超えやすい年です。超えるときは、離職票などの写しを付けて退職の特例を申し出ます（この年度に使えるかは窓口で確かめる）。";
+        else if (sy === taiY) s += "辞めるまでの給料がある年です。辞めた月が遅いほど、基準（128万円＋扶養親族等の数×38万円＋社会保険料控除等）を超えやすくなります。超えるときは、離職票などの写しを付けて退職の特例を申し出ます（この年度に使えるかは窓口で確かめる）。";
+        else s += "辞めたあとの年の所得です。アルバイトなどの所得が基準（128万円＋扶養親族等の数×38万円＋社会保険料控除等）の内かを見ます。";
+        li("nendo", s);
+      });
+      li("nendo", "家族（親・配偶者・世帯主）の所得は見られません。本人の所得だけです。");
+      li("nendo", "1〜3月に申請すると、前の年の4月〜3月の年度として審査されます。入学が4月なら、4月に入ってから出すと迷いません。");
+
+      // 期限
+      li("kigen", ym(stuM) + "分：" + kigenOf(stuM) + "ごろまで（納付期限から2年）" + past(stuM));
+      li("kigen", ym(endM1) + "分：" + kigenOf(endM1) + "ごろまで" + past(endM1));
+      li("kigen", "2年1か月前までの分はさかのぼれますが、申請が遅れると、申請の前に起きた事故や病気の障害で、障害基礎年金を受けられないことがあります。入学して学生証か在学証明書がそろったら、早めに出します。");
+      if (kigenM(stuM) < todayM) li("kigen", "今日の時点で、" + ym(stuM) + "分の期限はすぎています。窓口で、さかのぼれる月を確かめます。");
+    }
+    if (self && gapTo >= gapFrom) {
+      li("kigen", "入学までの " + ym(gapFrom) + "分（免除・納付猶予）：" + kigenOf(gapFrom) + "ごろまで" + past(gapFrom));
+    }
+    if (!self || !taisho) {
+      if (self && gapTo < gapFrom && !taisho) li("kigen", ym(startM) + "分から、免除・納付猶予の期限は " + kigenOf(startM) + "ごろまで（退職の特例を使うときは離職票などの写しを付ける）");
+      else if (!self) li("kigen", "自分で国民年金に入る月になってから考えます。");
+      else li("kigen", "学生納付特例のかわりに、免除・納付猶予（退職の特例）の期限を窓口で確かめます。");
+    }
+
+    // 持ち物
+    if (self && taisho) {
+      li("mochi", "在学期間がわかる在学証明書（原本）か、学生証の写し（裏に有効期限・学年・入学年月日があれば裏も）");
+      li("mochi", "基礎年金番号がわかるもの（基礎年金番号通知書・年金手帳など）か、マイナンバーカード");
+      li("mochi", "退職の特例を使うとき：離職票か、雇用保険受給資格者証・受給資格通知の写しなど");
+      li("mochi", "出す先：住んでいる市区町村の国民年金の窓口・年金事務所（郵送も可）、学校が代わりに受け付けている場合は学校。電子申請もある");
+    } else if (self) {
+      li("mochi", "基礎年金番号がわかるもの（基礎年金番号通知書・年金手帳など）か、マイナンバーカード");
+      li("mochi", "退職の特例を使うとき：離職票か、雇用保険受給資格者証・受給資格通知の写しなど");
+    } else {
+      li("mochi", "この申請はまだ要りません。自分で国民年金に入る月になったら、もう一度このページで並べます。");
+    }
+    if (sch === "kunren") li("mochi", "職業訓練の施設の名前（対象校一覧で探すため）");
+
+    var sname = { daigaku: "大学・短大・高校・専門学校など", kaku1: "各種学校（1年以上の課程）", kaku0: "各種学校（1年未満の課程）", kunren: "職業訓練", minkan: "学校ではない講座" }[sch];
+    var memo = "会社を辞めて、学校に通います\n";
+    memo += "辞めた日：" + tai + "\n";
+    memo += "入学する日：" + nyu + "\n";
+    memo += "学校：" + sname + "\n";
+    memo += "辞めたあとの年金：" + { ichi: "自分で国民年金", san: "配偶者の扶養", kosei: "厚生年金に入って勤める" }[nen] + "\n";
+    if (self && taisho) memo += "聞きたいこと：\n学生納付特例はどの月からか\n退職の特例はどの年度まで使えるか";
+    else if (self) memo += "聞きたいこと：\n学生納付特例の対象になるか\n免除・納付猶予の申請";
+    else memo += "聞きたいこと：\n自分で国民年金に入る月";
+    $("memo").textContent = memo;
+
+    $("ng").textContent = "・学生納付特例の月は、年金を受け取る資格の期間には入るが、老齢基礎年金の額には入らない。10年以内なら追納（あとから払う）で額に入れられる（承認された年度の翌年度から数えて3年度目以降は、加算がつく）\n・承認の途中で学校をやめたら、届け出が要る\n・申請書を出しても、納付書が届くことがある\n・承認されるかを決めるのは日本年金機構。ここに出るのは目安";
+    $("result").hidden = false;
+    return true;
+  }
+  function kigenM(m) { return m + 1 + 24; }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("tai").value = "2027-03-20"; $("nyu").value = "2027-04-05"; $("sch").value = "daigaku"; $("nen").value = "ichi"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
