@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>学校に通うと失業保険は？昼間学生の目安｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #chk li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>学校に通うと失業保険は？昼間学生の目安</h1>
+  <p class="lead">会社を辞めて学校に通う（または通い始めた）とき、失業保険（雇用保険の基本手当）で「昼間学生」に当たりそうかを、学校の種類と通い方から並べます。受給期間の終わりの目安、やること、ハローワークで確かめることも出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 辞める日と、通う学校</h2>
+    <label class="f" for="day">会社を辞める日（辞めた日）</label>
+    <input type="date" id="day">
+    <label class="f" for="sch">通う学校</label>
+    <select id="sch">
+      <option value="hiru">大学・短大・専門学校・高校などの、昼の課程</option>
+      <option value="yakan">大学の夜間学部・高校の夜間などの定時制</option>
+      <option value="tsushin">通信制（出席の日数が卒業・修了の条件でない）</option>
+      <option value="minkan">学校ではない講座・スクール（民間の教室など）</option>
+      <option value="kunren">ハローワークで申し込む職業訓練</option>
+    </select>
+    <label class="f" for="nyu">通い始める日（入学した日）</label>
+    <input type="date" id="nyu">
+  </div>
+
+  <div class="card">
+    <h2>2. 通い方と、失業保険の手続き</h2>
+    <label class="f" for="kyu">休学の予定<span class="hint">昼の課程・通信制のときに使います</span></label>
+    <select id="kyu">
+      <option value="no">休学しない（ふつうに通う）</option>
+      <option value="yes">入学後に休学する・休学している</option>
+    </select>
+    <label class="f" for="work">学校のある時期に、ほかの人と同じように働ける・仕事を探せる<span class="hint">平日の昼に勤める仕事にも就ける、という意味</span></label>
+    <select id="work">
+      <option value="yes">働ける・仕事を探す</option>
+      <option value="no">学業が中心で、働くのは難しい</option>
+    </select>
+    <label class="f" for="te">失業保険の手続き</label>
+    <select id="te">
+      <option value="mae">まだ申し込んでいない</option>
+      <option value="chu">もう申し込んだ・受け取っている</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>やること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>ハローワークで確かめること</h3>
+    <ul class="mo" id="chk"></ul>
+    <h3>ハローワークで伝えるメモ</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">メモをコピー</button>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※厚生労働省「雇用保険に関する業務取扱要領」（適用関係の昼間学生の定義と例外、基本手当の受給資格の決定と失業の認定の部分）、東京ハローワーク「求職者給付に関するQ＆A」、兵庫労働局「雇用保険（求職者給付）の受給手続きについて」をもとにした目安です。受けられるかを決めるのはハローワークで、学校の課程や通い方、本人の状況をもとに判断されます。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+  function jp(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  function parse(s) { var a = s.split("-"); return new Date(+a[0], +a[1] - 1, +a[2]); }
+
+  function make() {
+    var day = $("day").value, sch = $("sch").value, nyu = $("nyu").value, kyu = (sch === "hiru" || sch === "tsushin") ? $("kyu").value : "no", work = $("work").value, te = $("te").value;
+    $("sum").innerHTML = ""; $("todo").innerHTML = ""; $("chk").innerHTML = "";
+    if (!day || !nyu) { box("入力が足りません", "辞める日と、通い始める日を入れてください", "", true); $("result").hidden = false; return true; }
+    var d = parse(day), n = parse(nyu);
+
+    // 見込み：ng（昼間学生に当たり、通う間は受けられない見込み）／rei（例外に入る場合がある・窓口で）／gai（学生の線には入らない）／betsu（職業訓練）
+    var mi, title, why;
+    if (sch === "hiru") {
+      if (kyu === "yes") {
+        mi = "rei"; title = "休学中は、昼間学生の例外に入る（窓口で確かめる）";
+        why = "昼の課程の学生は昼間学生に当たりますが、休学中の人は例外として挙げられています。休学していることを証明する書類を求められることがあります。ほかの人と同じように働ける・仕事を探していることも要ります。";
+      } else {
+        mi = "ng"; title = "昼間学生に当たり、通う間は受けられない見込み";
+        why = "大学・短大・専門学校・高校などの昼の課程に通う人は昼間学生に当たり、働く能力がないものと推定されます。昼間学生は、求職者給付の対象にならない例として挙げられています。";
+      }
+    } else if (sch === "yakan") {
+      mi = work === "yes" ? "gai" : "rei";
+      title = work === "yes" ? "昼間学生には当たらない" : "昼間学生には当たらないが、働けるかを確かめる";
+      why = "大学の夜間学部や、高校の夜間などの定時制の課程に通う人は、昼間学生から外れています。" + (work === "yes" ? "ほかの人と同じように働ける・仕事を探していれば、学生であることだけで受けられないことにはならない見込みです。" : "ただ、失業保険は働く意思と能力があって仕事を探す人のためのものです。働くのが難しいと受けられないので、窓口で確かめます。");
+    } else if (sch === "tsushin") {
+      if (work === "yes") {
+        mi = "rei"; title = "例外に入る場合がある（窓口で確かめる）";
+        why = "出席の日数が修了の条件でない学校に通い、ほかの人と同じように働けると認められる人は、昼間学生の例外として挙げられています。その事実を証明する書類を求められることがあります。";
+      } else {
+        mi = "ng"; title = "受けられない見込み（窓口で確かめる）";
+        why = "通信制でも、学業が中心で働くのが難しい場合は、働く能力がある状態とは言いにくく、受けられない見込みです。例外に入るのは、ほかの人と同じように働けると認められる人です。";
+      }
+    } else if (sch === "minkan") {
+      mi = work === "yes" ? "gai" : "rei";
+      title = work === "yes" ? "学生の線には入らない" : "学生の線には入らないが、働けるかを確かめる";
+      why = "昼間学生の線は、大学・短大・高校など法律で決まった学校、専修学校（専門学校）、各種学校の学生・生徒が対象です。それ以外の講座やスクールは、この線には入りません。" + (work === "yes" ? "ほかの人と同じように働ける・仕事を探していることが要ります。" : "ただ、働くのが難しい通い方だと受けられないので、窓口で確かめます。");
+    } else {
+      mi = "betsu"; title = "学校に入る話とは別の仕組み（ハローワークで相談）";
+      why = "ハローワークで申し込む職業訓練は、自分で学校に入学する話とは扱いが別です。受講の申し込みや、受講中の失業保険の扱いは、ハローワークで相談します。";
+    }
+    box("昼間学生の見込み", title, why, mi === "ng");
+
+    // 受給期間の目安（辞めた日の翌日から1年）
+    var end = new Date(d.getFullYear() + 1, d.getMonth(), d.getDate());
+    box("受給期間の終わりの目安", jp(end) + "まで",
+      "失業保険を受け取れる期間は、原則として辞めた日の翌日から1年です（延長の申請をしていない場合）。" + (mi === "ng" || mi === "rei" ? "学校をやめる・休学するなどで働ける状態に戻ったとき、この期間の中なら、もう一度受給資格の決定を受けて受け取れる扱いがあります。学校に通うことは、受給期間をのばせる理由には入っていません。" : "この日を過ぎると、日数が残っていても受け取れなくなります。"),
+      false);
+
+    // 辞める日から通い始めるまで
+    var gap = Math.round((n - d) / 86400000);
+    var gv, gs;
+    if (gap <= 0) { gv = "辞める前から通っている"; gs = te === "mae" ? "申し込むときに、学校に通っていることを伝えます。" : "学校に通っていることを、伝えているかを確かめます。"; }
+    else {
+      gv = "辞める日の" + gap + "日後";
+      gs = (te === "mae" ? "失業保険は申し込んでから待期の7日があり、自分の都合で辞めた場合は、そのあと給付制限もあります。" + (gap <= 40 ? "通い始めるまでが短いので、入学前に受け取れる分は、ほとんどない見込みです。" : (mi === "ng" ? "通い始める前の日の分は、受け取れる場合があります（日数と時期は窓口で）。" : "")) : "受け取っている途中で通い始める場合は、通い始めた日を次の認定日に伝えます。");
+    }
+    box("辞める日から通い始めるまで", gv, gs, false);
+
+    // やること
+    if (te === "mae") {
+      li("todo", "離職票が届いたら、受給期間の終わり（" + jp(end) + "）を手帳にメモする");
+      if (sch === "minkan") li("todo", "通う講座・スクールの内容と時間割がわかるものを用意する");
+      else if (sch !== "kunren") li("todo", "学校の課程（昼・夜間・定時制・通信制）がわかるもの（募集要項・合格通知など）を用意する");
+    } else {
+      li("todo", sch === "kunren" ? "職業訓練を受けたいことを、次の認定日に窓口で伝える" : "通い始める日を、次の認定日に窓口で伝える（隠さない）");
+      if (sch === "minkan") li("todo", "通う講座・スクールの内容と時間割がわかるものを用意する");
+      else if (sch !== "kunren") li("todo", "学校の課程がわかるもの（募集要項・在学証明書など）を用意する");
+    }
+    if (kyu === "yes") li("todo", "休学を証明する書類（休学許可書など）を学校からもらう");
+    if (sch === "tsushin" && work === "yes") li("todo", "出席の日数が修了の条件でないことがわかるもの（学則・募集要項など）を用意する");
+    if (mi === "ng") li("todo", "学校をやめる・休学するなどで働ける状態に戻ったら、受給期間の中にハローワークへ行く");
+    if (sch === "kunren" && te === "mae") li("todo", "職業訓練を受けたいことを、ハローワークの窓口で伝える");
+
+    // 確かめること
+    if (sch !== "kunren") li("chk", sch === "minkan" ? "通う講座・スクールが、学校の扱いにならないか" : "通う学校の課程が、昼間学生に当たるか");
+    if (mi === "rei") li("chk", kyu === "yes" ? "休学中に受け取れるか、出す書類は何か" : (sch === "tsushin" ? "通信制で例外に入るか、出す書類は何か" : "今の通い方で、働く能力がある扱いになるか"));
+    if (te === "chu") li("chk", "通い始めた日のあとの分が、どう扱われるか");
+    li("chk", "受給期間の終わりと、残っている日数");
+    if (sch === "kunren") li("chk", "受けられる職業訓練と、申し込みの時期");
+
+    var sname = { hiru: "昼の課程", yakan: "夜間・定時制", tsushin: "通信制", minkan: "学校ではない講座", kunren: "職業訓練" }[sch];
+    var memo = "会社を辞めて、学校に通います\n";
+    memo += "辞めた日：" + day + "\n";
+    memo += "通う学校：" + sname + "\n";
+    memo += "通い始める日：" + nyu + "\n";
+    if (sch === "hiru" || sch === "tsushin") memo += "休学：" + (kyu === "yes" ? "する・している" : "しない") + "\n";
+    memo += "働けるか：" + (work === "yes" ? "働ける・仕事を探す" : "難しい") + "\n";
+    memo += sch === "kunren" ? "相談したいこと：職業訓練の受講" : "持ってきたもの：" + (sch === "minkan" ? "講座の内容がわかるもの" : "課程がわかる書類");
+    $("memo").textContent = memo;
+
+    $("ng").textContent = "・受けられるかを決めるのはハローワーク。ここに出るのは目安\n・学校に通っていることを伝えずに受け取ると、不正受給になることがある\n・学校に通うことは、受給期間をのばせる理由に入っていない\n・課程の名前が同じでも、通い方で扱いが変わることがある";
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("day").value = "2027-03-31"; $("sch").value = "hiru"; $("nyu").value = "2027-04-05"; $("kyu").value = "no"; $("work").value = "no"; $("te").value = "mae"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
