@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>限度額適用認定証の取り直し｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5; --mus: #c99a2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622; --mus: #e3c578;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], select, textarea { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ol.tl { margin: 0; padding-left: 1.3em; } .tl li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .hint, .mihon .note { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>限度額適用認定証の取り直し</h1>
+  <p class="lead">会社を辞めて健康保険が変わる人が、入院や手術の前に、前の会社でもらった限度額適用認定証をどうするか、新しい保険で申請が要るか、どこに出すか、いつから使えるかの目安を確かめます。自己負担の上限額の計算はしません。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 辞めたあとの健康保険</h2>
+    <label class="f" for="next">辞めたあとに入る（入った）健康保険</label>
+    <select id="next">
+      <option value="kyokai">任意継続（前の会社が協会けんぽ）</option>
+      <option value="kumiai">任意継続（前の会社が健康保険組合）</option>
+      <option value="kokuho">国民健康保険（国保）</option>
+      <option value="fuyo">家族の健康保険の扶養</option>
+      <option value="tenshoku">転職先の会社の健康保険</option>
+    </select>
+    <label class="f" for="old">前の会社の健康保険で、限度額適用認定証をもらっていた？</label>
+    <select id="old">
+      <option value="yes">もらっていた（手元にある）</option>
+      <option value="no">もらっていない・わからない</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 受診のときに出すもの</h2>
+    <label class="f" for="card">病院の受付で出すもの<span class="hint">マイナ保険証＝健康保険証として使う登録をしたマイナンバーカード</span></label>
+    <select id="card">
+      <option value="myna">マイナ保険証</option>
+      <option value="kakunin">資格確認書（マイナ保険証を使わない）</option>
+      <option value="unk">まだ決めていない・わからない</option>
+    </select>
+    <label class="f" for="age">受診する人の年齢</label>
+    <select id="age">
+      <option value="u">69歳まで</option>
+      <option value="w2">70〜74歳（窓口の負担が2割）</option>
+      <option value="w3">70〜74歳（窓口の負担が3割）</option>
+    </select>
+    <label class="f" for="tax">住民税<span class="hint">国保は世帯主と国保の家族全員、会社の保険・任意継続は加入している本人（被保険者）</span></label>
+    <select id="tax">
+      <option value="kazei">かかっている（非課税ではない）</option>
+      <option value="hikazei">非課税</option>
+      <option value="unk">わからない</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. 入院・手術の予定</h2>
+    <label class="f" for="day">入院・手術の予定日<span class="hint">わからなければ空のままで大丈夫です</span></label>
+    <input type="date" id="day">
+  </div>
+  <button id="make" type="button">確かめる</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>できあがり</h2>
+    <div id="sum"></div>
+    <h3>これからやること</h3>
+    <ol class="tl" id="todo"></ol>
+    <h3>電話で聞くこと（そのまま使えます）</h3>
+    <div class="memo" id="memo"></div>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※協会けんぽ「限度額適用認定証」（マイナ保険証なら申請不要・低所得の人の減額認定証・有効期間・前の月の分は出ない・70〜74歳の表）、協会けんぽ「任意継続」、日本年金機構「資格確認書等の返納手続き」（退職したら限度額適用認定証も会社へ返す）、福岡市・鹿児島市の国民健康保険の限度額適用認定証の案内（有効期限は7月31日まで・保険料の未納の扱い）をもとにした目安です（2026年12月に確かめたもの）。国保の扱いは市区町村で、会社の保険は加入先で確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var q = location.search;
+  if (/mihon/.test(q)) document.body.classList.add('mihon');
+
+  function pd(s) { if (!s) return null; var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function fmt(d) { return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日'; }
+  function ym(d) { return d.getFullYear() + '年' + (d.getMonth() + 1) + '月'; }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function box(k, v, s, no) {
+    return '<div class="big' + (no ? ' no' : '') + '"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div>' + (s ? '<div class="s">' + esc(s) + '</div>' : '') + '</div>';
+  }
+
+  var SAKI = {
+    kyokai: '協会けんぽ（任意継続を申し込んだ都道府県の支部）',
+    kumiai: '前の会社の健康保険組合（任意継続の窓口）',
+    kokuho: '住んでいる市区町村の国民健康保険の窓口',
+    fuyo: '家族の勤め先の健康保険（家族の会社の担当者に出し方を聞く）',
+    tenshoku: '転職先の会社の健康保険（会社の担当者に出し方を聞く）'
+  };
+  var NAME = {
+    kyokai: '協会けんぽ', kumiai: '健康保険組合', kokuho: '市区町村の国保の窓口',
+    fuyo: '家族の勤め先の健康保険', tenshoku: '転職先の健康保険'
+  };
+
+  function make() {
+    var next = $('next').value, old = $('old').value, card = $('card').value;
+    var age = $('age').value, tax = $('tax').value, day = pd($('day').value);
+    var sum = '', todo = [], memo = [], ng = [];
+    var hik = (tax === 'hikazei'), unkTax = (tax === 'unk');
+    var genName = hik ? '限度額適用・標準負担額減額認定証' : '限度額適用認定証';
+
+    // 1. 前の認定証
+    if (old === 'yes') {
+      sum += box('前の会社でもらった認定証', '使えない・会社へ返す',
+        '退職した日の翌日から、前の会社の健康保険の資格確認書や限度額適用認定証は使えません。' +
+        (next === 'kyokai' ? '同じ協会けんぽの任意継続でも、新しく申請し直します。' : '新しい保険で、あらためて申請します。'), true);
+    } else {
+      sum += box('前の会社でもらった認定証', '手元になし', '前の会社の保険で受け取っていた書類（資格確認書など）があれば、会社へ返します。');
+    }
+
+    // 2. 申請が要るか
+    var need, why, st, warnBox = false;
+    if (card === 'myna') {
+      if (hik) {
+        if (next === 'kokuho') {
+          need = '市区町村で確かめる'; st = 'ask';
+          why = 'マイナ保険証なら、限度額の申請は要らないとする市区町村があります（福岡市など）。非課税の世帯で入院が長いときの食事代の減額などは、マイナ保険証でも申請が要ります。';
+        } else {
+          need = '申請が要る（減額認定証）'; st = 'yes';
+          why = '協会けんぽでは、住民税が非課税の人は、マイナ保険証を使う場合でも「限度額適用・標準負担額減額認定証」の申請が要ります。' + (next === 'kyokai' ? '' : '協会けんぽ以外の保険は、加入先で確かめます。');
+          warnBox = true;
+        }
+      } else {
+        need = '申請は要らない（受付でマイナ保険証）'; st = 'myna';
+        why = 'オンライン資格確認のある病院では、マイナ保険証を出せば、限度額の情報が病院に伝わります。オンライン資格確認がない病院や、新しい保険にマイナンバーが登録されていないときは、認定証の申請が要ります。';
+        if (unkTax) why += '住民税が非課税なら、減額認定証の申請が要ることがあります。';
+      }
+    } else {
+      if (age === 'u') {
+        need = '申請が要る（' + genName + '）'; st = 'yes';
+        why = '69歳までの人は、マイナ保険証を使わないなら、入院の前に認定証を受け取って病院に出すと、窓口の支払いが上限までになります。';
+        if (unkTax) why += '住民税が非課税なら「限度額適用・標準負担額減額認定証」になります。';
+        warnBox = true;
+      } else if (age === 'w2') {
+        if (hik) { need = '申請が要る（減額認定証）'; st = 'yes'; why = '70〜74歳で非課税の人は、資格確認書で受診するなら減額認定証が要ります。'; warnBox = true; }
+        else if (unkTax) { need = '非課税なら要る'; st = 'ask'; why = '70〜74歳で負担が2割の人は、住民税がかかっていれば認定証は要りません（資格確認書などで受診）。非課税なら減額認定証が要ります。'; }
+        else { need = '申請は要らない'; st = 'no'; why = '70〜74歳で負担が2割、住民税がかかっている人は、資格確認書などを出せば、窓口の支払いが上限までになります。'; }
+      } else {
+        need = '所得の段で分かれる'; st = 'ask';
+        why = '70〜74歳で負担が3割の人は、所得がいちばん多い段（協会けんぽは標準報酬月額83万円以上、国保は課税所得690万円以上）なら要らず、それより下の段なら認定証が要ります。どの段かは加入先で確かめます。';
+      }
+      if (card === 'unk') why += 'マイナ保険証を使うなら、多くの場合は申請が要りません。';
+    }
+    sum += box('新しい保険で申請は要る？', need, why, warnBox);
+
+    // 3. 出し先
+    var sakiS = '';
+    if (next === 'kyokai') sakiS = '任意継続も、在職中と同じような給付が受けられます。申請書は「限度額適用認定申請書」（非課税の人は「限度額適用・標準負担額減額認定申請書」）。';
+    if (next === 'kokuho') sakiS = '国保の資格確認書と本人確認書類を持っていくのが一般的です。所得の申告をしていない人は、所得のわかるものも求められることがあります。オンラインで申請できる市区町村もあります。';
+    if (next === 'kumiai') sakiS = '健康保険組合ごとに、申請書と出し方が決まっています。';
+    if (next === 'fuyo') sakiS = '申請するのは、扶養してくれる家族（その保険の本人）の側になるのがふつうです。';
+    if (next === 'tenshoku') sakiS = '入社したばかりだと、新しい保険の手続きが終わるまで少しかかります。';
+    sum += box('申請するところ', SAKI[next], sakiS);
+
+    // 4. いつから使えるか
+    var itsu, itsuS;
+    if (next === 'kokuho') {
+      itsu = '申請した月の1日から、直近の7月31日まで（多くの市区町村）';
+      itsuS = '8月からも使うなら、もう一度申請します。70歳・75歳になる人は、その前で切れます。';
+    } else {
+      itsu = '受け付けられた月の1日から、最長1年';
+      itsuS = '協会けんぽの場合です（資格を取った月は、資格を取った日から）。受け付けより前の月の分は出ません。';
+      if (next !== 'kyokai') itsuS += '協会けんぽ以外は、加入先で確かめます。';
+      if (next === 'kyokai' || next === 'fuyo' || next === 'tenshoku') itsuS += '協会けんぽで2026年8月から出る認定証は、制度の見直しのため、最長で2027年7月31日までです。';
+    }
+    if (day) {
+      itsuS += ' 予定日が' + fmt(day) + 'なら、' + ym(day) + 'の分の認定証は、' + ym(day) + 'の末日までに受け付けられた申請からしか出ません。入院の受付で出せるよう、届くまでの日数を見て早めに出します。';
+    }
+    if (st !== 'no') sum += box((st === 'myna') ? '認定証が要るときの、使える期間の目安' : '認定証を使える期間の目安', itsu, itsuS);
+
+    // やること
+    if (old === 'yes') todo.push('前の会社の限度額適用認定証を、資格確認書などと一緒に会社へ返す（返し方は会社の担当者の指示どおりに）。');
+    if (next === 'kyokai' || next === 'kumiai') todo.push('任意継続の手続きを済ませる（資格がなくなった日＝退職日の翌日から20日以内）。' + ((st === 'yes' || st === 'ask') ? '認定証は、任意継続の資格が決まってから申請する。' : ''));
+    if (next === 'kokuho') todo.push('国保の加入の手続きを済ませる（退職日の翌日から14日以内）。' + ((st === 'yes' || st === 'ask') ? '加入のときに、認定証もまとめて申請できるか聞く。' : ''));
+    if (next === 'fuyo') todo.push('家族の会社を通して扶養に入る手続きを済ませる。' + ((st === 'yes' || st === 'ask') ? 'そのあと、認定証の申請の仕方を家族の会社に聞く。' : ''));
+    if (next === 'tenshoku') todo.push('転職先の健康保険に入れたかを、会社の担当者に確かめる。');
+    var when = day ? fmt(day) + 'の入院より前に、届くまでの日数を見て早めに。' : '入院の日が決まったら、早めに。';
+    if (st === 'myna') {
+      todo.push('入院する病院が、マイナ保険証の受付（オンライン資格確認）に対応しているかを、病院に聞く。');
+      todo.push('受付で、新しい保険の情報がマイナ保険証で読めるかを確かめる。読めないときは、その場で病院に相談し、' + NAME[next] + 'に認定証を申請する。');
+    } else if (st === 'yes') {
+      todo.push(NAME[next] + 'に「' + genName + '」を申請する。' + when);
+      todo.push(card === 'myna' ? '届いた認定証を受付で出すのか、マイナ保険証だけで済むのかを、入院する病院で確かめる。' : '届いた認定証を、入院の受付で資格確認書と一緒に出す。');
+    } else if (st === 'no') {
+      todo.push('入院の受付で、資格確認書と高齢受給者証を出す（認定証は要らない）。');
+    } else {
+      todo.push('申請が要るかを、' + NAME[next] + 'に電話で聞く。要るなら、その場で申請書の取り寄せ方も聞く。' + when);
+    }
+    if (st !== 'no') todo.push('間に合わずに窓口で3割（または2割）を払ったときは、あとから「高額療養費」を申請すると、上限を超えた分が戻る。');
+
+    // 文例
+    memo.push('（' + NAME[next] + 'への電話）');
+    memo.push('');
+    memo.push((day ? ym(day) : '〇月') + 'に入院（手術）の');
+    memo.push('予定があります。');
+    if (next === 'kyokai' || next === 'kumiai') memo.push('退職して任意継続に入りました。');
+    else if (next === 'kokuho') memo.push('退職して国保に入りました。');
+    else if (next === 'fuyo') memo.push('家族の扶養に入りました。');
+    else memo.push('転職して、こちらの保険に入りました。');
+    memo.push(card === 'myna' ? 'マイナ保険証で受診する予定です。' : '資格確認書で受診する予定です。');
+    memo.push((hik ? '減額認定証' : '限度額適用認定証') + 'の申請は');
+    memo.push('要りますか。');
+    memo.push('要るなら、申請書の入手先と、');
+    memo.push('届くまでの日数を教えてください。');
+
+    // 気をつけること
+    ng.push('退職した日の翌日から、前の会社の保険の書類は使えません。そのまま使うと、あとでお金を返すように言われることがあります。');
+    if (next === 'kokuho') ng.push('国保の保険料に未納があると、認定証が出なかったり、限度額が使えなかったりすることがあります。');
+    if (age !== 'u') ng.push('70〜74歳の人の区分や、75歳になる人（後期高齢者医療）の扱いは、加入先で確かめてください。');
+    ng.push('窓口の支払いの上限は、同じ月（1日から末日まで）ごとに考えます。月の途中で保険が変わるときの合わせ方は、加入先で確かめてください。');
+
+    render(sum, todo, memo, ng);
+  }
+
+  function render(sum, todo, memo, ng) {
+    $('sum').innerHTML = sum;
+    $('todo').innerHTML = todo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    $('memo').textContent = memo.join('\n');
+    $('ng').textContent = ng.join('\n\n');
+    $('result').hidden = false;
+  }
+
+  $('make').addEventListener('click', make);
+
+  if (/demo/.test(q)) {
+    $('next').value = 'kyokai'; $('old').value = 'yes'; $('card').value = 'kakunin';
+    $('age').value = 'u'; $('tax').value = 'kazei'; $('day').value = '2027-01-20';
+    make();
+  }
+})();
+</script>
+</body>
+</html>
