@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>育休中に辞めたら 育児休業給付金はどこまで？｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date], input[type=number] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #kikan li, .mihon #todo li, .mihon #bun, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>育休中に辞めたら 育児休業給付金はどこまで？</h1>
+  <p class="lead">育児休業給付金を受けている途中で会社を辞めるときに、どの期間まで給付金の対象になるか、受け取った分を返すことになるか、会社に頼むことを並べます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 育休と辞める日</h2>
+    <label class="f" for="kaishi">育休を始めた日<span class="hint">育児休業の1日目（産後休業の日ではなく、育休の初日）</span></label>
+    <input type="date" id="kaishi">
+    <label class="f" for="taishoku">会社を辞める日（辞めた日）<span class="hint">雇用の最後の日。雇用保険を抜けるのは、その翌日</span></label>
+    <input type="date" id="taishoku">
+    <label class="f" for="owari">育休の終わりの予定日（わかれば）<span class="hint">会社に出した育休の最後の日。空でもかまいません</span></label>
+    <input type="date" id="owari">
+  </div>
+
+  <div class="card">
+    <h2>2. 辞めると決めた時期と申請</h2>
+    <label class="f" for="kime">辞めることは、いつ決まりましたか</label>
+    <select id="kime">
+      <option value="naka">育休を始めたあと、育休中に決めた</option>
+      <option value="mae">育休を始める前から、辞めることが決まっていた</option>
+      <option value="mayou">はっきりしない（相談しながら決まった など）</option>
+    </select>
+    <label class="f" for="shinsei">給付金の申請は、誰がしていますか</label>
+    <select id="shinsei">
+      <option value="kaisha">会社がしている（ふつうはこちら）</option>
+      <option value="jibun">自分でハローワークに出している</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>期間の並び（1か月ごと）</h3>
+    <ul class="mo" id="kikan"></ul>
+    <h3>次にやること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>会社に伝える一言</h3>
+    <div class="ng" id="bun" style="background:var(--accent-soft);color:var(--text)"></div>
+    <h3 style="margin-top:18px">気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※厚生労働省「Q&amp;A～育児休業等給付～」（令和8年8月版）Q11・Q12・Q50・Q51・Q55と、愛知労働局・ハローワークのリーフレット「育児休業給付を受給中に離職した皆さまへ」をもとにした目安です。給付金の額は、休業を始める前の賃金で決まるので、このページでは出しません。対象になるか、いくら出るかは、ハローワークが決めます。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function D(s) { return new Date(s + "T00:00:00"); }
+  function fmt(d) { var w = "日月火水木金土".charAt(d.getDay()); return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）"; }
+  function md(d) { return (d.getMonth() + 1) + "/" + d.getDate(); }
+  function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+  function days(a, b) { return Math.round((b - a) / 86400000) + 1; } // a〜b（両端を含む）
+  function outou(s, k) { // 育休を始めた日から k か月後の応当日（ない月は月末）
+    var y = s.getFullYear(), m = s.getMonth() + k, d = s.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(d, last));
+  }
+  var KAWARI = D("2025-04-01");
+
+  function make() {
+    var k = $("kaishi").value, t = $("taishoku").value, o = $("owari").value, kime = $("kime").value, shinsei = $("shinsei").value;
+    ["sum", "kikan", "todo"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("ng").textContent = ""; $("bun").textContent = "";
+    function stop(v) { box("入力が足りません", v, "", true); $("result").hidden = false; return true; }
+    if (!k) return stop("育休を始めた日を入れてください");
+    if (!t) return stop("会社を辞める日を入れてください");
+    var kaishi = D(k), taishoku = D(t), owari = o ? D(o) : null;
+    if (taishoku < kaishi) return stop("辞める日が、育休を始めた日より前になっています。育休の前に辞めるときは、このページの対象ではありません");
+    if (owari && owari < kaishi) return stop("育休の終わりの予定日が、始めた日より前になっています");
+    var atoOwari = owari && taishoku > owari;   // 育休が終わってから辞める
+    var kyu = taishoku < KAWARI;                 // 2025年3月31日までに辞めた
+    var last = atoOwari ? owari : taishoku;      // 給付金の対象を数える最後の日（新しい扱い）
+    var d181 = addDays(kaishi, 180);              // 育休の181日目
+
+    // 期間の並び
+    var n = 0, lastFull = null, lastPart = null, list = [];
+    while (true) {
+      var s = outou(kaishi, n), e = addDays(outou(kaishi, n + 1), -1);
+      if (s > last) break;
+      var cut = e > last;
+      var ee = cut ? last : e;
+      list.push({ no: n + 1, s: s, e: e, ee: ee, cut: cut });
+      n++;
+      if (n > 40) break;
+    }
+    var lastP = list[list.length - 1];
+    var lastNo = lastP.no;
+
+    // 見通し
+    var mae = kime === "mae", mayou = kime === "mayou";
+    if (mae) {
+      box("見通し", "給付金の対象にならない見込み", "育休を始めるときにもう辞めることが決まっていた人は、育児休業給付の対象になりません（職場に戻ることを前提にした給付金のため）。すでに受け取っているときの扱いも含めて、ハローワークに相談します。", true);
+      box("受け取った分", "返すことになる場合があります", "返さなくてよいのは「受給資格を確かめた時点で、辞めることが決まっていなかった」場合です。", true);
+    } else if (atoOwari) {
+      box("見通し", "育休の終わりの日まで、ふつうどおり", "辞める日（" + fmt(taishoku) + "）は育休の終わり（" + fmt(owari) + "）より後なので、育休中の給付金は、育休の最後の期間まで、いつもの申請で受けます。育休のあと復職せずに辞める場合の扱いは、会社とハローワークに確かめます。", false);
+      box("受け取った分", mayou ? "返さなくてよいことが多い（辞めると決めた時期による）" : "返さなくてよい", "受給資格を確かめた時点で辞めることが決まっていなければ、受け取った給付金を返す必要はありません。", mayou);
+    } else if (kyu) {
+      if (lastNo === 1) box("見通し", "対象になる期間がない見込み（前の扱い）", "2025年3月31日までに辞めた人は、辞めた日を含む期間の1つ前の期間までが対象です。第1期間のうちに辞めているので、対象になる期間がありません。", true);
+      else box("見通し", "第" + (lastNo - 1) + "期間まで（前の扱い）", "2025年3月31日までに辞めた人は、辞めた日を含む期間の1つ前の期間までが対象です。第" + lastNo + "期間（" + md(lastP.s) + "〜）は対象になりません。", false);
+      box("受け取った分", mayou ? "返さなくてよいことが多い（辞めると決めた時期による）" : "返さなくてよい", "受給資格を確かめた時点で辞めることが決まっていなければ、受け取った給付金を返す必要はありません。", mayou);
+    } else {
+      box("見通し", "辞める日（" + md(taishoku) + "）まで対象", "2025年4月1日以後に辞める人は、辞めた日を含む期間も、辞めた日までが給付金の対象です。最後の第" + lastNo + "期間は、" + md(lastP.s) + "〜" + md(lastP.ee) + "の" + days(lastP.s, lastP.ee) + "日分になります。", false);
+      box("受け取った分", mayou ? "返さなくてよいことが多い（辞めると決めた時期による）" : "返さなくてよい", "受給資格を確かめた時点で辞めることが決まっていなければ、これまでに受け取った給付金を返す必要はありません。" + (mayou ? "育休を始める前から決まっていたかどうかで変わるので、迷うときはハローワークに伝えて確かめます。" : ""), mayou);
+    }
+
+    // 期間の並び
+    list.forEach(function (p, i) {
+      var r;
+      if (p.ee < d181) r = "67%";
+      else if (p.s >= d181) r = "50%";
+      else r = md(d181) + "から50%（それまで67%）";
+      var t2 = "第" + p.no + "期間：" + md(p.s) + "〜" + md(p.cut ? p.ee : p.e) + "（" + days(p.s, p.cut ? p.ee : p.e) + "日）";
+      if (mae) t2 += "　対象にならない見込み";
+      else if (p.cut && kyu && !atoOwari) t2 += "　辞めた日を含む期間なので対象外（前の扱い）";
+      else if (p.cut && !atoOwari) t2 += "　辞める日までの分・" + r;
+      else if (p.cut && atoOwari) t2 += "　育休の最後の日まで・" + r;
+      else t2 += "　" + r;
+      li("kikan", t2);
+    });
+    if (!mae) li("kikan", "育休の181日目は " + fmt(d181) + "。その日から率が67%から50%に下がります");
+
+    // 次に
+    if (mae) {
+      li("todo", "ハローワークに、育休を始める前から辞めることが決まっていたことを伝え、これまでの給付金の扱いを聞く");
+      li("todo", "会社にも、辞める日と、給付金の申請をどうするかを確かめる");
+    } else {
+      var saigo = kyu && !atoOwari ? lastNo - 1 : lastNo;
+      if (saigo > 0) li("todo", "会社に辞める日を伝えるとき、最後の期間（第" + saigo + "期間）までの給付金の申請も頼む");
+      if (saigo > 0 && shinsei === "kaisha") li("todo", "最後の期間の申請も、これまでと同じように会社がハローワークに出す。申請書の確認などを頼まれたら、早めに返す");
+      else if (saigo > 0) li("todo", "自分で申請しているときは、最後の期間の申請もこれまでと同じようにハローワークに出す。会社に用意してもらうものがあれば、辞める前に頼んでおく");
+      if (!kyu) li("todo", "支給決定の通知が届いたら、最後の期間の日数を確かめる（辞めた日の前日までの分のあと、1日分が追加で決まる通知が届く地域もあります）");
+    }
+    li("todo", "離職票を頼むかを決める。失業保険の手続きに使う");
+    li("todo", "子どもの世話ですぐには働けないなら、失業保険の受給期間の延長をハローワークに申し出る");
+    li("todo", "健康保険と年金を、家族の扶養・国保・国民年金のどれにするか決め、手続きをする");
+
+    // 一言
+    if (mae) $("bun").textContent = "育児休業給付金のことで\nご相談があります。\n辞めることは育休の前から\n決まっていました。\n申請をどうするか、\n確かめさせてください。";
+    else $("bun").textContent = fmt(taishoku) + "で\n退職させていただきます。\n育児休業給付金は、\n退職日までの分の申請を\nお願いできますか。\nあわせて離職票の発行も\nお願いします。";
+
+    // 注意
+    var ng = [];
+    ng.push("・ここに出る期間の区切りは目安。育休の始めの日が29〜31日のときは、月によって区切りの日が変わることがある");
+    ng.push("・給付金の額は、休業を始める前の賃金で決まる。最後の期間は、辞めた日までの日数分");
+    ng.push("・辞める日に会社で働く日があるときや、最後の期間に働いた日が多いときの扱いは、ハローワークに確かめる");
+    ng.push("・出生後休業支援給付金も、育休の前から辞めることが決まっていたときは対象にならない");
+    ng.push("・育休の終わりより前に辞めると、その後の期間の給付金は出ない");
+    if (days(kaishi, last) > 365) ng.push("・育児休業給付金は、子が1歳になる日の前までが基本（保育所に入れないときなどは1歳6か月・2歳まで）。延長しているかを確かめる");
+    $("ng").textContent = ng.join("\n");
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("kaishi").value = "2026-06-10"; $("taishoku").value = "2027-01-20"; $("owari").value = "2027-04-30"; $("kime").value = "naka"; $("shinsei").value = "kaisha"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
