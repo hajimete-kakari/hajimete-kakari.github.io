@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>配偶者の転勤・結婚で辞めるときの失業保険の目安｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date], input[type=text] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #chk li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>配偶者の転勤・結婚で辞めるときの失業保険の目安</h1>
+  <p class="lead">配偶者の転勤や再就職、自分の結婚で引っ越して、今の職場に通えなくなって辞めるとき、失業保険で「正当な理由のある自己都合（特定理由離職者）」と見てもらえそうかを並べます。給付制限（振込が始まるまでの待ち）の目安と、辞めるまでにやること、ハローワークで伝えるメモも出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 辞める理由</h2>
+    <label class="f" for="riyu">引っ越す理由</label>
+    <select id="riyu">
+      <option value="tenkin">配偶者が、会社から転勤・出向を命じられた</option>
+      <option value="saishu">配偶者が、遠くの会社に再就職した</option>
+      <option value="kekkon">自分が結婚して、住所が変わる</option>
+      <option value="betsu">別に暮らしていた配偶者・家族のところへ移る</option>
+    </select>
+    <label class="f" for="dokyo">辞める前の住まい<span class="hint">配偶者の転勤・再就職のときに使います。籍を入れていない事実上の夫婦も「配偶者」に入ります</span></label>
+    <select id="dokyo">
+      <option value="yes">配偶者と一緒に住んでいた</option>
+      <option value="no">配偶者とは別に住んでいた（単身赴任など）</option>
+    </select>
+    <label class="f" for="tsukin">新しい住まいから今の職場まで<span class="hint">電車・バス・車など、ふつうの方法で通ったとき。乗りかえの待ち時間も入れます</span></label>
+    <select id="tsukin">
+      <option value="ge4">往復でおおむね4時間以上かかる</option>
+      <option value="bin">4時間はかからないが、始業・終業に合う便がない</option>
+      <option value="lt4">往復4時間未満で、ふつうに通える</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 日付と、雇用保険に入っていた期間</h2>
+    <label class="f" for="yame">辞める日（退職日）</label>
+    <input type="date" id="yame">
+    <label class="f" for="hik">引っ越す日（新しい住所に移る日）<span class="hint">決まっていなければ空けておけます</span></label>
+    <input type="date" id="hik">
+    <label class="f" for="kai">退職日を決めた事情<span class="hint">結婚のときに使います</span></label>
+    <select id="kai">
+      <option value="jibun">自分で決めた・相談して決めた</option>
+      <option value="kaisha">会社の都合で、年末・年度末まで勤めることになった</option>
+    </select>
+    <label class="f mh" for="kanyu">辞める前に雇用保険に入っていた月<span class="hint">1か月に数えるのは、給料の支払いのもとになった日が11日以上か、80時間以上ある月</span></label>
+    <select id="kanyu" class="mh">
+      <option value="12">辞める前の2年間に12か月以上ある</option>
+      <option value="6">12か月はないが、辞める前の1年間に6か月以上ある</option>
+      <option value="0">1年間に6か月もない・わからない</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>辞めるまでにやること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>ハローワークに持っていくものの例</h3>
+    <ul class="mo" id="chk"></ul>
+    <h3>ハローワークで伝えるメモ</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">メモをコピー</button>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※厚生労働省「雇用保険に関する業務取扱要領」（令和8年4月版、50305-2 特定理由離職者の範囲）、ハローワークインターネットサービス「特定受給資格者及び特定理由離職者の範囲の概要」「基本手当について」、厚生労働省「離職された方へ（離職票－２の離職理由欄等の記載方法）」、雇用保険法第33条をもとにした目安です。当たるかどうかを決めるのはハローワークで、離職票の内容や会社への確認、持っていった資料などをもとに判断されます。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function md(s) { var p = s.split("-"); return Number(p[1]) + "月" + Number(p[2]) + "日"; }
+
+  function make() {
+    var riyu = $("riyu").value, dokyo = $("dokyo").value, tsukin = $("tsukin").value,
+        yame = $("yame").value, hik = $("hik").value, kai = $("kai").value, kanyu = $("kanyu").value;
+    $("sum").innerHTML = ""; $("todo").innerHTML = ""; $("chk").innerHTML = "";
+    if (!yame) { box("入力が足りません", "辞める日を入れてください", "", true); $("result").hidden = false; return true; }
+    var gap = null;
+    if (hik) gap = Math.round((new Date(hik + "T00:00:00") - new Date(yame + "T00:00:00")) / 86400000);
+    var t = new Date(); t.setHours(0, 0, 0, 0);
+    var before = new Date(yame + "T00:00:00") >= t;
+    var haigu = (riyu === "tenkin" || riyu === "saishu");
+    var rHow = { tenkin: "配偶者の転勤・出向にともなう引っ越し", saishu: "配偶者の再就職にともなう引っ越し", kekkon: "結婚にともなう引っ越し", betsu: "別に暮らしていた家族のもとへ移る引っ越し" }[riyu];
+    var rName = { tenkin: "配偶者の転勤・出向", saishu: "配偶者の再就職", kekkon: "結婚", betsu: "別に暮らしていた家族のもとへ移るため" }[riyu];
+
+    // 見込み：ok（当たりそう）／mado（窓口での判断になりやすい）／no（当たりにくい）
+    var kubun, why;
+    if (tsukin === "lt4") {
+      kubun = "no";
+      why = "この区分に当たるのは、引っ越しで今の職場へ通うのが無理か、難しくなったときです。往復4時間未満でふつうに通えるなら、通勤が難しいとは見てもらいにくく、ふつうの自己都合の扱いになる見込みです。";
+    } else if (riyu === "kekkon") {
+      if (gap !== null && gap > 31 && kai !== "kaisha") {
+        kubun = "no";
+        why = "結婚で引っ越して通えなくなった場合は当たりますが、辞めた日から引っ越しまでがおおむね1か月以内であることが条件です。いまの日付だと" + gap + "日あいていて、1か月をこえています。引っ越しの日を早められるか、辞める日を考え直せるかを見ておきます。";
+      } else {
+        kubun = "ok";
+        why = "結婚で住所が変わって通勤が無理・難しくなり辞める場合は、正当な理由のある自己都合に当たります。辞めた日から引っ越しまでは、おおむね1か月以内が条件です" + (kai === "kaisha" ? "（会社の都合で年末・年度末まで勤めた場合は、この1か月の条件から外れます）。" : "。") + (gap === null ? "引っ越しの日が決まったら、1か月以内に入るか確かめます。" : "");
+      }
+    } else if (haigu && dokyo === "yes") {
+      kubun = "ok";
+      why = "配偶者が" + (riyu === "tenkin" ? "会社から転勤・出向を命じられ" : "通えない場所の会社に再就職し") + "、一緒に暮らし続けるために引っ越した結果、今の職場へ通うのが無理・難しくなって辞める場合は、正当な理由のある自己都合に当たります（別居を避けるための退職）。";
+    } else {
+      kubun = "mado";
+      why = "もともと別に暮らしていた配偶者や家族のところへ移る場合は、「別に暮らし続けるのが、家庭の面でもお金の面でも難しくなった」と認められるかで決まります。事情しだいなので、このページでは言い切れません。別に暮らせなくなった事情を、具体的に説明できるようにしておきます。";
+    }
+    if (kubun !== "no" && tsukin === "bin") why += "4時間未満でも、使う時間帯の便が悪く、通勤にとても差しつかえる場合は「通勤が難しい」に入ります。始業・終業の時刻と、合う便がないことを時刻表で示せるようにしておきます。";
+    var title = { ok: "正当な理由のある自己都合に当たりそう", mado: "窓口での判断になりやすい", no: "当たりにくい（ふつうの自己都合の見込み）" }[kubun];
+    box("見込み", title, why, kubun !== "ok");
+
+    // 給付制限
+    if (kubun === "ok") {
+      box("給付制限の目安", "なし（待期の7日のあと）", "正当な理由のある自己都合で辞めた人には、給付制限がかかりません。ハローワークで手続きをして、7日間の待期が終わった次の日からが支給の対象です。ふつうの自己都合なら、そのあと原則1か月の給付制限があります。", false);
+    } else {
+      box("給付制限の目安", kubun === "mado" ? "なし か 原則1か月" : "原則1か月（待期の7日のあと）",
+        (kubun === "mado" ? "認められれば給付制限はなく、認められなければ原則1か月です。" : "正当な理由のない自己都合で辞めると、7日間の待期のあと、原則1か月は支給されません。") + "5年のうちに何度も自己都合で辞めて受け取っている場合は、3か月になることがあります。教育訓練を受けると外れる仕組みもあります。", kubun === "no");
+    }
+
+    // 受け取る条件
+    var ok6 = (kubun === "ok");
+    var jv, js, jno = false;
+    if (kanyu === "12") { jv = "足りる見込み"; js = "辞める前の2年間に12か月以上あれば、どの区分でも受け取る条件を満たします。"; }
+    else if (kanyu === "6") {
+      if (ok6) { jv = "足りる見込み（6か月で可）"; js = "特定理由離職者に当たれば、辞める前の1年間に6か月以上で受け取れます。当たらないと、2年間に12か月が要ります。"; }
+      else { jv = "当たるかどうかで分かれる"; js = "12か月に足りないので、特定理由離職者に当たれば1年間に6か月で受け取れますが、当たらないと受け取れません。前の会社の分を足せることもあるので、窓口で確かめます。"; jno = true; }
+    } else { jv = "足りないかもしれない"; js = "特定理由離職者でも、辞める前の1年間に6か月以上が要ります。前の会社の分を足せることもあるので、窓口で確かめます。"; jno = true; }
+    box("受け取る条件（雇用保険に入っていた月）", jv, js, jno);
+
+    // 日付
+    if (gap !== null) {
+      var gv, gs, gno = false;
+      if (gap < 0) { gv = "引っ越しが先（" + (-gap) + "日前）"; gs = "先に引っ越して、通えなくなってから辞める形です。引っ越した日と住所がわかるものを用意します。"; }
+      else if (gap <= 31) { gv = "辞めてから" + gap + "日後に引っ越し"; gs = riyu === "kekkon" ? "結婚の場合の目安（おおむね1か月以内）に入っています。" : "辞めた日と引っ越しが近く、つながりを説明しやすい日付です。"; }
+      else { gv = "辞めてから" + gap + "日後に引っ越し"; gs = riyu === "kekkon" ? (kai === "kaisha" ? "会社の都合で年末・年度末まで勤めた場合は、1か月の条件から外れます。そのことがわかるもの（会社とのやりとりなど）を用意します。" : "結婚の場合の目安（おおむね1か月以内）をこえています。") : "あいだが長いと、引っ越しのために辞めたことが伝わりにくくなります。間があいた事情（配偶者の着任日など）を説明できるようにして、窓口で確かめます。"; gno = true; }
+      box("辞める日と引っ越しの日", gv, gs, gno);
+    }
+
+    // やること
+    if (before) {
+      li("todo", "会社へ、辞める理由を「" + rHow + "で、通勤できなくなるため」と具体的に伝える（「一身上の都合」だけにしない）");
+      li("todo", "離職票の具体的な事情の欄に、引っ越しで通勤が難しくなったことを書いてもらえるか頼む");
+      if (kubun === "no" && riyu === "kekkon" && kai !== "kaisha") li("todo", "引っ越しの日を、辞める日から1か月以内に寄せられないか考える");
+    } else {
+      li("todo", "届いた離職票の離職理由の欄を確かめる。「一身上の都合」だけのときは、本人が書く欄に引っ越しで通勤が難しくなったことを書く");
+    }
+    li("todo", "新しい住まいから今の職場までの経路と時間を調べ、画面を保存か印刷しておく");
+    if (tsukin === "bin") li("todo", "始業・終業の時刻と、その時間帯の時刻表を用意する");
+    li("todo", "手続きは、新しい住所を受け持つハローワークでする");
+
+    // 持っていくもの
+    li("chk", "離職票（1と2）");
+    li("chk", "引っ越しの前と後の住所と、移った日がわかるもの（住民票の写しなど）");
+    if (riyu === "tenkin") li("chk", "配偶者の転勤・出向がわかるもの（辞令の写しなど）");
+    if (riyu === "saishu") li("chk", "配偶者の再就職がわかるもの（採用通知・雇用契約書の写しなど）");
+    if (riyu === "kekkon") li("chk", "結婚した日がわかるもの");
+    if (riyu === "betsu" || (haigu && dokyo === "no")) li("chk", "別に暮らせなくなった事情がわかるもの（家計・家族の事情など、説明の材料）");
+    li("chk", "新しい住まいから職場までの経路と時間がわかるもの");
+    if (kai === "kaisha" && riyu === "kekkon") li("chk", "会社の都合で年末・年度末まで勤めたことがわかるもの");
+
+    var memo = "辞めた理由：" + rName + "\n";
+    memo += "辞めた日：" + md(yame) + "\n";
+    memo += "引っ越し：" + (hik ? md(hik) : "（　月　日）") + "\n";
+    memo += "前の住所：（　　）市\n新しい住所：（　　）市\n";
+    memo += "職場まで：片道（　）時間\n";
+    memo += "伝えること：\n引っ越しで通勤が\n難しくなったため\n辞めました";
+    $("memo").textContent = memo;
+
+    $("ng").textContent = "・当たるかを決めるのはハローワーク。ここに出るのは目安\n・持っていくものは例。何が要るかは窓口で確かめる\n・在宅勤務や近くの職場への異動を選べた場合の扱いは窓口で\n・自分の転職のためなど、上の理由に当たらない引っ越しは入らない\n・給付の日数は、ふつうの自己都合と同じ表になる";
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("riyu").value = "tenkin"; $("dokyo").value = "yes"; $("tsukin").value = "ge4"; $("yame").value = "2027-03-31"; $("hik").value = "2027-04-05"; $("kai").value = "jibun"; $("kanyu").value = "12"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
