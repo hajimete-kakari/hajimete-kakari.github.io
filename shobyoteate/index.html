@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>失業中に病気・けがで働けないとき（雇用保険の傷病手当）｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5; --mus: #c99a2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622; --mus: #e3c578;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ol.tl { margin: 0; padding-left: 1.3em; } ol.tl li { margin-bottom: 6px; } ol.tl .d { font-weight: 700; }
+  ol.todo { margin: 0; padding-left: 1.3em; } ol.todo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #tl .t, .mihon #tl .d, .mihon #todo, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>失業中に病気・けがで働けない：雇用保険の傷病手当の判定</h1>
+  <p class="lead">失業保険（基本手当）の手続きのあとに、病気やけがで働けなくなった人向けです。働けない期間と、手続きの状況を入れると、基本手当のままか・傷病手当か・受給期間の延長も考えるか、傷病手当になりそうな日数と額の目安、申請の期限の目安、次にやること、ハローワークに伝える一言を出します。法律とハローワークの案内をもとにした目安で、決めるのはハローワークです。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 働けない期間</h2>
+    <label class="f" for="start">病気・けがで働けなくなった日</label>
+    <input type="date" id="start">
+    <label class="f" for="end">働けなかった最後の日<span class="hint">まだ続いているときは、医師に言われた見込みの日</span></label>
+    <input type="date" id="end">
+    <label class="f" for="other">ほかの給付<span class="hint">同じ日について、ほかの制度から休業中のお金を受けられるか</span></label>
+    <select id="other">
+      <option value="none">受けていない・受けられない</option>
+      <option value="kenpo">健康保険の傷病手当金を受けている・受けられそう</option>
+      <option value="rousai">労災の休業補償（休業給付）を受けている・受けられそう</option>
+      <option value="unknown">わからない</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 失業保険の手続きの状況</h2>
+    <label class="f" for="rishoku">会社を辞めた日（離職日）</label>
+    <input type="date" id="rishoku">
+    <label class="f" for="moushikomi">ハローワークで求職の申込みをした日<span class="hint">まだしていなければ空けたまま</span></label>
+    <input type="date" id="moushikomi">
+    <label class="f" for="seigen">給付制限<span class="hint">自己都合で辞めた人などは、待期のあと、基本手当が出ない期間がある</span></label>
+    <select id="seigen">
+      <option value="none">ない（会社都合など）・もう終わった</option>
+      <option value="yes">ある（終わる日を下に入れる）</option>
+      <option value="unknown">わからない</option>
+    </select>
+    <label class="f" for="seigenend">給付制限が終わる日<span class="hint">ハローワークでもらった書類や説明で確かめた日</span></label>
+    <input type="date" id="seigenend">
+  </div>
+
+  <div class="card">
+    <h2>3. 日数と額</h2>
+    <label class="f" for="shotei">所定給付日数<span class="hint">受給資格者証などに書かれた日数</span></label>
+    <select id="shotei">
+      <option value="90">90日</option><option value="120">120日</option><option value="150">150日</option>
+      <option value="180">180日</option><option value="210">210日</option><option value="240">240日</option>
+      <option value="270">270日</option><option value="300">300日</option><option value="330">330日</option>
+      <option value="360">360日</option>
+    </select>
+    <label class="f" for="used">すでに基本手当を受けた日数<span class="hint">まだなら0</span></label>
+    <input type="number" id="used" min="0" max="360" inputmode="numeric" value="0">
+    <label class="f" for="nichigaku">基本手当日額（円）<span class="hint">受給資格者証などに書かれた額。わからなければ空けたまま</span></label>
+    <input type="number" id="nichigaku" min="0" inputmode="numeric">
+    <label class="f" for="nintei">働けるようになった後の、最初の認定日<span class="hint">わからなければ空けたまま</span></label>
+    <input type="date" id="nintei">
+  </div>
+  <button id="make" type="button">判定する</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>判定</h2>
+    <div id="sum"></div>
+    <h3>日付の目安</h3>
+    <ol class="tl" id="tl"></ol>
+    <h3>次にやること</h3>
+    <ol class="todo" id="todo"></ol>
+    <h3>ハローワークに伝える一言</h3>
+    <div class="memo" id="memo"></div>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※もとにしたもの：雇用保険法 第15条4項（病気・けがで続けて15日未満、出頭できなかったときは証明書で失業の認定）、第21条（待期7日。病気で働けない日も含めて数える）、第37条（求職の申込みの後に病気・けがで職業に就けない日に傷病手当。日額は基本手当の日額と同じ。日数は所定給付日数から受けた日数を引いた日数まで。給付制限の期間は出ない。待期を準用。健康保険の傷病手当金・労災の休業補償などを受けられる日は出ない。支給したら基本手当を支給したものとみなす）、雇用保険法施行規則 第63条（傷病の認定は、働けない理由がやんだ後の最初の支給日〈口座振込はその直前の認定日〉まで。支給日がないときは受給期間の最後の日から1か月を経過した日まで。傷病手当支給申請書を出す）、ハローワークインターネットサービス「基本手当について」（15日以上で傷病手当・14日以内は基本手当、30日以上働けないときは受給期間を最大4年まで延長できる、代理人・郵送で出せる）。受給期間の終わりは、辞めた日の翌日から1年（330日は1年と30日、360日は1年と60日）として出しています。延長や訓練などで変わっている人は、ハローワークで確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function d(s) { if (!s) return null; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function f(dt) { return (dt.getMonth() + 1) + "月" + dt.getDate() + "日"; }
+  function fy(dt) { return dt.getFullYear() + "年" + f(dt); }
+  function add(dt, n) { return new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n); }
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+  function yen(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "円"; }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  var TL = [];
+  function li(day, t, dt) { TL.push({ day: day, t: t, dt: dt || null, i: TL.length }); }
+  function flushTL() {
+    var prevDt = null, lastY = null;
+    TL.forEach(function (x) { if (x.dt) prevDt = x.dt; else x.dt = prevDt; });
+    TL.sort(function (a, b) { return (a.dt && b.dt && a.dt - b.dt) || a.i - b.i; });
+    TL.forEach(function (x) {
+      var label = x.day;
+      if (x.raw && x.dt) { label = (lastY !== null && x.dt.getFullYear() === lastY) ? f(x.dt) : fy(x.dt); lastY = x.dt.getFullYear(); label += x.suffix || ""; }
+      var el = document.createElement("li"); el.innerHTML = '<span class="d"></span> <span class="t"></span>';
+      el.querySelector(".d").textContent = label; el.querySelector(".t").textContent = x.t; $("tl").appendChild(el);
+    });
+    TL = [];
+  }
+  function lid(dt, t, suffix) { TL.push({ raw: true, dt: dt, t: t, suffix: suffix, i: TL.length }); }
+  function todo(t) { var el = document.createElement("li"); el.textContent = t; $("todo").appendChild(el); }
+
+  function make() {
+    var s = d($("start").value), e = d($("end").value), r = d($("rishoku").value), m = d($("moushikomi").value);
+    var seigen = $("seigen").value, se = d($("seigenend").value), other = $("other").value;
+    var shotei = +$("shotei").value, used = Math.max(0, Math.floor(+$("used").value || 0));
+    var nichi = Math.floor(+$("nichigaku").value || 0), n = d($("nintei").value);
+    if (!s || !e) { alert("働けなくなった日と、最後の日を入れてください"); return; }
+    if (e < s) { alert("最後の日は、働けなくなった日より後にしてください"); return; }
+    if (!r) { alert("会社を辞めた日を入れてください"); return; }
+    if (m && m <= r) { alert("求職の申込みの日は、辞めた日より後にしてください"); return; }
+    if (used > shotei) used = shotei;
+    $("sum").innerHTML = ""; $("tl").innerHTML = ""; $("todo").innerHTML = "";
+
+    var days = diff(s, e) + 1, back = add(e, 1);
+    var nokori = shotei - used;
+    var kikanEnd = add(new Date(r.getFullYear() + 1, r.getMonth(), r.getDate()), shotei === 330 ? 30 : (shotei === 360 ? 60 : 0));
+    var before = !m || s < m;
+    var taikiEnd = m ? add(m, 6) : null;
+    var seigenUnknown = seigen === "unknown" || (seigen === "yes" && !se);
+
+    // 対象になりうる日（待期・給付制限・受給期間の外を除く）
+    var from = s;
+    if (taikiEnd && from <= taikiEnd) from = add(taikiEnd, 1);
+    if (seigen === "yes" && se && from <= se) from = add(se, 1);
+    var to = e < kikanEnd ? e : kikanEnd;
+    var taisho = to >= from ? diff(from, to) + 1 : 0;
+    var shikyu = Math.min(taisho, nokori);
+
+    var kind;
+    if (before) kind = days >= 30 ? "mae_encho" : "mae";
+    else if (s > kikanEnd) kind = "kikangai";
+    else if (days <= 14) kind = "kihon";
+    else if (other === "kenpo" || other === "rousai") kind = "hoka";
+    else kind = days >= 30 ? "long" : "shobyo";
+
+    box("続けて働けない日数", days + "日（" + f(s) + "〜" + f(e) + "）", "働けなくなった日も、最後の日も1日と数えています。途中で働ける日があったときは、そこで区切って数え直します。", false);
+
+    if (kind === "mae" || kind === "mae_encho") {
+      box("判定の目安", kind === "mae_encho" ? "受給期間の延長を相談" : "治ってから、求職の申込み",
+        (m ? "働けなくなったのが求職の申込みより前なので、" : "まだ求職の申込みをしていないので、") + "雇用保険の傷病手当の対象にはならない形です（傷病手当は、求職の申込みの後に病気・けがで働けなくなった人のためのもの）。" +
+        (kind === "mae_encho" ? "続けて30日以上働けないときは、受給期間（失業保険を受け取れる期間）の延長を申し出る道があります。" : "30日に届かないので、働けるようになってから求職の申込みをするのが目安です。受給期間の終わり（" + fy(kikanEnd) + "ごろ）に近づかないよう、早めに動きます。") +
+        (other === "kenpo" ? "健康保険の傷病手当金を受けている人は、そちらとの順番を、ハローワークと健康保険の窓口で確かめます。" : ""), true);
+    } else if (kind === "kikangai") {
+      box("判定の目安", "受給期間が終わったあとの病気", "働けなくなった日が、受給期間の終わり（" + fy(kikanEnd) + "ごろ）より後なので、この期間の傷病手当は出ない形です。延長などで受給期間が変わっている人は、ハローワークで確かめます。", true);
+    } else if (kind === "kihon") {
+      box("判定の目安", "失業保険（基本手当）のまま", "続けて14日以内なので、傷病手当ではなく基本手当の扱いです。この間に認定日があって行けないときは、病気で行けなかった理由を書いた証明書を出して、失業の認定を受ける形があります。証明の書き方と出し方は、ハローワークに電話で確かめます。", false);
+    } else if (kind === "hoka") {
+      box("判定の目安", "傷病手当は出ない形", (other === "kenpo" ? "健康保険の傷病手当金" : "労災の休業補償（休業給付）") + "を同じ日に受けられるときは、雇用保険の傷病手当は出ません（法律で決まっています）。どちらを受けるか、受給期間の延長を合わせて申し出るかを、ハローワークで相談します。", true);
+    } else {
+      box("判定の目安", kind === "long" ? "傷病手当の申請（延長も考える）" : "雇用保険の「傷病手当」の申請",
+        "求職の申込みの後に、続けて15日以上働けないので、その間は基本手当の代わりに傷病手当になる扱いです。1日の額は基本手当の日額と同じです。" +
+        (kind === "long" ? "30日以上続くので、受給期間の延長を申し出る道もあります。どちらが合うかは、この先の見込みと受給期間の残りで変わります。" : ""), kind === "long");
+    }
+
+    var showMoney = !before && kind !== "kikangai" && kind !== "kihon";
+    if (showMoney) {
+      var cut = [];
+      if (taikiEnd && s <= taikiEnd) cut.push("待期（" + f(m) + "〜" + f(taikiEnd) + "）");
+      if (seigen === "yes" && se && s <= se) cut.push("給付制限（" + f(se) + "まで）");
+      if (e > kikanEnd) cut.push("受給期間の外（" + f(add(kikanEnd, 1)) + "から）");
+      var sub = (cut.length ? cut.join("・") + "と重なる日は除いています。" : "") +
+        (taisho > nokori ? "残りの日数（" + nokori + "日）が上限です。" : "") +
+        (seigenUnknown ? "給付制限の日がわからないので、除かずに数えています。重なっていれば日数は減ります。" : "") +
+        (kind === "hoka" ? "ほかの給付を受ける日は出ないので、参考の日数です。" : "");
+      box(kind === "hoka" ? "（参考）対象になりえた日数" : "傷病手当になりそうな日数", shikyu + "日", sub || "待期・給付制限・受給期間の外と重なる日はありません。", kind === "hoka");
+      if (nichi > 0 && kind !== "hoka") {
+        box("額の目安", yen(nichi * shikyu), "基本手当日額 " + yen(nichi) + " × " + shikyu + "日。実際の額は、認定を受けた日の数で決まります。", false);
+      }
+      box("受け取ったあとの残りの日数", (nokori - (kind === "hoka" ? 0 : shikyu)) + "日", "傷病手当を受けた日は、基本手当を受けた日として数えられます。治ったあとに受けられる基本手当は、この残りの日数が目安です。", false);
+    }
+
+    // 日付
+    lid(r, "会社を辞めた日。受給期間は翌日から");
+    if (m) lid(m, "求職の申込み。ここから7日間が待期（" + f(taikiEnd) + "まで）");
+    if (seigen === "yes" && se) lid(se, "給付制限が終わる日");
+    lid(s, "働けなくなった日（1日目）");
+    if (!before) {
+      if (days >= 15) lid(add(s, 14), "15日目。ここまで続くと傷病手当の扱い");
+      if (days >= 30) lid(add(s, 29), "30日目。翌日から受給期間の延長を申し出られる");
+    } else if (days >= 30) {
+      lid(add(s, 29), "30日目。翌日から受給期間の延長を申し出られる");
+    }
+    lid(e, "働けなかった最後の日（" + days + "日目）");
+    lid(back, "働けるようになる日");
+    if (!before && kind !== "kikangai" && kind !== "kihon") {
+      if (back > kikanEnd) lid(new Date(kikanEnd.getFullYear(), kikanEnd.getMonth() + 1, kikanEnd.getDate()), "治る前に受給期間が終わるときは、受給期間の最後の日から1か月が申請の期限の目安", "ごろ");
+      else if (n && n >= back && n <= kikanEnd) lid(n, "働けるようになった後の最初の認定日。ここまでに傷病手当の申請（期限の目安）");
+      else li("最初の認定日", "働けるようになった後の最初の認定日までに、傷病手当の申請（期限の目安）。日付はハローワークで確かめる");
+    }
+    lid(kikanEnd, "受給期間の終わり（延長などがないとき）");
+    flushTL();
+
+    // やること
+    if (kind === "mae" || kind === "mae_encho") {
+      todo("医師に、働けない期間の見込みを聞いてメモする");
+      if (kind === "mae_encho") { todo(f(add(s, 30)) + "以降に、受給期間の延長をハローワークに申し出る（早めが原則。代理人・郵送でも出せる）"); todo("治ったら、延長した受給期間の中で求職の申込みをする"); }
+      else todo("働けるようになったら、早めに求職の申込みをする");
+      if (other === "kenpo") todo("健康保険の傷病手当金の申請を、先に進める");
+    } else if (kind === "kikangai") {
+      todo("受給期間が延長されていないか、受給資格者証などで確かめる");
+      todo("わからなければ、ハローワークに電話で確かめる");
+    } else if (kind === "kihon") {
+      todo("認定日の前に、ハローワークへ電話して病気で行けないことを伝える");
+      todo("病気で行けなかった理由の証明の出し方（医師の証明など）を確かめる");
+      todo("治ったら、ふだんどおり求職活動と認定日に戻る");
+    } else {
+      todo("認定日の前に、ハローワークへ電話して状況を伝える");
+      if (kind === "hoka") todo("ほかの給付とどちらを受けるか、延長を合わせて申し出るかを相談する");
+      else {
+        todo("傷病手当支給申請書を受け取り、医師に働けなかった期間の証明を頼む");
+        todo("働けるようになった後の最初の認定日までに、受給資格者証などを添えて出す（代理人・郵送でも出せる）");
+      }
+      if (kind === "long") todo("長引きそうなら、受給期間の延長とどちらがよいかを先に相談する");
+      if (kind !== "hoka" && nokori - shikyu <= 0) todo("傷病手当で残りの日数を使い切る見込み。治ったあとの基本手当は残らないので、再就職の準備を早めに進める");
+      else todo("治ったら、残りの日数で求職活動と認定日に戻る");
+    }
+
+    var memo;
+    if (kind === "mae" || kind === "mae_encho") memo = (m ? "求職の申込みをした" : "失業保険の手続きは\nまだしていない") + "者です。\n" + f(s) + "から病気で働けず、\n" + f(e) + "まで\nかかる見込みです。\n" + (kind === "mae_encho" ? "受給期間の延長を\n申し出たいです。\n" : "手続きを始める時期を\n教えてください。\n") + "用意するものを\n教えてください。";
+    else if (kind === "kikangai") memo = "失業保険の受給期間が\nいつまでか確かめたいです。\n" + f(s) + "から病気で\n働けない状態です。";
+    else if (kind === "kihon") memo = "失業保険を受けている者です。\n" + f(s) + "から病気で動けず、\n" + f(e) + "まで休む見込みです。\n" + (n ? "認定日に行けるか\nわかりません。\n" : "") + "認定日の扱いと、\n証明の出し方を\n教えてください。";
+    else if (kind === "hoka") memo = "失業保険を受けている者です。\n" + f(s) + "から病気で\n働けない状態です。\n" + (other === "kenpo" ? "健康保険の傷病手当金を\n" : "労災の休業補償を\n") + "受けられそうです。\nどちらを受けるか、\n延長が必要かを\n相談したいです。";
+    else memo = "失業保険を受けている者です。\n" + f(s) + "から病気で\n働けない状態が続いていて、\n" + f(e) + "まで\nかかる見込みです。\n" + (kind === "long" ? "傷病手当と受給期間の延長の\nどちらがよいか相談したいです。\n" : "傷病手当の申請を\nしたいです。\n") + "申請書と証明の書式、\n出す時期を教えてください。";
+    $("memo").textContent = memo;
+
+    var ng = "・認定日をそのままにしない。働けないとわかった時点で、ハローワークへ電話する\n・「続けて」数える。途中で働ける日をはさむと、日数の数え方が変わることがある\n・申請の期限は、働けるようになった後の最初の認定日まで。過ぎると受けられないことがある";
+    if (other === "unknown") ng += "\n・健康保険の傷病手当金や労災の休業補償を受けられる日は、傷病手当は出ない。退職前からの病気なら、傷病手当金を受けられるかを先に確かめる";
+    if (seigenUnknown && !before) ng += "\n・給付制限の期間は傷病手当も出ない。終わる日を確かめる";
+    if (!before && e > kikanEnd) ng += "\n・受給期間の外の日は出ない。長引くなら延長を早めに相談する";
+    if (!before && taisho > nokori) ng += "\n・残りの日数を使い切ると、治ったあとの基本手当は残らない";
+    if (kind === "long" || kind === "mae_encho") ng += "\n・延長したあとに同じ病気で傷病手当を申請すると、出る日数は延長がなかったときの範囲まで";
+    $("ng").textContent = ng;
+    $("result").hidden = false;
+  }
+  $("make").addEventListener("click", function () { make(); if (!DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("start").value = "2026-11-24"; $("end").value = "2026-12-20"; $("other").value = "none";
+    $("rishoku").value = "2026-09-30"; $("moushikomi").value = "2026-10-06";
+    $("seigen").value = "yes"; $("seigenend").value = "2026-11-12";
+    $("shotei").value = "90"; $("used").value = "10"; $("nichigaku").value = "5500"; $("nintei").value = "2026-12-29";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
