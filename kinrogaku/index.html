@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>勤労学生控除、入れる？所得の線と受け方｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date], input[type=number] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  button.copy { width: auto; font-size: .88rem; padding: 6px 14px; margin-top: 8px; }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .memo { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #todo li, .mihon #chk li, .mihon #memo, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead, .mihon .mh { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>勤労学生控除、入れる？所得の線と受け方</h1>
+  <p class="lead">会社を辞めて学校に通う年（または学校に通いながら働いた年）に、勤労学生控除（働く学生が所得から27万円を引ける決まり）に当たりそうかを、学校の種類と所得から並べます。年末調整と確定申告のどちらで受けるか、そのときに出すものも出ます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 年と学校</h2>
+    <label class="f" for="yr">いつの年の分か<span class="hint">1月〜12月の1年で数えます</span></label>
+    <select id="yr">
+      <option value="2026">2026年（令和8年）分</option>
+      <option value="2027">2027年（令和9年）分</option>
+      <option value="2025">2025年（令和7年）分</option>
+    </select>
+    <label class="f" for="dec">その年の12月31日に、学生・生徒か</label>
+    <select id="dec">
+      <option value="yes">学生・生徒（在学している）</option>
+      <option value="no">年内に卒業・退学した、または通っていない</option>
+    </select>
+    <label class="f" for="sch">通う学校</label>
+    <select id="sch">
+      <option value="gakko">大学・短大・高校・高専・大学院など</option>
+      <option value="senshu">専修学校（専門学校など）・各種学校</option>
+      <option value="kunren">職業訓練法人の認定職業訓練</option>
+      <option value="other">ハローワークの職業訓練・民間の講座・わからない</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. その年の収入</h2>
+    <label class="f" for="kyu">給与の収入（万円）<span class="hint">辞めた会社の分とアルバイトの分を足した、引かれる前の額（源泉徴収票の「支払金額」）</span></label>
+    <input type="number" id="kyu" min="0" step="1" inputmode="numeric">
+    <label class="f" for="hoka">給与のほかの所得（万円）<span class="hint">業務委託・ネットの仕事などの、収入から経費を引いた額。失業保険は数えません。なければ0</span></label>
+    <input type="number" id="hoka" min="0" step="1" inputmode="numeric" value="0">
+    <label class="f" for="tai">その年に退職金を受け取ったか</label>
+    <select id="tai">
+      <option value="no">受け取っていない</option>
+      <option value="yes">受け取った</option>
+    </select>
+    <label class="f" for="nen">年末（12月）に勤めている先で、年末調整を受けるか</label>
+    <select id="nen">
+      <option value="yes">受ける（アルバイト先などに勤めている）</option>
+      <option value="no">受けない・わからない・年末は勤めていない</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>やること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>確かめること</h3>
+    <ul class="mo" id="chk"></ul>
+    <h3>勤め先・税務署で伝えるメモ</h3>
+    <div class="memo" id="memo"></div>
+    <button class="copy" id="cp" type="button">メモをコピー</button>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※国税庁 タックスアンサー No.1175「勤労学生控除」、No.1410「給与所得控除」（いずれも令和8年4月1日現在法令等）をもとにした目安です。控除を受けられるかの最終の判断は、勤め先の年末調整や税務署で行われます。所得税の額の計算はしていません。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function man(n) { return (Math.round(n * 10) / 10) + "万円"; }
+
+  // 年ごとの線（国税庁 No.1175・No.1410）
+  var RULE = {
+    "2025": { line: 85, kojo: 65, kmax: 190, kyu: 150, name: "2025年（令和7年）分" },
+    "2026": { line: 89, kojo: 74, kmax: 220, kyu: 163, name: "2026年（令和8年）分" },
+    "2027": { line: 89, kojo: 74, kmax: 220, kyu: 163, name: "2027年（令和9年）分" }
+  };
+
+  function make() {
+    var yr = $("yr").value, dec = $("dec").value, sch = $("sch").value, tai = $("tai").value, nen = $("nen").value;
+    var R = RULE[yr];
+    $("sum").innerHTML = ""; $("todo").innerHTML = ""; $("chk").innerHTML = "";
+    var kv = $("kyu").value, hv = $("hoka").value;
+    if (kv === "" || isNaN(+kv) || +kv < 0 || (hv !== "" && (isNaN(+hv) || +hv < 0))) {
+      box("入力が足りません", "給与の収入を、万円で入れてください（なければ0）", "", true);
+      $("memo").textContent = ""; $("ng").textContent = ""; $("result").hidden = false; return true;
+    }
+    var kyu = +kv, hoka = hv === "" ? 0 : +hv;
+
+    // 給与の所得（線の近くの額だけを出す。最低の給与所得控除が使える範囲）
+    var over = kyu > R.kmax;
+    var kshotoku = over ? null : Math.max(0, kyu - R.kojo);
+    var total = over ? null : kshotoku + hoka;
+
+    // 判定
+    var res, title, why;
+    if (dec === "no") {
+      res = "ng"; title = "当たらない見込み（12月31日に学生でない）";
+      why = "勤労学生かどうかは、その年の12月31日の時点で決まります。年内に卒業・退学した、または通っていない場合は、この控除の対象から外れる見込みです。";
+    } else if (kyu <= 0) {
+      res = "ng"; title = "当たらない見込み（働いて得た所得がない）";
+      why = "勤労学生控除は、給与など働いて得た所得があることが条件の1つです。給与の収入がない年は、対象から外れる見込みです。";
+    } else if (tai === "yes") {
+      res = "kaku"; title = "退職金があるため、ここでは判定しない";
+      why = "退職金を受け取った年は、退職金の分の所得の扱いで結果が変わることがあります。このページでは判定せず、源泉徴収票（退職所得の分）を持って税務署で確かめてください。";
+    } else if (over || total > R.line) {
+      res = "ng"; title = "当たらない見込み（合計所得が" + R.line + "万円を超える）";
+      why = R.name + "は、合計所得金額が" + R.line + "万円以下であることが条件です。" + (over ? "給与の収入が" + R.kmax + "万円を超えると、給与の所得だけでこの線を超えます。" : "給与の所得 " + man(kshotoku) + "＋ほかの所得 " + man(hoka) + "＝" + man(total) + "で、線を超えています。");
+    } else if (hoka > 10) {
+      res = "ng"; title = "当たらない見込み（給与のほかの所得が10万円を超える）";
+      why = "合計所得金額の線の内側でも、働いて得た所得のほかの所得が10万円を超えると対象から外れます。業務委託やネットの仕事が「働いて得た所得」に入るかは、中身で変わるため税務署で確かめてください。";
+    } else if (total === 0) {
+      res = "zero"; title = "控除がなくても所得は0円の見込み";
+      why = "給与の収入が" + R.kojo + "万円以下で、ほかの所得もないため、所得は0円です。この控除を使わなくても、所得税がかかる所得はない見込みです。";
+    } else if (sch === "gakko") {
+      res = "ok"; title = "当たる見込み（27万円を所得から引ける）";
+      why = "12月31日に学生で、合計所得 " + man(total) + "（" + R.line + "万円以下）、働いて得た所得があり、通う学校も対象の種類です。";
+    } else if (sch === "other") {
+      res = "kaku"; title = "所得は線の内側。学校が対象かを確かめる";
+      why = "合計所得 " + man(total) + "で" + R.line + "万円以下です。ただ、対象になるのは法律で決まった学校、一定の専修学校・各種学校、職業訓練法人の一定の課程です。通う先が当たるかを、通う先の窓口で確かめてください。";
+    } else {
+      res = "kaku"; title = "所得は線の内側。課程が条件に合うか確かめる";
+      why = "合計所得 " + man(total) + "で" + R.line + "万円以下です。" + (sch === "senshu" ? "専修学校・各種学校は、設置した者と課程（修業期間・年の授業時間など）に条件があります。" : "職業訓練法人の認定職業訓練は、課程（修業期間・年の訓練時間など）に条件があります。") + "当たるかは学校の窓口で確かめ、証明書を出してもらえるか聞きます。";
+    }
+    box("勤労学生控除の見込み", title, why, res === "ng");
+
+    // 所得の目安
+    if (over) {
+      box("給与の所得の目安", R.kmax + "万円を超える収入", "このページは線の近くの額だけを出します。給与の収入が" + R.kyu + "万円以下（ほかの所得なし）なら、給与の所得が" + R.line + "万円以下になる目安です。", false);
+    } else {
+      box("所得の目安", "合計 " + man(total), "給与の所得＝給与の収入 " + man(kyu) + "−給与所得控除 " + R.kojo + "万円（" + R.name + "の、収入" + R.kmax + "万円以下のときの額）" + (hoka ? "。ほかの所得 " + man(hoka) + "を足しています" : "") + "。給与だけなら、収入" + R.kyu + "万円までが線の内側の目安です。", false);
+    }
+
+    // 受け方
+    var how, hs;
+    if (res === "ng" || res === "zero") { how = "受ける手続きはない見込み"; hs = res === "zero" ? "年末調整や確定申告で書いても、所得が0円なので税額は変わらない見込みです。源泉徴収された所得税が戻るかは別の話です。" : "条件に当たらないので、書かずに出します。"; }
+    else if (tai === "yes") { how = "税務署で確かめてから決める"; hs = "退職金の分をどう数えるかで、受けられるかが変わることがあります。給与と退職金の源泉徴収票を持って、税務署で相談してください。"; }
+    else if (nen === "yes") { how = "年末調整で受ける"; hs = "勤め先に出す「扶養控除等（異動）申告書」の勤労学生の欄に書きます。年末調整で受ける場合は、専修学校などの証明書は要りません。"; }
+    else { how = "翌年の確定申告で受ける"; hs = "確定申告書の勤労学生控除の欄に書きます。" + (sch === "senshu" || sch === "kunren" ? "専修学校・各種学校・職業訓練法人の場合は、学校の長などの証明書を添えるか、出すときに見せます。" : "大学・高校などの場合、学校の証明書は求められていません。"); }
+    box("受け方", how, hs, false);
+
+    // やること
+    if (tai === "yes" && res === "kaku") {
+      li("todo", "給与と退職金の源泉徴収票をそろえて、税務署で勤労学生控除に当たるかを相談する");
+    } else if (res === "ok" || res === "kaku") {
+      if (nen === "yes") {
+        li("todo", "勤め先の扶養控除等（異動）申告書の勤労学生の欄に、学校の名前などを書いて出す");
+        li("todo", "辞めた会社の源泉徴収票を、勤め先に求められたら渡す");
+      } else {
+        li("todo", "辞めた会社とアルバイト先の源泉徴収票をそろえる");
+        li("todo", "翌年の確定申告書の勤労学生控除の欄に書いて出す");
+        if (sch === "senshu" || sch === "kunren") li("todo", "学校の窓口で、勤労学生控除の証明書をもらう");
+      }
+      li("todo", "12月の給与までの収入が、" + (over ? "" : "線（給与だけなら" + R.kyu + "万円）を") + "超えないかを年末に見直す");
+    } else if (res === "ng") {
+      li("todo", "勤労学生の欄には書かずに、年末調整・確定申告をする");
+      if (dec === "yes" && kyu > 0 && tai === "no") li("todo", "翌年に学生のままなら、翌年の収入で線の内側に収まるかをもう一度見る");
+    } else {
+      li("todo", "源泉徴収票をそろえて、所得税が引かれていないかを見る");
+    }
+
+    // 確かめること
+    if (sch !== "gakko") li("chk", "通う学校・課程が、勤労学生控除の対象になるか（学校の窓口）");
+    if (hoka > 0) li("chk", "給与のほかの所得が、働いて得た所得に入るか（税務署）");
+    if (tai === "yes") li("chk", "退職金の分の所得をどう数えるか（税務署）");
+    li("chk", "12月までに受け取る給与の額（12月払いの分まで入れる）");
+    if (nen === "no") li("chk", "年末に勤める先で、年末調整があるか");
+
+    var sname = { gakko: "大学・高校など", senshu: "専修学校・各種学校", kunren: "職業訓練法人", other: "わからない" }[sch];
+    var memo = "勤労学生控除について\n";
+    memo += "年：" + R.name + "\n";
+    memo += "12月31日：" + (dec === "yes" ? "在学" : "在学していない") + "\n";
+    memo += "学校：" + sname + "\n";
+    memo += "給与の収入：" + man(kyu) + "\n";
+    memo += "ほかの所得：" + man(hoka) + "\n";
+    memo += "退職金：" + (tai === "yes" ? "あり" : "なし") + "\n";
+    memo += "受け方：" + (nen === "yes" ? "年末調整" : "確定申告");
+    $("memo").textContent = memo;
+
+    $("ng").textContent = "・ここに出るのは目安。最終の判断は年末調整・税務署\n・所得は12月31日までの1年で数える（12月の給与も入る）\n・失業保険は所得に数えないが、退職金は扱いが別\n・親の扶養に入っている人は、親の側の控除にも関わる";
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  $("cp").addEventListener("click", function () {
+    var s = $("memo").textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(s).then(function () { $("cp").textContent = "コピーしました"; });
+  });
+  if (DEMO) { $("yr").value = "2027"; $("dec").value = "yes"; $("sch").value = "gakko"; $("kyu").value = "120"; $("hoka").value = "0"; $("tai").value = "no"; $("nen").value = "yes"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
