@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>企業年金（DB） 辞めたら一時金か移すかの判定｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #days li, .mihon #todo li, .mihon #ask li, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+<body>
+<main>
+  <h1>企業年金（DB） 辞めたら一時金か移すかの判定</h1>
+  <p class="lead">会社の確定給付企業年金（DB）に入っていた人が、辞めたあとに選べる道（一時金でもらう・企業年金連合会に移す・次の会社やiDeCoに移す）と、移すときの期限の目安を並べます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 辞めた日と、入っていた期間</h2>
+    <label class="f" for="taishoku">退職日（会社を辞めた日）</label>
+    <input type="date" id="taishoku">
+    <label class="f" for="nensu">企業年金に入っていた期間<span class="hint">入社してすぐ入る会社も、何年かたってから入る会社もある。わからなければ「わからない」</span></label>
+    <select id="nensu">
+      <option value="a">3年以下</option>
+      <option value="b">3年より長い</option>
+      <option value="x">わからない</option>
+    </select>
+    <label class="f" for="nenrei">辞めるときの年齢</label>
+    <select id="nenrei">
+      <option value="u">50歳未満</option>
+      <option value="m">50歳以上60歳未満</option>
+      <option value="o">60歳以上</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 次の会社と、お金の使い方</h2>
+    <label class="f" for="tsugi">次の会社・iDeCo<span class="hint">次の会社の制度は、担当の人に聞くとわかる</span></label>
+    <select id="tsugi">
+      <option value="db">次の会社に、確定給付企業年金（DB）がある</option>
+      <option value="dc">次の会社に、企業型確定拠出年金（企業型DC）がある</option>
+      <option value="ideco">iDeCo（個人型）に入っている・入るつもり</option>
+      <option value="q">次の会社は決まったが、制度はわからない</option>
+      <option value="none">まだ決まっていない・しばらく働かない</option>
+    </select>
+    <label class="f" for="kibo">このお金をどうしたいか</label>
+    <select id="kibo">
+      <option value="now">いま（数年のうちに）使うお金にしたい</option>
+      <option value="rogo">老後の年金に回したい</option>
+      <option value="x">まだ決めていない</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>日付の並び</h3>
+    <ul class="mo" id="days"></ul>
+    <h3>次にやること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>会社（企業年金の窓口）に聞くこと</h3>
+    <ul class="mo" id="ask"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※確定給付企業年金法（41条・81条の2・82条の3・91条の19）と同法施行令（50条の2・54条の6・65条の17）、厚生労働省「離職・転職時等の年金資産の持ち運び（ポータビリティ）」「確定拠出年金制度の概要」、企業年金連合会「通算企業年金の特長」をもとにした目安です。一時金がもらえるか・いくらか・移せるかは、入っていた企業年金の規約で決まります。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function D(s) { return new Date(s + "T00:00:00"); }
+  function fmt(d) { var w = "日月火水木金土".charAt(d.getDay()); return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）"; }
+  function ym(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月"; }
+  function addYears(d, n) {
+    var y = d.getFullYear() + n, m = d.getMonth(), last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(d.getDate(), last));
+  }
+  function addMonths(d, n) {
+    var y = d.getFullYear(), m = d.getMonth() + n, t = new Date(y, m, 1), last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
+    return new Date(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), last));
+  }
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+
+  function make() {
+    var t = $("taishoku").value, ns = $("nensu").value, ag = $("nenrei").value, tg = $("tsugi").value, kb = $("kibo").value;
+    ["sum", "days", "todo", "ask"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("ng").textContent = "";
+    if (!t) { box("入力が足りません", "退職日を入れてください", "", true); $("result").hidden = false; return true; }
+    var td = D(t), today = new Date(); today.setHours(0, 0, 0, 0);
+    if (diff(today, td) > 366) { box("日付を確かめてください", "退職日が1年より先になっています", "辞める日が決まってから、もう一度入れてください。", true); $("result").hidden = false; return true; }
+    var lim = addYears(td, 1), past = lim < today, left = diff(today, lim);
+
+    // 1. 一時金の条件
+    var v1, s1, no1 = false;
+    if (ns === "b") { v1 = "加入期間の条件は満たす見込み"; s1 = "法律で、規約が一時金（脱退一時金）の条件にできる加入期間は3年までと決まっています。3年より長く入っていれば、期間の条件は満たします。ほかの条件は規約で確かめます。"; }
+    else if (ns === "a") { v1 = "規約しだい。もらえないこともある"; s1 = "3年以下だと、規約の条件に届かず一時金が出ないことがあります（何年からかは会社ごと）。一時金が出ない人は、移すこともできません。"; no1 = true; }
+    else { v1 = "入っていた期間を会社に聞く"; s1 = "3年より長ければ、加入期間の条件は満たします（法律で、規約の条件は3年までと決まっています）。3年以下なら規約しだいです。"; }
+    if (ag !== "u") s1 += (ag === "o" ? "60歳以上" : "50歳以上") + "で辞める人は、規約によって、一時金ではなく会社の年金（老齢給付金）を受け取る形になることがあります。その場合は、まず受け取り方を会社に確かめます。";
+    box("一時金でもらえるか", v1, s1, no1);
+
+    // 2. 選べる道
+    var michi = ["一時金でもらう"], s2 = "", ok2 = !(ns === "a");
+    michi.push("企業年金連合会に移す");
+    if (tg === "db") { michi.push("次の会社のDBに移す（規約で受け入れるとき）"); s2 = "次の会社のDBに移せるのは、そのDBの規約に受け入れの決まりがあるときだけです。"; }
+    else if (tg === "dc") { michi.push("次の会社の企業型DCに移す"); s2 = "次の会社で企業型DCの加入者になったら、そこへ移せます。"; }
+    else if (tg === "ideco") { michi.push("iDeCoに移す"); s2 = "iDeCoの加入者になってから、移す申し出をします。" + (ag === "o" ? "60歳以上でiDeCoに入れるかは条件があるので、金融機関で確かめます。" : ""); }
+    else if (tg === "q") { s2 = "次の会社にDBや企業型DCがあれば、そこへ移せることもあります。担当の人に聞いてください。"; }
+    else { s2 = "期限のうちに次の会社のDB・企業型DCや、iDeCoに入ったら、そこへ移す道も出てきます。"; }
+    if (past) { michi = ["一時金でもらう（扱いは規約で確かめる）"]; s2 = "移す申し出の期限（1年）を過ぎている見込みなので、移す道はふつう選べません。まだ一時金を受け取っていないなら、どうなっているかを会社に聞きます。"; }
+    box("選べる道", michi.join("・"), (ok2 ? "" : "一時金が出る場合の話です。") + s2 + "移すのは「一時金を受け取る代わりに、その額を移す」しくみです。", false);
+
+    // 3. 考え方
+    var v3, s3;
+    var dcAge = "iDeCo・企業型DCは自分で運用し、原則60歳から受け取れます（60歳の時点で加入期間が10年に満たないと、61〜65歳からに遅れます）。";
+    var renAge = "企業年金連合会は、原則65歳から一生受け取る年金（生年月日により60〜64歳から）で、60歳から早めることもできますが、そのぶん年額は減ります。受け取り始める前に一時金にはできません。";
+    if (past) { v3 = "まず会社に、いまの扱いを聞く"; s3 = "期限を過ぎたあとの一時金の受け取り方や時期は、規約で決まっています。やむを得ない理由で申し出られなかったなら、その事情も伝えます。"; }
+    else if (kb === "now") { v3 = "一時金でもらう道が合う"; s3 = "移すと、老後まで受け取れません。" + (tg === "dc" || tg === "ideco" ? dcAge : renAge) + "一時金にするなら、移す申し出はしません。"; }
+    else if (kb === "rogo") {
+      v3 = tg === "dc" ? "連合会か企業型DCに移す道が合う" : tg === "ideco" ? "連合会かiDeCoに移す道が合う" : tg === "db" ? "連合会か次のDBに移す道が合う" : "企業年金連合会に移す道が合う";
+      s3 = renAge + (tg === "dc" || tg === "ideco" ? dcAge : "") + "連合会に移すときに税金はかかりません。";
+    } else { v3 = "期限までに決める"; s3 = "いま使うなら一時金、老後に回すなら移す道です。" + renAge + "連合会に移すときに税金はかかりません。"; }
+    box("あなたの希望で考えると", v3, s3, false);
+
+    // 4. 期限
+    box("移すときの申し出の期限", past ? "過ぎている見込み" : fmt(lim) + "ごろまで",
+      "加入者でなくなった日から1年が期限です（正確な日は会社の説明で確かめる）。" + (past ? "天災など、申し出られなかったやむを得ない理由があれば、その理由がなくなった月の翌月末まで出せます。会社に相談してください。" : "今日からあと約" + Math.max(0, Math.floor(left / 30)) + "か月。一時金を受け取ってしまうと、あとから移すことはできません。"), past);
+
+    // 日付
+    li("days", "退職日：" + fmt(td) + "（このころ企業年金の加入者でなくなる）");
+    li("days", "会社（企業年金）から、一時金の額や移す申し出の期限などの説明が届く（会社には説明する決まりがある）");
+    if (!past) {
+      li("days", "迷っているなら：" + ym(addMonths(td, 9)) + "ごろまでに決めて、窓口に申し出の書類を頼む");
+      li("days", "移す申し出の期限：" + fmt(lim) + "ごろ（加入者でなくなった日から1年）");
+    } else li("days", "移す申し出の期限：" + fmt(lim) + "ごろ（過ぎている見込み）");
+
+    // 次に
+    if (ns !== "b") li("todo", "会社に、企業年金に入っていた期間と、一時金が出る条件を満たしているかを聞く");
+    if (ag !== "u") li("todo", "会社の年金（老齢給付金）として受け取れる年齢・期間かを、会社に確かめる");
+    if (tg === "q") li("todo", "次の会社の担当の人に、確定給付企業年金（DB）か企業型DCがあるかを聞く");
+    if (kb === "now" || kb === "x") li("todo", "一時金にするなら：会社から届く書類の案内どおりに一時金の請求をする（移す申し出はしない）");
+    if ((kb === "rogo" || kb === "x") && !past) {
+      if (tg === "db") li("todo", "次のDBに移すなら：次の会社に、前のDBから受け入れられるかを聞く。受け入れられないなら連合会へ");
+      if (tg === "dc") li("todo", "企業型DCに移すなら：次の会社で加入者になってから、前の会社の企業年金の窓口に移す申し出をする");
+      if (tg === "ideco") li("todo", "iDeCoに移すなら：iDeCoの加入の手続きを先に済ませ、加入者になってから前の会社の窓口に移す申し出をする");
+      li("todo", "企業年金連合会に移すなら：前の会社の企業年金の窓口に、連合会に移す申し出をする（申し出の先は連合会ではなく、入っていた企業年金）");
+    }
+    if (past) li("todo", "申し出の期限を過ぎたか、まず会社に確かめる。やむを得ない理由があったなら、その事情を伝えて相談する");
+    li("todo", "辞めたあとに住所が変わったら、入っていた企業年金に新しい住所を届ける（案内や通知が届かなくなるため）");
+
+    // 聞くこと
+    li("ask", "一時金（脱退一時金）の額。自分で掛金を払っていた分があれば、その額も");
+    li("ask", "移す申し出の期限の日付と、申し出の書類のもらい方・出し先");
+    li("ask", "何も申し出なかったら、一時金で振り込まれるのか、いつ振り込まれるのか");
+    li("ask", "一時金を受け取るのを先にのばせるか（規約によって、繰り下げができる）");
+    if (tg === "db") li("ask", "（次の会社に）前のDBの額を受け入れられるか。受け入れた場合、加入期間がどう数えられるか");
+
+    var ng = "・一時金を受け取ったあとでは、移すことはできない\n・連合会・iDeCo・企業型DCに移すと、原則60〜65歳まで引き出せない。急に使うお金になるなら、移す前によく考える\n・連合会に移すと、事務費が差し引かれる（額は移す額と年齢・性別で変わる。連合会のサイトで試算できる）\n・企業型DC（会社の確定拠出年金）は別の制度で、期限は6か月。会社に両方ある人は、それぞれの手続きが要る\n・期限の日付は目安。申し出の期限は会社からの説明で確かめる";
+    if (ns === "a") ng += "\n・一時金の条件に届かないと、一時金も、移す道もない";
+    $("ng").textContent = ng;
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("taishoku").value = "2027-03-31"; $("nensu").value = "b"; $("nenrei").value = "u"; $("tsugi").value = "none"; $("kibo").value = "x"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
