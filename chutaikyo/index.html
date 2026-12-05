@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>中退共の退職金 請求する？通算する？の判定｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #days li, .mihon #todo li, .mihon #mono li, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>中退共の退職金 請求する？通算する？の判定</h1>
+  <p class="lead">会社が中退共（中小企業退職金共済）に入っていた人が、辞めたあと、退職金をいま請求するか、次の会社で積み立てを続けるか（通算）と、請求の期限・持ち物を並べます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 辞めた日と、掛けていた期間</h2>
+    <label class="f" for="taishoku">退職日（会社を辞めた日）</label>
+    <input type="date" id="taishoku">
+    <label class="f" for="tsuki">掛金を納めた月数<span class="hint">中退共に入ってから辞めるまでの月数。わからなければ、入社のころから数えた目安でよい</span></label>
+    <select id="tsuki">
+      <option value="a">11か月以下（1年に届かない）</option>
+      <option value="b">12〜23か月（1年以上・2年未満）</option>
+      <option value="c">24〜42か月（2年以上・3年半くらいまで）</option>
+      <option value="d">43か月以上（3年半くらいより長い）</option>
+      <option value="x">わからない</option>
+    </select>
+    <label class="f" for="riyu">辞めた理由<span class="hint">1年に届かないときだけ、通算できるかに関わる</span></label>
+    <select id="riyu">
+      <option value="ji">自分の都合（自己都合）</option>
+      <option value="ka">会社の都合（倒産・解雇・事業の縮小など）</option>
+      <option value="x">わからない</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>2. 次の会社と、手元の書類</h2>
+    <label class="f" for="tsugi">次の会社<span class="hint">中退共に入っているかは、次の会社の担当の人に聞くとわかる</span></label>
+    <select id="tsugi">
+      <option value="in">決まっていて、中退共に入っている（入る）</option>
+      <option value="q">決まっているが、中退共かわからない</option>
+      <option value="no">決まっていて、中退共ではない</option>
+      <option value="none">まだ決まっていない・しばらく働かない</option>
+    </select>
+    <label class="f" for="techo">退職金共済手帳<span class="hint">会社から渡される、3枚目が請求書になっている書類</span></label>
+    <select id="techo">
+      <option value="ok">受け取った</option>
+      <option value="mada">まだ受け取っていない</option>
+      <option value="nai">なくした・請求書が見当たらない</option>
+    </select>
+    <label class="f" for="hikkoshi">3か月以内に引っ越す予定</label>
+    <select id="hikkoshi">
+      <option value="no">ない</option>
+      <option value="yes">ある</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>日付の並び</h3>
+    <ul class="mo" id="days"></ul>
+    <h3>次にやること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>請求で送るもの</h3>
+    <ul class="mo" id="mono"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※中小企業退職金共済事業本部（中退共）の「従業員が退職した際の手続の流れ（従業員）」「退職金」「通算制度」のページと、Q&amp;A（請求期限・通算・支払いまでの期間・手帳の交付）をもとにした目安です。退職金の額、通算できるか、いつ振り込まれるかは中退共が決めます。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function D(s) { return new Date(s + "T00:00:00"); }
+  function fmt(d) { var w = "日月火水木金土".charAt(d.getDay()); return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）"; }
+  function addYears(d, n) {
+    var y = d.getFullYear() + n, m = d.getMonth(), last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(d.getDate(), last));
+  }
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+  var GAKU = {
+    a: ["退職金は出ない期間", "11か月以下は、退職金が支給されません（通算などがある場合をのぞく）。会社に掛金が戻ることもありません。", true],
+    b: ["退職金は出るが、掛けた額より少ない", "12〜23か月は、掛金を納めた合計を下回る額になります。", false],
+    c: ["掛けた額とほぼ同じくらい", "24〜42か月は、掛金を納めた合計に見合う額です。", false],
+    d: ["掛けた額に、利息などが上乗せ", "43か月からは、運用の利息と付加退職金が足されます。長く掛けるほど多くなります。", false]
+  };
+
+  function make() {
+    var t = $("taishoku").value, ts = $("tsuki").value, ri = $("riyu").value, tg = $("tsugi").value, te = $("techo").value, hk = $("hikkoshi").value;
+    ["sum", "days", "todo", "mono"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("ng").textContent = "";
+    if (!t) { box("入力が足りません", "退職日を入れてください", "", true); $("result").hidden = false; return true; }
+    var td = D(t), today = new Date(); today.setHours(0, 0, 0, 0);
+    if (diff(today, td) > 183) { box("日付を確かめてください", "退職日が6か月より先になっています", "辞める日が決まってから、もう一度入れてください。", true); $("result").hidden = false; return true; }
+    var lim5 = addYears(td, 5), lim3 = addYears(td, 3);
+    var past5 = lim5 <= today, past3 = lim3 <= today;
+    var short = ts === "a";
+    // 通算できそうか
+    var ts_ok;   // "ok" "nin"（認定が要る）"ng" "q"（わからない）
+    if (past3) ts_ok = "ng";
+    else if (ts === "x") ts_ok = "q";
+    else if (!short) ts_ok = "ok";
+    else if (ri === "ka") ts_ok = "nin";
+    else if (ri === "x") ts_ok = "q";
+    else ts_ok = "ng";
+
+    // 1. 額の見通し
+    if (ts === "x") box("退職金の見通し", "月数がわかると見通しが出ます", "11か月以下なら出ない、12〜23か月は掛けた額より少なめ、24〜42か月は同じくらい、43か月からは上乗せ、という分かれ方です。", false);
+    else box("退職金の見通し", GAKU[ts][0], GAKU[ts][1], GAKU[ts][2]);
+
+    // 2. どちらにするか
+    var michi, ms, mno = false;
+    if (past5) {
+      michi = "請求の期限（退職日から5年）を過ぎています"; ms = "5年のうちに請求しないと、時効で請求する権利がなくなります。請求できない事情があったなら、中退共本部の給付業務部に相談してください。"; mno = true;
+    } else if (tg === "in" && (ts_ok === "ok" || ts_ok === "nin")) {
+      michi = "請求する前に、通算を考える";
+      ms = ts_ok === "nin" ? "1年に届かなくても、会社の都合で辞めたなら、厚生労働大臣の認定を受けて次の会社に引き継げることがあります。請求すると引き継げなくなるので、先に決めてください。" : "次の会社も中退共なら、前の会社の月数を引き継げます（退職後3年以内に次の会社で加入・請求していない）。長く掛けるほど有利なので、急いで使う予定がなければ通算も考えられます。";
+    } else if (tg === "in" && ts_ok === "q") {
+      michi = "請求する前に、通算できるかを確かめる";
+      ms = (ts === "x" ? "掛けた月数が12か月以上なら、次の会社で引き継げます（退職後3年以内に加入・請求していない）。" : "") + "1年に届かないときは、会社の都合で辞めた場合だけ、厚生労働大臣の認定を受けて引き継げることがあります。請求すると引き継げなくなるので、先に確かめてください。";
+    } else if (tg === "in" && ts_ok === "ng" && short) {
+      michi = "通算も請求もできない見込み"; ms = "1年に届かず、自分の都合で辞めた場合は、退職金も出ず、通算もできません。"; mno = true;
+    } else if ((tg === "q" || tg === "none") && ts_ok !== "ng") {
+      michi = short ? "請求しても出ない期間。次の会社しだいで通算" : "急がないなら、次の会社が決まるまで待つ手もある";
+      ms = (short ? "11か月以下は請求しても退職金は出ません。" : "") + "次の会社が中退共なら、" + fmt(lim3) + "ごろまでに加入すれば通算できます。いま使うお金が要るなら、請求してもかまいません（請求したら通算はできません）。";
+    } else if (short && (ts_ok === "ng" || tg === "no")) {
+      michi = "退職金は出ない見込み"; ms = ts_ok === "ng" ? "1年に届かず、通算の条件にも当たらないため、請求しても退職金は出ません。" : "1年に届かないので、請求しても退職金は出ません。次の会社が中退共ではないため、通算もできません。"; mno = true;
+    } else {
+      michi = "退職金を請求する"; ms = (past3 && tg === "in" ? "退職から3年を過ぎているので、次の会社で引き継ぐ（通算）ことはできません。" : "") + "次の会社で引き継がないなら、退職金共済手帳の3枚目の請求書で、自分で請求します。会社が代わりに請求することはできません。";
+    }
+    box("おすすめの進め方", michi, ms, mno);
+
+    // 3. 期限
+    box("請求の期限", past5 ? "過ぎています" : fmt(lim5) + "ごろまで", "退職日から5年。" + (past5 ? "" : "今日からあと約" + Math.floor(diff(today, lim5) / 30) + "か月。期限に関わらず、早めに出すほうが安心です。"), past5);
+
+    // 日付
+    li("days", "退職日：" + fmt(td));
+    li("days", "会社が中退共に退職届を出し、退職金共済手帳（3枚）を本人に渡す");
+    if (ts_ok !== "ng" && !past3) li("days", "通算するなら：" + fmt(lim3) + "ごろまでに次の会社で中退共に加入（退職後3年以内）");
+    if (!past5) li("days", "請求の期限：" + fmt(lim5) + "ごろ（退職日から5年）");
+    li("days", "請求してから振り込みまで：1か月〜2か月半ほど。振込予定日の2週間ほど前に、はがきで通知が届く");
+
+    // 次に
+    var seikyu = !past5 && !(short && ts_ok === "ng") && !(short && tg !== "in");
+    if (te === "mada") li("todo", "会社に、退職金共済手帳を渡してくれるよう頼む。それでも渡してもらえないときは、中退共本部の給付推進管理課に問い合わせる");
+    if (te === "nai") li("todo", "会社に請求書がないことを伝え、会社から中退共本部の給付業務部に再発行を頼んでもらう。3週間ほどたっても届かなければ、被共済者番号（わからなければ会社の名前と住所）と、会社に連絡した日・担当者の名前を控えて給付推進管理課へ電話する");
+    if (tg === "in" && ts_ok !== "ng") li("todo", "次の会社に、前の会社の月数を引き継ぎたいと伝える。新しい手帳が届いたら、通算の申出書と新旧の手帳の原本を中退共本部の保全課へ送る" + (ts_ok === "nin" ? "（1年に届かないときは、厚生労働大臣の認定書も）" : ""));
+    if (tg === "q") li("todo", "次の会社の担当の人に、中退共に入っているかを聞く");
+    if (seikyu && !(tg === "in" && ts_ok !== "ng")) {
+      if (hk === "yes") li("todo", "引っ越してから請求する。通知のはがきが新しい住所に届くように、請求書の住所も住民票も引っ越し後のものにする");
+      li("todo", "請求書（手帳の3枚目）に書き、金融機関の窓口で口座確認印をもらう（普通預金通帳のコピーを付けるなら不要）");
+      li("todo", "書留か特定記録などの追跡できる郵便で、中退共本部の給付業務部へ送る。電子申請のフォームもある");
+    }
+    if (ts === "x") li("todo", "会社に、中退共に何か月掛けていたかを聞く");
+    if (past5) li("todo", "5年のうちに請求できない事情があったなら、中退共本部の給付業務部に相談する");
+    if (!$("todo").children.length) li("todo", "掛けた月数がほんとうに11か月以下かを、会社に確かめる（12か月以上なら請求できる）");
+
+    // もの
+    li("mono", "退職金（解約手当金）請求書：退職金共済手帳の3枚目");
+    li("mono", "住民票（マイナンバー入り・発行から3か月以内・コピーでないもの）");
+    li("mono", "本人確認の書類のコピー：運転免許証・パスポート・健康保険の資格確認書などから1つ");
+    li("mono", "口座確認印を受けないなら：普通預金通帳のコピー（金融機関名・支店名・口座番号・カタカナの名義がわかる部分）");
+    li("mono", "住所が会社や寮と同じ・前に退職手当を受けたことがある・国外に住んでいる場合は、追加の書類が要る");
+
+    var ng = "・退職金は、本人（亡くなった場合は遺族）しか請求できない。会社が受け取ることはできない\n・一度請求すると、次の会社で月数を引き継ぐ（通算）ことはできない\n・退職金の額と振込予定日は、電話やメールでは教えてもらえない。届くはがきで確かめる\n・中退共の退職金も退職所得になる。請求書の中に退職所得の申告書の欄があるので、そこも書く\n・期限の日付は目安。迷ったら中退共本部に確かめる";
+    if (short) ng += "\n・11か月以下で出なかった分の掛金は、会社にも本人にも戻らない";
+    $("ng").textContent = ng;
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("taishoku").value = "2027-03-31"; $("tsuki").value = "d"; $("riyu").value = "ji"; $("tsugi").value = "none"; $("techo").value = "ok"; $("hikkoshi").value = "yes"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
