@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>失業保険の受給期間 申し込みが遅れたときの判定｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #days li, .mihon #todo li, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>失業保険の受給期間 申し込みが遅れたときの判定</h1>
+  <p class="lead">辞めてからしばらくハローワークに行っていない人が、受給期間（もらえる期限）の中で、もらえる日数を全部受け取れそうかと、全部受け取るための申し込みの遅い日の目安を並べます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 辞めた日と、申し込む日</h2>
+    <label class="f" for="rishoku">離職日（会社を辞めた日）</label>
+    <input type="date" id="rishoku">
+    <label class="f" for="moushi">ハローワークで申し込む日（した日）<span class="hint">離職票を出して、仕事を探す申し込みをする日。予定の日でよい</span></label>
+    <input type="date" id="moushi">
+  </div>
+
+  <div class="card">
+    <h2>2. もらえる日数と、待つ期間</h2>
+    <label class="f" for="nissu">もらえる日数（所定給付日数）<span class="hint">受給資格者証に書いてある日数。手続きの前なら、ハローワークの日数の表で見当をつける</span></label>
+    <select id="nissu">
+      <option value="90">90日</option><option value="120">120日</option><option value="150">150日</option>
+      <option value="180">180日</option><option value="210">210日</option><option value="240">240日</option>
+      <option value="270">270日</option><option value="300">300日</option><option value="330">330日</option>
+      <option value="360">360日</option>
+    </select>
+    <label class="f" for="seigen">給付制限（お金が出ない期間）<span class="hint">自己都合で辞めた人につくことがある。待期の7日のあとに来る</span></label>
+    <select id="seigen">
+      <option value="1">1か月（自己都合で辞めた。ふつうはこれ）</option>
+      <option value="3">3か月（5年のうちに2回以上、自己都合で辞めて手続きをした）</option>
+      <option value="0">なし（会社都合・正当な理由のある自己都合など）</option>
+      <option value="x">わからない</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>日付の並び</h3>
+    <ul class="mo" id="days"></ul>
+    <h3>次にやること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※ハローワークインターネットサービス「基本手当について」「雇用保険の具体的な手続き」と、厚生労働省「Q＆A～労働者の皆様へ（基本手当、再就職手当）～」をもとにした目安です。ずっと失業の状態が続き、認定日にきちんと行けた場合の数え方で、働いた日や、認定日のずれは入れていません。受給期間がいつまでか、何日もらえるかは、住居所を管轄するハローワークが決めます。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function D(s) { return new Date(s + "T00:00:00"); }
+  function fmt(d) { var w = "日月火水木金土".charAt(d.getDay()); return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）"; }
+  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return x; }
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+  // 期間の終わり：startの日から nか月（応当日の前日。応当日がなければその月の末日）
+  function monthEnd(start, n) {
+    var y = start.getFullYear(), m = start.getMonth() + n, d = start.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    if (d > last) return new Date(y, m, last);
+    return new Date(y, m, d - 1);
+  }
+  // 受給期間の終わり：離職日の翌日から1年（330日は+30日、360日は+60日）
+  function kikanEnd(rishoku, nissu) {
+    var e = monthEnd(addDays(rishoku, 1), 12);
+    if (nissu === 330) e = addDays(e, 30);
+    if (nissu === 360) e = addDays(e, 60);
+    return e;
+  }
+  // 支給の対象になる最初の日
+  function firstDay(moushi, sm) {
+    var x = addDays(moushi, 7);                  // 待期7日の次の日
+    if (sm > 0) x = addDays(monthEnd(x, sm), 1); // 給付制限のあと
+    return x;
+  }
+  function calc(rishoku, moushi, nissu, sm) {
+    var end = kikanEnd(rishoku, nissu), s = firstDay(moushi, sm);
+    var can = s > end ? 0 : Math.min(nissu, diff(s, end) + 1);
+    return { end: end, s: s, can: can, lost: nissu - can };
+  }
+  function latest(rishoku, nissu, sm) {
+    var end = kikanEnd(rishoku, nissu);
+    for (var a = end; a > rishoku; a = addDays(a, -1)) {
+      if (calc(rishoku, a, nissu, sm).lost === 0) return a;
+    }
+    return null;
+  }
+
+  function make() {
+    var r = $("rishoku").value, mo = $("moushi").value, nissu = parseInt($("nissu").value, 10), sv = $("seigen").value;
+    ["sum", "days", "todo"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("ng").textContent = "";
+    if (!r || !mo) { box("入力が足りません", "離職日と、申し込む日を入れてください", "", true); $("result").hidden = false; return true; }
+    var rishoku = D(r), moushi = D(mo), today = new Date(); today.setHours(0, 0, 0, 0);
+    if (moushi <= rishoku) { box("日付を確かめてください", "申し込む日が、離職日と同じか前になっています", "申し込みは、辞めた日の次の日からです。", true); $("result").hidden = false; return true; }
+    var sms = sv === "x" ? [1, 3] : [parseInt(sv, 10)];
+    var main = sv === "x" ? 1 : sms[0];
+    var old = rishoku < D("2025-04-01");
+    if (old && main === 1) main = 2;
+    if (main === 3 && nissu >= 270) {
+      box("このページでは判定しません", "給付制限3か月で、日数が" + nissu + "日の組み合わせ", "受給資格者証に書かれた日数と給付制限を持って、住居所を管轄するハローワークで、受給期間がいつまでかを確かめてください。", true);
+      li("days", "離職日：" + fmt(rishoku));
+      li("days", "申し込む日：" + fmt(moushi));
+      li("todo", "住居所を管轄するハローワークで、受給期間の終わりの日を確かめる");
+      $("ng").textContent = "・ここでは、給付制限が3か月で日数が270日以上の組み合わせは数えていない";
+      $("result").hidden = false; return true;
+    }
+    var c = calc(rishoku, moushi, nissu, main);
+    var lt = latest(rishoku, nissu, main);
+
+    // まとめ
+    if (moushi > c.end) {
+      box("見通し", "受給期間が終わったあとの申し込みです", "受給期間の終わりは " + fmt(c.end) + "。この日を過ぎると、日数が残っていても受け取れません。", true);
+    } else if (c.lost === 0) {
+      box("見通し", "もらえる日数を全部受け取れそう（目安）", nissu + "日分を、受給期間の終わり（" + fmt(c.end) + "）までに受け取り終える計算です。", false);
+    } else if (c.can === 0) {
+      box("見通し", "受給期間の中に、受け取れる日が残らない見込み", (main > 0 ? "待期と給付制限" : "待期") + "が終わる前に、受給期間（" + fmt(c.end) + "まで）が終わります。", true);
+    } else {
+      box("見通し", "約" + c.lost + "日分を受け取りきれない見込み", nissu + "日のうち、受給期間の中で受け取れるのは約" + c.can + "日分。残りは受給期間（" + fmt(c.end) + "まで）を過ぎるため出ません。", true);
+    }
+    if (lt) {
+      var ss = "この日までに申し込めば、" + nissu + "日分を受給期間の中に収められる計算です。";
+      if (moushi > lt && lt < today) ss += "この日はもう過ぎています。今からでも、早く申し込むほど受け取れる日数は多くなります。";
+      else if (moushi > lt) ss = "申し込む日をこの日までに早めれば、" + nissu + "日分を受給期間の中に収められる計算です（今日からあと" + diff(today, lt) + "日）。";
+      else if (lt >= today) ss += "今日からあと" + diff(today, lt) + "日。余裕をもって早めに。";
+      box("全部受け取るための、申し込みの遅い日の目安", fmt(lt), ss, moushi > lt);
+    } else {
+      box("全部受け取るための、申し込みの遅い日の目安", "なし", "この日数と給付制限では、辞めた次の日に申し込んでも、受給期間の中に収まりきらない計算です。", true);
+    }
+    if (sv === "x" && nissu >= 270) {
+      box("給付制限が3か月だった場合", "このページでは判定しません", "わからないときは" + main + "か月で数えています。3か月で日数が270日以上なら、窓口で確かめてください。", false);
+    } else if (sv === "x") {
+      var c3 = calc(rishoku, moushi, nissu, 3);
+      box("給付制限が3か月だった場合", c3.lost === 0 ? "全部受け取れそう" : "約" + c3.lost + "日分を受け取りきれない見込み", "わからないときは" + main + "か月で数えています。3か月なら、受け取り始めがさらに" + (3 - main) + "か月ほど遅くなります。", c3.lost > 0);
+    }
+
+    // 日付
+    li("days", "離職日：" + fmt(rishoku));
+    li("days", "申し込む日：" + fmt(moushi) + "（辞めてから" + diff(rishoku, moushi) + "日目）");
+    if (moushi <= c.end) {
+      li("days", "待期の7日：" + fmt(moushi) + "〜" + fmt(addDays(moushi, 6)));
+      if (main > 0) li("days", "給付制限（" + main + "か月）：" + fmt(addDays(moushi, 7)) + "〜" + fmt(addDays(c.s, -1)));
+      li("days", "支給の対象になる最初の日：" + fmt(c.s));
+    }
+    if (c.can > 0) li("days", "受け取れる最後の日の目安：" + fmt(addDays(c.s, c.can - 1)) + "（" + c.can + "日分）");
+    li("days", "受給期間の終わり：" + fmt(c.end) + (nissu === 330 ? "（離職日の翌日から1年と30日）" : nissu === 360 ? "（離職日の翌日から1年と60日）" : "（離職日の翌日から1年）"));
+
+    // 次に
+    if (moushi <= c.end) {
+      li("todo", "離職票（届いていなければ会社に催促）をそろえて、住居所を管轄するハローワークで申し込む");
+      if (c.lost > 0) li("todo", "申し込みの日を1日でも早める。早めた日数の分だけ、受け取れる日数が増える計算");
+    }
+    li("todo", "病気・けが・出産・育児などで30日以上働けなかった期間があるなら、受給期間の延長ができないか窓口で聞く");
+    li("todo", "受給資格者証に書かれた日数と給付制限で、このページの数字を確かめ直す");
+
+    var ng = "・ここに出る日付と日数は目安。受給期間がいつまでかはハローワークが決める\n・受給期間は、申し込んだ日からではなく、辞めた日の次の日から数える\n・働いた日や、認定日に行けなかった日があると、受け取れる日数はさらに減ることがある\n・受給期間の延長は、働けなかった理由があるときの申し出で、「休みたかった」だけでは延ばせない";
+    if (old && main === 2) ng += "\n・2025年3月31日以前に辞めた人の給付制限は原則2か月なので、2か月で数えた";
+    $("ng").textContent = ng;
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("rishoku").value = "2027-03-31"; $("moushi").value = "2027-12-01"; $("nissu").value = "120"; $("seigen").value = "1"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
