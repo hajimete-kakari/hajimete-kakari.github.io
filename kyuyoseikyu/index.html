@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>辞めたあとの給料・退職金 支払いの目安日｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #days li, .mihon #todo li, .mihon #bun, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+  pre.bun { background: var(--input); border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: .9rem; white-space: pre-wrap; font-family: inherit; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>辞めたあとの給料・退職金 支払いの目安日</h1>
+  <p class="lead">辞めた会社から、最後の給料や退職金、預けていたお金が払われていない人向けです。請求した日から数えた支払いの目安日と、請求できる期間、会社に送る文面を並べます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 日付</h2>
+    <label class="f" for="taishoku">退職日（会社を辞めた日）</label>
+    <input type="date" id="taishoku">
+    <label class="f" for="kyuryobi">最後の給料の、本来の給料日<span class="hint">就業規則や雇用契約書にある支払日。わからなければ空けておく</span></label>
+    <input type="date" id="kyuryobi">
+    <label class="f" for="seikyu">会社に請求した日（これから請求するなら、その予定の日）</label>
+    <input type="date" id="seikyu">
+  </div>
+
+  <div class="card">
+    <h2>2. 払われていないもの</h2>
+    <label class="f" for="kyu">給料（最後の月の分・残業代など）</label>
+    <select id="kyu">
+      <option value="yes">払われていない</option>
+      <option value="no">払われた・関係ない</option>
+    </select>
+    <label class="f" for="tai">退職金<span class="hint">就業規則や退職金規程に、出す条件や支払いの時期が書いてあるか</span></label>
+    <select id="tai">
+      <option value="none">退職金はない・関係ない</option>
+      <option value="jiki">規程があり、支払いの時期も書いてある</option>
+      <option value="nojiki">規程はあるが、支払いの時期は書いていない</option>
+      <option value="q">規程があるかわからない</option>
+      <option value="gai">中退共など、会社の外の制度から出る</option>
+    </select>
+    <label class="f" for="azu">会社に預けたお金<span class="hint">社内預金・積立金・保証金など、自分のお金として預けていたもの</span></label>
+    <select id="azu">
+      <option value="no">ない</option>
+      <option value="yes">ある</option>
+    </select>
+    <label class="f" for="arasoi">金額について</label>
+    <select id="arasoi">
+      <option value="no">会社も額は認めている・まだ話していない</option>
+      <option value="part">会社が一部の額に納得していない</option>
+    </select>
+    <label class="f" for="kaisha">会社の今の様子</label>
+    <select id="kaisha">
+      <option value="ok">営業している・連絡がつく</option>
+      <option value="tousan">倒産した・営業をやめて連絡がつかない</option>
+    </select>
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <div id="detail">
+    <h3>日付の並び</h3>
+    <ul class="mo" id="days"></ul>
+    <h3>次にやること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>会社に送る文面</h3>
+    <pre class="bun" id="bun"></pre>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+    </div>
+  </div>
+
+  <p class="note">※労働基準法23条（金品の返還）・24条（賃金の支払）・115条（時効）と、厚生労働省「確かめよう労働条件」の賃金請求権の消滅時効のQ&amp;A、各労働局のよくある質問（退職者の給料の残額・退職金の支払時期）、厚生労働省の未払賃金立替払制度のQ&amp;Aをもとにした目安です。日付は請求した日の翌日から数えた目安で、個別の判断は労働基準監督署などで確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function D(s) { return new Date(s + "T00:00:00"); }
+  function fmt(d) { var w = "日月火水木金土".charAt(d.getDay()); return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）"; }
+  function md(d) { return (d.getMonth() + 1) + "月" + d.getDate() + "日"; }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function addYears(d, n) {
+    var y = d.getFullYear() + n, m = d.getMonth(), last = new Date(y, m + 1, 0).getDate();
+    return new Date(y, m, Math.min(d.getDate(), last));
+  }
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+
+  function make() {
+    var t = $("taishoku").value, kb = $("kyuryobi").value, s = $("seikyu").value;
+    var kyu = $("kyu").value, tai = $("tai").value, azu = $("azu").value, ar = $("arasoi").value, ks = $("kaisha").value;
+    ["sum", "days", "todo"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("ng").textContent = ""; $("bun").textContent = "";
+    $("result").hidden = false; $("detail").hidden = true;
+    if (!t || !s) { box("入力が足りません", "退職日と、請求した日（予定の日）を入れてください", "", true); return true; }
+    var td = D(t), sd = D(s), kd = kb ? D(kb) : null, today = new Date(); today.setHours(0, 0, 0, 0);
+    if (sd < td) { box("日付を確かめてください", "請求した日が退職日より前です", "この決まりは、辞めたあと（または亡くなったあと）の請求の話です。辞める日より後の日を入れてください。", true); return true; }
+    if (kd && diff(td, kd) < -62) { box("日付を確かめてください", "給料日が退職日より2か月以上前です", "最後の給料の支払日を入れてください。", true); return true; }
+    if (kyu === "no" && tai === "none" && azu === "no") { box("払われていないものがありません", "給料・退職金・預けたお金のどれかを選んでください", "", true); return true; }
+
+    $("detail").hidden = false;
+    var lim7 = addDays(sd, 7), seikyuMada = sd > today;
+    var list = [];
+    if (kyu === "yes") list.push("給料");
+    if (tai === "nojiki" || tai === "q") list.push("退職金");
+    if (azu === "yes") list.push("預けたお金");
+
+    // 給料
+    if (kyu === "yes") {
+      var v, ss, no = false;
+      if (kd && kd < today && kd <= sd) {
+        v = fmt(lim7) + "ごろまで";
+        ss = "本来の給料日（" + md(kd) + "）を過ぎても払われていない状態です。請求したら、この日までが目安です。払われなければ労働基準監督署に相談してください。";
+        no = true;
+      } else if (kd && kd <= lim7) {
+        v = fmt(kd) + "（本来の給料日）";
+        ss = "請求から7日目より給料日のほうが先に来るので、給料日に払われるのが本来です。";
+      } else {
+        v = fmt(lim7) + "ごろまで";
+        ss = "辞めた人が請求すると、給料日の前でも、請求から7日以内に払うことになっています。" + (kd ? "本来の給料日（" + md(kd) + "）より前でも、この日までが目安です。" : "");
+      }
+      if (ar === "part") ss += "額に争いがあっても、会社が認めている分は、この日までに払うことになっています。";
+      box("給料の支払いの目安", v, ss, no);
+    }
+    // 退職金
+    if (tai !== "none") {
+      var tv, tsub, tno = false;
+      if (tai === "jiki") { tv = "規程に書いてある時期"; tsub = "支払いの時期が決まっている退職金は、その時期まで払わなくてもよいとされています。その時期を過ぎても払われなければ、同じように請求します。"; }
+      else if (tai === "nojiki") { tv = fmt(lim7) + "ごろまで"; tsub = "支払いの時期を決めていない退職金は、請求から7日以内に払うことになっています。"; }
+      else if (tai === "q") { tv = "まず規程を確かめる"; tsub = "就業規則や退職金規程に退職金の定めがあれば、会社に請求できると考えられています。時期が書いてあればその時期、なければ請求から7日以内です。"; tno = true; }
+      else { tv = "会社ではなく、その制度に請求する"; tsub = "中退共などに入っている場合は、会社の外の制度から本人に直接払われます。請求の手続きはその制度で行います。"; }
+      box("退職金の支払いの目安", tv, tsub, tno);
+    }
+    // 預けたお金
+    if (azu === "yes") box("預けたお金の返還の目安", fmt(lim7) + "ごろまで", "社内預金・積立金・保証金など、本人のお金として預けたものは、請求から7日以内に返すことになっています。", false);
+    // 時効
+    var hasTai = tai !== "none" && tai !== "gai";
+    if (kyu === "yes" || hasTai) {
+      var jsub = (kyu === "yes" ? "給料は、本来の給料日から3年（法律の本文は5年で、当分の間は3年）。" : "") + (hasTai ? "退職金は5年です。" : "");
+      var jv = kyu === "yes" ? (kd ? "給料は " + fmt(addYears(kd, 3)) + "ごろまで" : "給料は3年") + (hasTai ? "・退職金は5年" : "") : "退職金は5年";
+      box("請求できる期間（時効）", jv, jsub, false);
+    }
+    if (ks === "tousan") box("会社が倒産しているとき", "立替払の制度を相談する", "倒産して払われないまま辞めた人には、国が未払いの給料・退職金の一部を立て替える「未払賃金立替払制度」があります（ボーナスは対象外）。破産の申立てや監督署への認定申請が、退職日から6か月以内にされていることが条件の一つなので、まず最寄りの労働基準監督署に早めに相談してください。", true);
+
+    // 日付
+    li("days", "退職日：" + fmt(td));
+    if (kd) li("days", "本来の給料日：" + fmt(kd));
+    li("days", (seikyuMada ? "請求する予定の日：" : "請求した日：") + fmt(sd));
+    if (list.length) li("days", "支払い・返還の目安：" + fmt(lim7) + "ごろ（請求した日の翌日から数えて7日目）");
+    if (kd && kyu === "yes") li("days", "給料を請求できる期間の目安：" + fmt(addYears(kd, 3)) + "ごろまで");
+
+    // やること
+    if (tai === "q" || tai === "jiki") li("todo", "就業規則か退職金規程で、退職金の条件と支払いの時期を確かめる（写しを持っていなければ、会社に見せてもらうよう頼む）");
+    if (ks === "tousan") li("todo", "労働基準監督署に行き、未払賃金立替払制度が使えるかを相談する。給与明細・雇用契約書・タイムカードの写しなど、働いた証拠を持っていく");
+    else {
+      if (list.length) li("todo", (seikyuMada ? "" + md(sd) + "に、" : "") + "下の文面で、会社に" + list.join("・") + "の支払いを請求する。あとで日付がわかるように、メールか書面で送り、送ったものを残す");
+      if (list.length) li("todo", fmt(addDays(lim7, 1)) + "になっても払われなければ、会社の所在地の労働基準監督署に相談する。給与明細・雇用契約書・送った文面を持っていく");
+    }
+    var onlyJiki = !list.length && tai === "jiki";
+    if (tai === "jiki" && ks !== "tousan") li("todo", onlyJiki ? "退職金は、規程の時期を過ぎても払われなければ、下の文面で請求する" : "退職金は、規程の時期を過ぎても払われなければ、下の文面の「退職金」を足して請求する");
+    if (tai === "gai") li("todo", "中退共などの制度の案内に沿って、本人が請求の手続きをする（会社に手帳や請求書を渡してもらう）");
+
+    // 文面
+    if (list.length || onlyJiki) {
+      var bl = onlyJiki ? ["退職金"] : list;
+      var b = (onlyJiki ? "（規程の支払いの時期を過ぎても払われないときに使う）\n\n" : "") + "件名：" + bl.join("・") + "のお支払いのお願い\n\n";
+      b += "〇〇株式会社\nご担当者様\n\n";
+      b += md(td) + "付けで退職した〇〇です。\n";
+      b += "在職中はお世話になりました。\n\n";
+      b += "次のものが、まだ受け取れていません。\n";
+      if (kyu === "yes") b += "・最後の月の給料" + (kd ? "（本来の支払日 " + md(kd) + "）" : "") + "\n";
+      if (tai === "nojiki" || tai === "q" || onlyJiki) b += "・退職金\n";
+      if (azu === "yes") b += "・会社に預けていたお金（〇〇）\n";
+      b += "\n労働基準法23条にもとづき、\n本日付けで請求いたします。\n";
+      b += onlyJiki ? "規程の支払いの時期を過ぎていますので、\nお支払いの予定日をお知らせください。\n" : md(lim7) + "までに、いつもの口座へ\nお支払いいただけますでしょうか。\n";
+      if (ar === "part") b += "額にご意見がある場合も、\nお認めいただける分を先に\nお支払いください。\n";
+      b += "\nお手数ですが、よろしくお願いいたします。\n\n";
+      b += (onlyJiki ? "〇年〇月〇日" : fmt(sd).replace(/（.）/, "")) + "\n〇〇（氏名）\n連絡先：〇〇";
+      $("bun").textContent = b;
+    } else $("bun").textContent = "会社に請求するものがないため、文面は出していません。会社の外の制度の案内に沿って手続きしてください。";
+
+    var ng = "・7日は、請求した日の翌日から数えた目安です。迷ったら労働基準監督署に確かめる\n・この7日の決まりは、辞めた（亡くなった）ときの請求の話。請求は辞めたあとにする\n・辞めたあとに有給休暇を使うことはできない。残っている有給は辞める前に";
+    if (tai === "jiki") ng += "\n・退職金は、規程の時期より前に請求しても、その時期までは払わなくてよいとされている";
+    if (kd && kd < today && kyu === "yes") ng += "\n・給料日を過ぎた分の時効は、給料日から数える。請求を先のばしにしない";
+    ng += "\n・会社と額でもめているときの判断（いくらが正しいか）は、このページでは出さない。労働基準監督署や総合労働相談コーナーで相談する";
+    $("ng").textContent = ng;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("taishoku").value = "2027-03-31"; $("kyuryobi").value = "2027-04-25"; $("seikyu").value = "2027-04-03"; $("kyu").value = "yes"; $("tai").value = "nojiki"; $("azu").value = "no"; $("arasoi").value = "no"; $("kaisha").value = "ok"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
