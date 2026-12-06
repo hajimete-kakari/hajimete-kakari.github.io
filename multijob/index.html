@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>マルチジョブホルダー、2つの仕事で雇用保険に入れる？｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5; --mus: #c99a2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622; --mus: #e3c578;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .job { border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 14px; }
+  .job .jt { font-weight: 700; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  input[type=date], input[type=number], select { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  .ck { display: flex; gap: 8px; align-items: flex-start; font-size: .92rem; padding: 4px 0; }
+  .ck input { margin-top: 5px; flex: none; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .plan { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .plan .pt { font-weight: 700; margin-bottom: 4px; }
+  .plan .row { display: flex; justify-content: space-between; gap: 8px; font-size: .92rem; border-top: 1px dashed var(--line); padding: 4px 0; }
+  .plan .row b { text-align: right; }
+  .plan .c { font-size: .88rem; margin-top: 6px; }
+  .bun { background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; font-size: .92rem; white-space: pre-wrap; }
+  .todo { margin: 0; padding-left: 1.3em; font-size: .92rem; }
+  .err { color: var(--warn); font-weight: 700; }
+  .mihon #sum .v, .mihon #sum .s, .mihon .plan b, .mihon .plan .c, .mihon #todo, .mihon #mono, .mihon #bun, .mihon #ng { filter: blur(6px); user-select: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>マルチジョブホルダー、2つの仕事で雇用保険に入れる？</h1>
+  <p class="lead">年齢と、勤め先ごとの週の所定労働時間・働く見込みを入れると、雇用保険マルチジョブホルダー制度で入れるか、どの2つを組み合わせるか、申し出の日と次にやること、持ち物、会社に頼む一言を出します。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 入れる</h2>
+    <label class="f" for="age">いまの年齢</label>
+    <select id="age">
+      <option value="65">65歳以上</option>
+      <option value="64">64歳（もうすぐ65歳）</option>
+      <option value="63">63歳以下</option>
+    </select>
+    <label class="f" for="md">ハローワークに申し出る予定の日<span class="hint">郵送なら、ハローワークに届く日</span></label>
+    <input type="date" id="md">
+
+    <div class="job" id="j1">
+      <div class="jt">勤め先1</div>
+      <label class="f" for="h1">週の所定労働時間<span class="hint">契約で決まっている時間。残業は入れない</span></label>
+      <input type="number" id="h1" min="0" max="60" step="0.5" inputmode="decimal">
+      <label class="f" for="m1">31日以上働く見込み</label>
+      <select id="m1"><option value="y">ある（期間の定めなし・31日以上の契約など）</option><option value="n">ない（30日以内で終わる）</option><option value="u">わからない</option></select>
+    </div>
+    <div class="job" id="j2">
+      <div class="jt">勤め先2</div>
+      <label class="f" for="h2">週の所定労働時間</label>
+      <input type="number" id="h2" min="0" max="60" step="0.5" inputmode="decimal">
+      <label class="f" for="m2">31日以上働く見込み</label>
+      <select id="m2"><option value="y">ある（期間の定めなし・31日以上の契約など）</option><option value="n">ない（30日以内で終わる）</option><option value="u">わからない</option></select>
+      <label class="ck"><input type="checkbox" id="s21"><span>勤め先1と同じ会社（同じ事業主の別の店・部署）</span></label>
+    </div>
+    <div class="job" id="j3">
+      <div class="jt">勤め先3<span class="hint">3つめがなければ空のまま</span></div>
+      <label class="f" for="h3">週の所定労働時間</label>
+      <input type="number" id="h3" min="0" max="60" step="0.5" inputmode="decimal">
+      <label class="f" for="m3">31日以上働く見込み</label>
+      <select id="m3"><option value="y">ある（期間の定めなし・31日以上の契約など）</option><option value="n">ない（30日以内で終わる）</option><option value="u">わからない</option></select>
+      <label class="ck"><input type="checkbox" id="s31"><span>勤め先1と同じ会社</span></label>
+      <label class="ck"><input type="checkbox" id="s32"><span>勤め先2と同じ会社</span></label>
+    </div>
+  </div>
+  <button id="make" type="button">入れるかを出す</button>
+  <p class="err" id="err" hidden></p>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>できあがり</h2>
+    <div id="sum"></div>
+    <h3>勤め先ごとの見方</h3>
+    <div class="plan" id="jobs"></div>
+    <h3>組み合わせ</h3>
+    <div class="plan" id="pairs"></div>
+    <h3>申し出の日</h3>
+    <div class="plan" id="days"></div>
+    <h3>次にやること</h3>
+    <ol class="todo" id="todo"></ol>
+    <h3>ハローワークに出すもの</h3>
+    <ol class="todo" id="mono"></ol>
+    <h3>会社に頼む一言</h3>
+    <div class="bun" id="bun"></div>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※厚生労働省「Q＆A～雇用保険マルチジョブホルダー制度～」と、ハローワークのパンフレット「雇用保険マルチジョブホルダー制度の申請パンフレット」をもとにした目安です。<br>
+  ※加入の条件は、①複数の会社に雇われている65歳以上の人、②1つの会社での週の所定労働時間が5時間以上20時間未満の2つの会社を合わせて週20時間以上、③2つの会社それぞれで31日以上の雇用見込み、の3つです。2つの会社は別の事業主であることが必要です。<br>
+  ※最後は、住所を受け持つハローワークで確かめてください。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function pd(s) { if (!s) return null; var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function f(dt) { return dt.getFullYear() + "年" + (dt.getMonth() + 1) + "月" + dt.getDate() + "日（" + "日月火水木金土".charAt(dt.getDay()) + "）"; }
+  function row(k, v) { return '<div class="row"><span>' + k + '</span><b>' + v + '</b></div>'; }
+  function hh(x) { return (Math.round(x * 10) / 10) + "時間"; }
+  function make() {
+    $("err").hidden = true;
+    var age = Number($("age").value), md = pd($("md").value);
+    var jobs = [];
+    for (var i = 1; i <= 3; i++) {
+      var raw = $("h" + i).value;
+      if (raw === "") continue;
+      var h = Number(raw);
+      if (!(h >= 0 && h <= 60)) return err("勤め先" + i + "の時間は、0〜60の数で入れてください。");
+      if (h === 0) continue;
+      jobs.push({ n: i, h: h, m: $("m" + i).value });
+    }
+    if (jobs.length < 2) return err("時間を2つ以上の勤め先に入れてください（この制度は、2つ以上の会社で働く人のものです）。");
+    if (!md) return err("申し出る予定の日を入れてください。");
+    function same(a, b) {
+      var x = Math.min(a, b), y = Math.max(a, b);
+      if (x === 1 && y === 2) return $("s21").checked;
+      if (x === 1 && y === 3) return $("s31").checked;
+      if (x === 2 && y === 3) return $("s32").checked || ($("s21").checked && $("s31").checked);
+      return false;
+    }
+    var big = jobs.filter(function (j) { return j.h >= 20 && j.m !== "n"; });
+    var jh = '<div class="pt">5時間以上20時間未満か・31日以上の見込みか</div>';
+    jobs.forEach(function (j) {
+      var st;
+      if (j.h >= 20 && j.m === "n") st = "20時間以上・見込み30日以内（数えない）";
+      else if (j.h >= 20) st = "20時間以上（ふつうの雇用保険）";
+      else if (j.h < 5) st = "5時間未満（数えない）";
+      else if (j.m === "n") st = "見込みが30日以内（数えない）";
+      else if (j.m === "u") st = "数える（31日以上の見込みなら）";
+      else st = "数える";
+      j.ok = j.h >= 5 && j.h < 20 && j.m !== "n";
+      jh += row("勤め先" + j.n + "（週" + hh(j.h) + "）", st);
+    });
+    var pairs = [], near = [];
+    for (var a = 0; a < jobs.length; a++) for (var b = a + 1; b < jobs.length; b++) {
+      var A = jobs[a], B = jobs[b], s = A.h + B.h;
+      var p = { a: A, b: B, sum: s, same: same(A.n, B.n) };
+      if (A.ok && B.ok && !p.same && s >= 20) pairs.push(p); else near.push(p);
+    }
+    var ph = '<div class="pt">2つの勤め先を合わせると</div>';
+    jobs.length && [].concat(pairs, near).sort(function (x, y) { return x.a.n - y.a.n || x.b.n - y.b.n; }).forEach(function (p) {
+      var why;
+      if (pairs.indexOf(p) >= 0) why = "合計" + hh(p.sum) + "：条件に合う";
+      else if (p.same) why = "同じ会社どうしは組めない";
+      else if (!p.a.ok || !p.b.ok) why = "数えない勤め先がある";
+      else why = "合計" + hh(p.sum) + "：20時間に足りない";
+      ph += row("勤め先" + p.a.n + "＋勤め先" + p.b.n, why);
+    });
+    var unsure = pairs.some(function (p) { return p.a.m === "u" || p.b.m === "u"; });
+    var v, s2, cls = "big", state;
+    if (big.length) {
+      state = "big";
+      v = big.length === 1 ? "勤め先" + big[0].n + "で、ふつうの雇用保険に入る形です" : "週20時間以上の勤め先（" + big.map(function (j) { return "勤め先" + j.n; }).join("・") + "）のうち1つで、ふつうの雇用保険に入る形です";
+      s2 = "1つの会社で週20時間以上（31日以上の見込みなど）なら、マルチジョブホルダー制度ではなく、その会社が加入の手続きをする形です。会社に、雇用保険に入っているか聞いてみてください。";
+    } else if (!pairs.length) {
+      state = "no"; cls = "big no";
+      v = "いまの働き方では、この制度の条件に合わない見込みです";
+      s2 = "2つの会社を合わせて週20時間以上になる組み合わせがありません。下の「組み合わせ」で、何が足りないかを見てください。時間が増えたり、勤め先が増えたりしたら、もう一度入れてみてください。";
+    } else if (age < 65) {
+      state = "young"; cls = "big no";
+      v = "働き方は条件に合いますが、この制度は65歳以上の人のものです";
+      s2 = (age === 64 ? "65歳になったあとなら申し出ができます。そのときも同じ働き方なら、申し出た日から入れる見込みです。" : "いまは年齢の条件に合いません。65歳になったあとに、働き方をもう一度確かめてください。") + "さかのぼって入ることはできないので、65歳になったら早めに申し出ます。";
+    } else {
+      state = "ok";
+      v = (pairs.length === 1 ? "勤め先" + pairs[0].a.n + "と勤め先" + pairs[0].b.n + "で、" : "組み合わせが" + pairs.length + "通りあり、そのうち1つで、") + "申し出れば入れる見込みです" + (unsure ? "（31日以上の見込みがあれば）" : "");
+      s2 = "自分から、住所を受け持つハローワークに申し出た日から入ります。会社が手続きをしてくれるのを待っていても、入ったことにはなりません。";
+    }
+    var el = document.createElement("div"); el.className = cls;
+    el.innerHTML = '<div class="k">答え</div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s2;
+    $("sum").innerHTML = ""; $("sum").appendChild(el);
+    $("jobs").innerHTML = jh;
+    var pc = "";
+    if (pairs.length > 1) pc = "入る2つは、自分で選びます（賃金などを考えて）。入ったあとは、条件に合わなくならないかぎり、選び直すことはできません。1社だけ辞めたときの給付は、辞めた会社の賃金だけで決まります。";
+    else if (state === "big") pc = "週20時間以上の勤め先は、この表の組み合わせには入りません。";
+    $("pairs").innerHTML = ph + (pc ? '<div class="c">' + pc + '</div>' : "");
+    var d6 = new Date(md.getFullYear(), md.getMonth() + 6, md.getDate());
+    var d12 = new Date(md.getFullYear() + 1, md.getMonth(), md.getDate());
+    if (d6.getDate() !== md.getDate()) d6 = new Date(md.getFullYear(), md.getMonth() + 7, 0);
+    if (d12.getDate() !== md.getDate()) d12 = new Date(md.getFullYear() + 1, md.getMonth() + 1, 0);
+    var dh = '<div class="pt">申し出た日から入る</div>';
+    if (state === "ok") {
+      dh += row("申し出る日（＝入る日）", f(md)) + row("6か月たつ日の目安", f(d6)) + row("1年たつ日の目安", f(d12));
+      dh += '<div class="c">辞めたときの高年齢求職者給付金は、入っていた期間が6か月以上1年未満なら30日分、1年以上なら50日分（一時金）です。期間は、賃金の支払いの基礎になった日が11日以上ある月（足りなければ80時間以上の月）で数えるので、日付はあくまで目安です。</div>';
+    } else {
+      dh += row("申し出る日", state === "young" ? "65歳になったあと" : "条件に合ってから");
+      dh += '<div class="c">' + (state === "big" ? "ふつうの雇用保険は、会社が手続きをします。" : "条件に合う前に申し出ても入れません。入るのは、条件に合ってから申し出た日です。") + '</div>';
+    }
+    $("days").innerHTML = dh;
+    var todo = [], mono = [];
+    if (state === "ok") {
+      var P = pairs.length === 1 ? "勤め先" + pairs[0].a.n + "と勤め先" + pairs[0].b.n : "入る2つの勤め先";
+      if (pairs.length > 1) todo.push("組み合わせのどれで入るかを決める（あとから選び直せない）");
+      if (unsure) todo.push("「わからない」にした勤め先に、31日以上働く見込みがあるか（契約の期間）を確かめる");
+      todo.push("ハローワークか厚生労働省のホームページで「マルチジョブホルダー雇入・資格取得届」を2枚（2社分）と、個人番号登録・変更届、取得時アンケートを手に入れる");
+      todo.push("2枚の届に、自分の欄（氏名・生年月日・住所など。前の被保険者番号がわかれば番号も）を書く");
+      todo.push(P + "に、届の会社の欄の記入と、確認資料（写しでよい）を頼む");
+      todo.push("2社分がそろったら、住所を受け持つハローワークに出す（ほかのハローワークでは受け付けていない。郵送なら簡易書留など記録が残る方法で）");
+      todo.push("あとで届く確認通知書・被保険者証・喪失届の用紙は、辞めるときに使うのでしまっておく");
+      mono = ["2社それぞれが書いたマルチジョブホルダー雇入・資格取得届と、確認資料（賃金台帳・出勤簿・雇用契約書・労働条件通知書など）", "個人番号登録・変更届", "被保険者資格取得時アンケート", "本人確認の書類と、マイナンバーがわかる書類"];
+    } else if (state === "young") {
+      todo.push("65歳になる日を確かめて、その前に届の用紙と会社への頼み方を準備しておく");
+      todo.push("65歳になったあと、働き方が同じかを確かめて、住所を受け持つハローワークに申し出る");
+      mono = ["65歳になってから、2社分の届・確認資料・個人番号登録・変更届・アンケート・本人確認の書類をそろえます"];
+    } else if (state === "big") {
+      todo.push("週20時間以上の会社に、雇用保険に入っているか（被保険者証や給与明細の雇用保険料）を確かめる");
+      todo.push("入っていなければ、会社に手続きを頼むか、ハローワークに相談する");
+      mono = ["この形では、本人が出すものはありません（会社が手続きをします）"];
+    } else {
+      todo.push("組み合わせの表で、足りない点（時間・31日の見込み・同じ会社）を確かめる");
+      todo.push("時間が増える・勤め先が増えるなど働き方が変わったら、もう一度このページで確かめる");
+      mono = ["条件に合うまでは、出すものはありません"];
+    }
+    $("todo").innerHTML = todo.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    $("mono").innerHTML = mono.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+    if (state === "ok") {
+      $("bun").textContent = "雇用保険の\nマルチジョブホルダー制度で\n加入を申し出たいと\n考えています。\nお手数ですが、\nこちらの届の会社の欄の記入と、\n確認の書類（写しで結構です）を\nお願いできますでしょうか。\nハローワークには\n私から出します。";
+    } else if (state === "big") {
+      $("bun").textContent = "週の所定労働時間が\n20時間以上になっているので、\n雇用保険に入っているか\n確かめたいです。\n被保険者番号を\n教えていただけますか。";
+    } else {
+      $("bun").textContent = "（いまは、会社に頼むことはありません。条件に合ったら、届の会社の欄の記入と確認の書類を頼みます）";
+    }
+    $("ng").textContent = "・申し出た日より前にさかのぼって入ることはできない\n・入ったあとに、自分の都合でやめる（脱退する）ことはできない\n・入った日以後の賃金から、雇用保険料が引かれる\n・申し出たことを理由に、解雇や雇止め・労働条件を下げることは法律で禁じられている。会社の同意は要らない。会社が書いてくれないときは、自分の欄を書いた届を持って、ハローワークに相談する\n・入ったあとに1社を辞めたときや、1社の時間が20時間以上・5時間未満になったときは、その翌日から10日以内に、本人が2社分の喪失届を出す（辞めていない方の会社の分も要る）\n・3つ以上の会社で働いていて1社を辞めたとき、残りの2社で条件に合えば、続けて入ることになる";
+    $("result").hidden = false;
+  }
+  function err(m) { $("err").textContent = m; $("err").hidden = false; $("result").hidden = true; }
+  $("make").addEventListener("click", function () { make(); if (!DEMO && !$("result").hidden) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) {
+    $("age").value = "65"; $("md").value = "2027-01-12";
+    $("h1").value = 15; $("m1").value = "y"; $("h2").value = 8; $("m2").value = "y"; $("h3").value = 6; $("m3").value = "y";
+    make();
+  }
+})();
+</script>
+</body>
+</html>
