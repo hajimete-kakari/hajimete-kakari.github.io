@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>失業保険と65歳前の年金 止まる月と事後精算の目安｜はじめての係</title>
+<style>
+  :root {
+    --bg: #faf8f5; --card: #ffffff; --text: #2b2b2b; --sub: #6b6b6b;
+    --line: #e4dfd8; --accent: #2f6f5e; --accent-soft: #e6f0ec; --input: #fffbe8;
+    --warn: #a4412f; --warn-soft: #f8e9e5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1e; --card: #26262a; --text: #ececec; --sub: #a5a5a5;
+      --line: #3a3a3f; --accent: #7cc4ad; --accent-soft: #23372f; --input: #2e2c22;
+      --warn: #f0a08f; --warn-soft: #3d2622;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Hiragino Sans", "Noto Sans JP", "Meiryo", sans-serif; line-height: 1.7; font-size: 16px; }
+  main { max-width: 560px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 10px; }
+  h3 { font-size: .98rem; margin: 18px 0 6px; }
+  .lead { color: var(--sub); font-size: .9rem; margin: 0 0 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  label.f { display: block; font-weight: 600; margin: 14px 0 6px; }
+  .card > label.f:first-of-type { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--sub); font-size: .85rem; display: block; }
+  select, input[type=date], input[type=number] { width: 100%; font-size: 1rem; padding: 9px 10px; border: 1px solid var(--line);
+    border-radius: 8px; background: var(--input); color: var(--text); font-family: inherit; }
+  button { width: 100%; font-size: 1rem; font-weight: 700; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; margin-top: 18px; cursor: pointer; font-family: inherit; }
+  @media (prefers-color-scheme: dark) { button { color: #10231d; } }
+  .big { border-radius: 10px; padding: 12px; margin-bottom: 8px; background: var(--accent-soft); }
+  .big .k { font-size: .85rem; color: var(--sub); }
+  .big .v { font-size: 1.05rem; font-weight: 700; }
+  .big .s { font-size: .88rem; }
+  .big.no { background: var(--warn-soft); }
+  ul.mo { margin: 0; padding-left: 1.3em; } ul.mo li { margin-bottom: 6px; }
+  .ng { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: .9rem; white-space: pre-wrap; }
+  .note { font-size: .8rem; color: var(--sub); }
+  [hidden] { display: none !important; }
+  .mihon #sum .v, .mihon #sum .s, .mihon #months li, .mihon #todo li, .mihon #ng { filter: blur(6px); user-select: none; }
+  .mihon .lead { display: none; }
+  .mihon .note, .mihon .hint { visibility: hidden; }
+</style>
+</head>
+<body>
+<main>
+  <h1>失業保険と65歳前の年金 止まる月と事後精算の目安</h1>
+  <p class="lead">65歳になる前の老齢厚生年金を受け取れる人が、ハローワークで失業保険（基本手当）の申し込みをしたとき、年金が何月分から何月分まで止まりそうか、受け取り終わったあとの事後精算で何か月分が戻りそうかを並べます。入力した内容は、このページの外には送られません。</p>
+
+  <div class="card">
+    <h2>1. 辞めた日と、申し込む日</h2>
+    <label class="f" for="rishoku">離職日（会社を辞めた日）</label>
+    <input type="date" id="rishoku">
+    <label class="f" for="moushi">ハローワークで申し込む日（した日）<span class="hint">離職票を出して、仕事を探す申し込みをする日。予定の日でよい</span></label>
+    <input type="date" id="moushi">
+  </div>
+
+  <div class="card">
+    <h2>2. もらえる日数と、待つ期間</h2>
+    <label class="f" for="nissu">もらえる日数（所定給付日数）<span class="hint">受給資格者証に書いてある日数。手続きの前なら、ハローワークの日数の表で見当をつける</span></label>
+    <select id="nissu">
+      <option value="90">90日</option><option value="120">120日</option><option value="150">150日</option>
+      <option value="180">180日</option><option value="210">210日</option><option value="240">240日</option>
+    </select>
+    <label class="f" for="seigen">給付制限（お金が出ない期間）<span class="hint">自己都合で辞めた人につくことがある。定年で辞めた人には、ふつうつかない</span></label>
+    <select id="seigen">
+      <option value="0">なし（定年・会社都合・正当な理由のある自己都合など）</option>
+      <option value="1">1か月（自己都合で辞めた）</option>
+      <option value="3">3か月（5年のうちに2回以上、自己都合で辞めて手続きをした）</option>
+    </select>
+    <label class="f" for="age65">受け取り終わるまでに65歳になる？<span class="hint">止まるのは「65歳になるまでの」老齢厚生年金</span></label>
+    <select id="age65">
+      <option value="no">ならない</option>
+      <option value="yes">なる</option>
+      <option value="x">わからない</option>
+    </select>
+  </div>
+
+  <div class="card">
+    <h2>3. 比べたい人は、額も（なくてもよい）</h2>
+    <label class="f" for="nenkin">止まる年金の月額（円）<span class="hint">年金の決定通知書や、ねんきん定期便の老齢厚生年金の額を12で割った額。空でもよい</span></label>
+    <input type="number" id="nenkin" inputmode="numeric" min="0" step="1000" placeholder="例：80000">
+    <label class="f" for="nichigaku">失業保険の1日の額（基本手当日額・円）<span class="hint">受給資格者証に書いてある額。空でもよい</span></label>
+    <input type="number" id="nichigaku" inputmode="numeric" min="0" step="10" placeholder="例：5500">
+  </div>
+  <button id="make" type="button">結果を見る</button>
+
+  <div class="card" id="result" hidden style="margin-top:16px">
+    <h2>結果</h2>
+    <div id="sum"></div>
+    <h3>月ごとの年金</h3>
+    <ul class="mo" id="months"></ul>
+    <h3>次にやること</h3>
+    <ul class="mo" id="todo"></ul>
+    <h3>気をつけること</h3>
+    <div class="ng" id="ng"></div>
+  </div>
+
+  <p class="note">※日本年金機構「雇用保険の給付を受けると年金が止まります」と、ハローワークインターネットサービス「基本手当について」をもとにした目安です。申し込んでから、ずっと失業の状態が続き、認定日にきちんと行けた場合の数え方で、働いた日や認定日のずれは入れていません。年金が止まる月と戻る月を決めるのは日本年金機構、何日分もらえるかを決めるのはハローワークです。<br>
+  最終更新：2026年12月　はじめての係</p>
+</main>
+
+<script>
+(function () {
+  var DEMO = location.search.indexOf("demo") >= 0;
+  if (location.search.indexOf("mihon") >= 0) document.body.className = "mihon";
+  function $(id) { return document.getElementById(id); }
+  function box(k, v, s, no) {
+    var el = document.createElement("div"); el.className = "big" + (no ? " no" : "");
+    el.innerHTML = '<div class="k"></div><div class="v"></div><div class="s"></div>';
+    el.querySelector(".k").textContent = k; el.querySelector(".v").textContent = v; el.querySelector(".s").textContent = s;
+    $("sum").appendChild(el);
+  }
+  function li(id, t) { var e = document.createElement("li"); e.textContent = t; $(id).appendChild(e); }
+  function D(s) { return new Date(s + "T00:00:00"); }
+  function fmt(d) { var w = "日月火水木金土".charAt(d.getDay()); return d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日（" + w + "）"; }
+  function ym(d) { return d.getFullYear() + "年" + (d.getMonth() + 1) + "月"; }
+  function yen(n) { return n.toLocaleString("ja-JP") + "円"; }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function diff(a, b) { return Math.round((b - a) / 86400000); }
+  function monthEnd(start, n) {
+    var y = start.getFullYear(), m = start.getMonth() + n, d = start.getDate();
+    var last = new Date(y, m + 1, 0).getDate();
+    if (d > last) return new Date(y, m, last);
+    return new Date(y, m, d - 1);
+  }
+  function mIndex(d) { return d.getFullYear() * 12 + d.getMonth(); }
+  function mFromIndex(i) { return new Date(Math.floor(i / 12), i % 12, 1); }
+
+  function make() {
+    var r = $("rishoku").value, mo = $("moushi").value, nissu = parseInt($("nissu").value, 10), sm = parseInt($("seigen").value, 10);
+    var a65 = $("age65").value;
+    var nk = parseInt($("nenkin").value, 10), nd = parseInt($("nichigaku").value, 10);
+    ["sum", "months", "todo"].forEach(function (id) { $(id).innerHTML = ""; });
+    $("ng").textContent = "";
+    $("months").previousElementSibling.hidden = false; $("todo").previousElementSibling.hidden = false; $("ng").previousElementSibling.hidden = false; $("ng").hidden = false;
+    function stop(k, v, s) {
+      box(k, v, s, true);
+      $("months").previousElementSibling.hidden = true; $("todo").previousElementSibling.hidden = true;
+      $("ng").previousElementSibling.hidden = true; $("ng").hidden = true;
+      $("result").hidden = false; return true;
+    }
+    if (!r || !mo) return stop("入力が足りません", "離職日と、申し込む日を入れてください", "");
+    var rishoku = D(r), moushi = D(mo);
+    if (moushi <= rishoku) return stop("日付を確かめてください", "申し込む日が、離職日と同じか前になっています", "申し込みは、辞めた日の次の日からです。");
+    var kEnd = monthEnd(addDays(rishoku, 1), 12);           // 受給期間の終わり（離職日の翌日から1年）
+    if (moushi > kEnd) return stop("このページでは数えません", "受給期間（" + fmt(kEnd) + "まで）が終わったあとの申し込みです", "受給期間を過ぎると、日数が残っていても失業保険は受け取れません。受給期間の延長をしている人は、ハローワークと年金事務所で確かめてください。");
+
+    var s = addDays(moushi, 7);                               // 待期7日の次の日
+    if (sm > 0) s = addDays(monthEnd(s, sm), 1);              // 給付制限のあと
+    var can = s > kEnd ? 0 : Math.min(nissu, diff(s, kEnd) + 1);
+    var last = can > 0 ? addDays(s, can - 1) : kEnd;          // 受けた（待った）最後の日
+    var lastWait = addDays(s, -1);                            // 待期・給付制限の最後の日
+    var endDay = can > 0 ? last : (lastWait < kEnd ? lastWait : kEnd);
+    var first = mIndex(moushi) + 1, lastM = mIndex(endDay);
+    var N = Math.max(0, lastM - first + 1);
+    var back = N - Math.ceil(can / 30);
+    if (back < 0) back = 0;
+    var keep = N - back;
+
+    // まとめ
+    if (N === 0) {
+      box("年金が止まる月", "止まる月は出ない計算", "申し込んだ月の分は止まりません。受け取りが申し込んだ月のうちに終わる計算です。", false);
+    } else {
+      box("年金が止まる月（いったん）", ym(mFromIndex(first)) + "分〜" + ym(mFromIndex(lastM)) + "分の" + N + "か月", "申し込んだ月（" + ym(moushi) + "分）は止まりません。止まるのは、申し込んだ月の次の月の分からです。", true);
+    }
+    if (N > 0) {
+      if (back > 0) box("事後精算で戻る月数の目安", back + "か月分", N + "か月 −（" + can + "日 ÷ 30 を切り上げて " + Math.ceil(can / 30) + "）＝ " + back + "。受け取り終わったあとに、止まっていた最後のほうの月の分が、さかのぼって支払われます。", false);
+      else box("事後精算で戻る月数の目安", "0か月", N + "か月 −（" + can + "日 ÷ 30 を切り上げて " + Math.ceil(can / 30) + "）＝ " + (N - Math.ceil(can / 30)) + "。1か月以上にならないので、戻る月は出ない計算です。", true);
+      box("止まったままになる月数の目安", keep + "か月", "止まる" + N + "か月から、戻る" + back + "か月を引いた月数です。", keep > 0);
+    }
+    if (can < nissu) {
+      box("失業保険を受け取れる日数", "約" + can + "日（" + nissu + "日のうち）", "受給期間の終わり（" + fmt(kEnd) + "）までに受け取りきれない計算です。申し込みが遅いほど、受け取れる日数が減ります。", true);
+    }
+    if (nk > 0 || nd > 0) {
+      var vv = [];
+      if (nk > 0) vv.push("止まったままの年金 約" + yen(nk * keep));
+      if (nd > 0) vv.push("失業保険 約" + yen(nd * can));
+      box(nk > 0 && nd > 0 ? "額の比べ（目安）" : "額の目安（もう片方を入れると比べられます）", vv.join(" ／ "), (nk > 0 ? "年金：月額" + yen(nk) + "×" + keep + "か月。" : "") + (nd > 0 ? "失業保険：日額" + yen(nd) + "×" + can + "日。" : "") + "税金や保険料は入れていない、ざっくりの比べです。", false);
+    }
+
+    // 月ごと
+    li("months", ym(moushi) + "分：止まらない（申し込んだ月）");
+    var backFrom = lastM - back + 1;
+    for (var i = first; i <= lastM; i++) {
+      var t = ym(mFromIndex(i)) + "分：";
+      if (i >= backFrom && back > 0) t += "いったん止まる → 事後精算で戻る見込み";
+      else t += "止まる";
+      li("months", t);
+    }
+    li("months", ym(mFromIndex(lastM + 1)) + "分から：止まらない見込み（最後の認定日がこの月になると、支払いが遅れることがある）");
+
+    // 日付のメモ
+    li("todo", "日付の目安：待期 " + fmt(moushi) + "〜" + fmt(addDays(moushi, 6)) + (sm > 0 ? "、給付制限 " + fmt(addDays(moushi, 7)) + "〜" + fmt(lastWait) : "") + (can > 0 ? "、失業保険の対象 " + fmt(s) + "〜" + fmt(last) + "（" + can + "日）" : ""));
+    li("todo", "年金をまだ請求していないなら、年金請求書に雇用保険被保険者番号を書き、雇用保険被保険者証か受給資格者証のコピーを添える");
+    li("todo", "申し込む前に、年金事務所で止まる年金の月額を確かめ、失業保険の総額と比べる");
+    if (back > 0) li("todo", "失業保険を受け取り終えたあと、" + back + "か月分がさかのぼって支払われるかを、年金の通知で確かめる");
+    li("todo", "受給資格者証が届いたら、日数・給付制限・日額でこのページを入れ直す");
+
+    var ng = "・年金が止まるのは、失業保険を実際に受けたかどうかに関係なく、申し込んだことで始まる\n・失業保険を受けた日が1日でもある月は、その月の年金が全部止まる\n・認定日に行かず、失業保険を受けなかった月の分は、あとから支払われる（約3か月後）\n・止まるのは老齢厚生年金。繰上げで受けている老齢基礎年金は止まらない\n・ここに出る月は目安。決めるのは日本年金機構";
+    if (sm > 0) ng += "\n・給付制限の月も、いったん止まる。事後精算の割り算には、給付制限の日は入らない";
+    if (a65 !== "no") ng += "\n・65歳になったあとの年金は、この止まる仕組みの対象ではない。何月分から外れるかは年金事務所で確かめる";
+    if (can < nissu) ng += "\n・受給期間に収まらない日数は、出ない";
+    $("ng").textContent = ng;
+    $("result").hidden = false;
+    return true;
+  }
+  $("make").addEventListener("click", function () { if (make() && !DEMO) $("result").scrollIntoView({ behavior: "smooth" }); });
+  if (DEMO) { $("rishoku").value = "2027-03-31"; $("moushi").value = "2027-04-05"; $("nissu").value = "150"; $("seigen").value = "1"; $("age65").value = "no"; $("nenkin").value = "80000"; $("nichigaku").value = "5500"; }
+  if (DEMO) make();
+})();
+</script>
+</body>
+</html>
